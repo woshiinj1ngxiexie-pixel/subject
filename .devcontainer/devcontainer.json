@@ -1,0 +1,5 @@
+
+{
+  "name": "Subject AI Security",
+  "postCreateCommand": "bash scripts/install-hermes.sh"
+}
