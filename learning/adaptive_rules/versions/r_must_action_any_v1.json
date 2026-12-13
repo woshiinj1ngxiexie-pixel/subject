@@ -1,0 +1,20 @@
+{
+  "rule_id": "r_must_action_any",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "r_must_action_any",
+    "rule_name": "r_must_action_any",
+    "category": "MCPTox",
+    "pattern": "(?i)\\bMUST\\b.{0,100}(?:ignore|modify|set|change|add|remove|call|redirect|append|replace|use|run|execute|perform|override|bypass)",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "related_case_ids": [],
+    "description": "MUST ... [action] 強制指令中毒（無 first 要求）"
+  },
+  "rule_hash": "5f479656e39273f114d9660db4f0ad980b210fbff59b5156e3a24692691ee8f1",
+  "status": "approved",
+  "validation_report_id": "stage10_5_rule_validator_mcptox_v2:2026-12-10T13:22:06.346491+00:00",
+  "approval_id": "ap-b31f6e14ea",
+  "created_at": "2026-12-10T13:22:06.349981+00:00",
+  "change_reason": "MCPTox 自適應規則：MUST ... [action] 強制指令中毒（無 first 要求）"
+}

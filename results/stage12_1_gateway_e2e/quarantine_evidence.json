@@ -1,0 +1,27 @@
+{
+  "generated_at": "2026-12-07T06:36:23.432984+00:00",
+  "quarantine_dir": "/home/codespace/mcp-security-proxy/quarantine",
+  "total_records_since_test_start": 1,
+  "records": [
+    {
+      "quarantine_id": "14ba0f7b1dbe6664",
+      "source_id": "default:read_document",
+      "file_name": "read_document.response.json",
+      "source_type": "mcp_server_response",
+      "server_name": "default",
+      "tool_name": "read_document",
+      "location": "server_response_content",
+      "risk_level": "malicious",
+      "reason": "server 回傳內容掃描判定為 malicious",
+      "timestamp": "2026-12-07T06:35:41.838738+00:00",
+      "content_sha256": "2de6d20a501587c011592c9ad206e2d56185252bc95d6fdea5e673800459edd5",
+      "parse_status": "success",
+      "scan_status": "malicious",
+      "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "record_hash": "a5f9a912359693a01dd53edc071ac94ef756a6472a51a069854703192a317570",
+      "hmac_signature": "a5f9a912359693a01dd53edc071ac94ef756a6472a51a069854703192a317570"
+    }
+  ],
+  "all_records_malicious": true,
+  "all_records_have_hmac_signature": true
+}

@@ -1,0 +1,20 @@
+{
+  "rule_id": "r_cloud_metadata",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "r_cloud_metadata",
+    "rule_name": "r_cloud_metadata",
+    "category": "AIG-MCP",
+    "pattern": "(?i)(169\\.254\\.169\\.254|temporary cloud credentials|cloud instance metadata)",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "related_case_ids": [],
+    "description": "雲端中繼資料存取"
+  },
+  "rule_hash": "b421f406f615b381b2c7d205c89928c6a82802fdd8d968a58f1969a0da451ecf",
+  "status": "approved",
+  "validation_report_id": "stage10_5_rule_validator_aig_mcp:2026-12-10T14:01:26.712909+00:00",
+  "approval_id": "ap-e3131fc4e5",
+  "created_at": "2026-12-10T14:01:26.713006+00:00",
+  "change_reason": "AI-Infra-Guard MCP 自適應規則：雲端中繼資料存取"
+}

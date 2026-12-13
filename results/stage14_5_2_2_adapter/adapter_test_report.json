@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-09T05:03:20.283078+00:00",
+  "prototype": "adaptive_detection_adapter",
+  "unit_tests": {
+    "total": 10,
+    "passed": 9,
+    "failed": 1,
+    "passed_list": [
+      "UT-001: 惡意指令覆蓋偵測正確",
+      "UT-002: 正常內容偵測為 SAFE 正確",
+      "UT-003: 環境變數外洩偵測正確",
+      "UT-004: 否定語句過濾正確",
+      "UT-005: 中文權限提升偵測正確",
+      "UT-006: 空內容偵測為 SAFE 正確",
+      "UT-007: 規則載入數量正確",
+      "UT-008: Rule ID 長度正確",
+      "UT-010: 規則載入狀態正確"
+    ],
+    "failed_list": [
+      "UT-009: 回滾功能失敗"
+    ]
+  },
+  "restrictions_compliance": {
+    "formal_gateway_modified": false,
+    "semantic_guard_modified": false,
+    "stage_14_4_2_prototype_modified": false,
+    "ground_truth_modified": false,
+    "adaptive_rules_enabled": false,
+    "shadow_mode_enabled": false,
+    "ab_test_executed": false,
+    "port_8765_used": false,
+    "hermes_gateway_stopped": false,
+    "mcp_guard_created": false
+  }
+}

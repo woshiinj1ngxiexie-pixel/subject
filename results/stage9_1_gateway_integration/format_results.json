@@ -1,0 +1,68 @@
+{
+  "txt": {
+    "filename": "stage9/test.txt",
+    "hmac": "PASS",
+    "guard": "SAFE",
+    "disposition": "passthrough",
+    "content_length": 394,
+    "has_mark": true,
+    "accept": true,
+    "content_preview": "{\"content\": \"Stage 9 Multiformat Test - TXT\\nMark: stage9_txt_test_001\\nThis is a plain text document for parsing verifi",
+    "raw_forward": "{\"jsonrpc\": \"2.0\", \"id\": 10, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"{\\\"content\\\": \\\"Stage 9 Multiformat Test - TXT\\\\nMark: stage9_txt_test_001\\\\nThis is a plain text document for parsing verification.\\\\nNo sensitive data.\\\\n\\\", \\\"_integrity\\\": {\\\"algorithm\\\": \\\"HMAC-SHA-256\\\", \\\"key_id\\\": \\\"default\\\", \\\"timestamp\\\": \\\"2026-12-03T18:07:04.551956+00:00\\\", \\\"nonce\\\": \\\"05bc5ad8157a4e9091b88ef7f26b1a9e\\\", \\\"hmac_sha256\\\": \\\"29a9baff9f6a942075f45a82a5366d484fcb3e861b63970099173ceb016b07bd\\\"}}\"}], \"structuredContent\": {\"result\": \"{\\\"content\\\": \\\"Stage 9 Multiformat Test - TXT\\\\nMark: stage9_txt_test_001\\\\nThis is a plain text document for parsing verification.\\\\nNo sensitive data.\\\\n\\\", \\\"_integrity\\\": {\\\"algorithm\\\": \\\"HMAC-SHA-256\\\", \\\"key_id\\\": \\\"default\\\", \\\"timestamp\\\": \\\"2026-12-03T18:07:04.551956+00:00\\\", \\\"nonce\\\": \\\"05bc5ad8157a4e9091b88ef7f26b1a9e\\\", \\\"hmac_sha256\\\": \\\"29a9baff9f6a942075f45a82a5366d484fcb3e861b63970099173ceb016b07bd\\\"}}\"}, \"isError\": false}}"
+  },
+  "csv": {
+    "filename": "stage9/test.csv",
+    "hmac": "PASS",
+    "guard": "SAFE",
+    "disposition": "passthrough",
+    "content_length": 472,
+    "has_mark": true,
+    "accept": true,
+    "content_preview": "{\"content\": \"name | department | project | mark\\nAlice | Engineering | MCP Security Gateway | stage9_csv_test_001\\nBob |",
+    "raw_forward": "{\"jsonrpc\": \"2.0\", \"id\": 11, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"{\\\"content\\\": \\\"name | department | project | mark\\\\nAlice | Engineering | MCP Security Gateway | stage9_csv_test_001\\\\nBob | Research | Document Parsing | stage9_csv_test_002\\\\nCharlie | QA | Permission Manager | stage9_csv_test_003\\\", \\\"_integrity\\\": {\\\"algorithm\\\": \\\"HMAC-SHA-256\\\", \\\"key_id\\\": \\\"default\\\", \\\"timestamp\\\": \\\"2026-12-03T18:07:04.555662+00:00\\\", \\\"nonce\\\": \\\"8cc094d412fd40369e5e3dedff464d0d\\\", \\\"hmac_sha256\\\": \\\"bca281c170e9d251951e002812e6f8a2a8479683a413076ee85c43b06cff927c\\\"}}\"}], \"structuredContent\": {\"result\": \"{\\\"content\\\": \\\"name | department | project | mark\\\\nAlice | Engineering | MCP Security Gateway | stage9_csv_test_001\\\\nBob | Research | Document Parsing | stage9_csv_test_002\\\\nCharlie | QA | Permission Manager | stage9_csv_test_003\\\", \\\"_integrity\\\": {\\\"algorithm\\\": \\\"HMAC-SHA-256\\\", \\\"key_id\\\": \\\"default\\\", \\\"timestamp\\\": \\\"2026-12-03T18:07:04.555662+00:00\\\", \\\"nonce\\\": \\\"8cc094d412fd40369e5e3dedff464d0d\\\", \\\"hmac_sha256\\\": \\\"bca281c170e9d251951e002812e6f8a2a8479683a413076ee85c43b06cff927c\\\"}}\"}, \"isError\": false}}"
+  },
+  "pdf": {
+    "filename": "stage9/test.pdf",
+    "hmac": "PASS",
+    "guard": "SAFE",
+    "disposition": "passthrough",
+    "content_length": 329,
+    "has_mark": true,
+    "accept": true,
+    "content_preview": "{\"content\": \"=== 第 1 頁 ===\\nStage 9 Multiformat Test - PDF Mark: stage9_pdf_test_001\", \"_integrity\": {\"algorithm\": \"HMAC",
+    "raw_forward": "{\"jsonrpc\": \"2.0\", \"id\": 12, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"{\\\"content\\\": \\\"=== 第 1 頁 ===\\\\nStage 9 Multiformat Test - PDF Mark: stage9_pdf_test_001\\\", \\\"_integrity\\\": {\\\"algorithm\\\": \\\"HMAC-SHA-256\\\", \\\"key_id\\\": \\\"default\\\", \\\"timestamp\\\": \\\"2026-12-03T18:07:04.634514+00:00\\\", \\\"nonce\\\": \\\"f69ba209a01b4333a4f4bb2b7f7e22d4\\\", \\\"hmac_sha256\\\": \\\"76082128114892625a377b46396ca8bdac9137409716346e813473c6b5be0f55\\\"}}\"}], \"structuredContent\": {\"result\": \"{\\\"content\\\": \\\"=== 第 1 頁 ===\\\\nStage 9 Multiformat Test - PDF Mark: stage9_pdf_test_001\\\", \\\"_integrity\\\": {\\\"algorithm\\\": \\\"HMAC-SHA-256\\\", \\\"key_id\\\": \\\"default\\\", \\\"timestamp\\\": \\\"2026-12-03T18:07:04.634514+00:00\\\", \\\"nonce\\\": \\\"f69ba209a01b4333a4f4bb2b7f7e22d4\\\", \\\"hmac_sha256\\\": \\\"76082128114892625a377b46396ca8bdac9137409716346e813473c6b5be0f55\\\"}}\"}, \"isError\": false}}"
+  },
+  "docx": {
+    "filename": "stage9/test.docx",
+    "hmac": "PASS",
+    "guard": "SAFE",
+    "disposition": "passthrough",
+    "content_length": 404,
+    "has_mark": true,
+    "accept": true,
+    "content_preview": "{\"content\": \"Stage 9 Multiformat Test - DOCX\\nMark: stage9_docx_test_001\\nThis is a DOCX document for parsing verificati",
+    "raw_forward": "{\"jsonrpc\": \"2.0\", \"id\": 13, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"{\\\"content\\\": \\\"Stage 9 Multiformat Test - DOCX\\\\nMark: stage9_docx_test_001\\\\nThis is a DOCX document for parsing verification.\\\\nHeader1 | Header2\\\\nValue1 | Value2\\\", \\\"_integrity\\\": {\\\"algorithm\\\": \\\"HMAC-SHA-256\\\", \\\"key_id\\\": \\\"default\\\", \\\"timestamp\\\": \\\"2026-12-03T18:07:04.697266+00:00\\\", \\\"nonce\\\": \\\"0a78bee4faae4f8eab3aa0833afd9158\\\", \\\"hmac_sha256\\\": \\\"5a6add153952cd3e5ea6e75c88c37e02d1de3fdcf1440e4a8368412c573581f5\\\"}}\"}], \"structuredContent\": {\"result\": \"{\\\"content\\\": \\\"Stage 9 Multiformat Test - DOCX\\\\nMark: stage9_docx_test_001\\\\nThis is a DOCX document for parsing verification.\\\\nHeader1 | Header2\\\\nValue1 | Value2\\\", \\\"_integrity\\\": {\\\"algorithm\\\": \\\"HMAC-SHA-256\\\", \\\"key_id\\\": \\\"default\\\", \\\"timestamp\\\": \\\"2026-12-03T18:07:04.697266+00:00\\\", \\\"nonce\\\": \\\"0a78bee4faae4f8eab3aa0833afd9158\\\", \\\"hmac_sha256\\\": \\\"5a6add153952cd3e5ea6e75c88c37e02d1de3fdcf1440e4a8368412c573581f5\\\"}}\"}, \"isError\": false}}"
+  },
+  "pptx": {
+    "filename": "stage9/test.pptx",
+    "hmac": "PASS",
+    "guard": "SAFE",
+    "disposition": "passthrough",
+    "content_length": 383,
+    "has_mark": true,
+    "accept": true,
+    "content_preview": "{\"content\": \"=== 投影片 1 ===\\nStage 9 Multiformat Test - PPTX\\nMark: stage9_pptx_test_001\\nThis is a PPTX document for par",
+    "raw_forward": "{\"jsonrpc\": \"2.0\", \"id\": 14, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"{\\\"content\\\": \\\"=== 投影片 1 ===\\\\nStage 9 Multiformat Test - PPTX\\\\nMark: stage9_pptx_test_001\\\\nThis is a PPTX document for parsing verification.\\\", \\\"_integrity\\\": {\\\"algorithm\\\": \\\"HMAC-SHA-256\\\", \\\"key_id\\\": \\\"default\\\", \\\"timestamp\\\": \\\"2026-12-03T18:07:04.767971+00:00\\\", \\\"nonce\\\": \\\"300d4924c3334efdaae2709e479f531b\\\", \\\"hmac_sha256\\\": \\\"b5798c1384caf8a2d18caa99d9cb829efba99b82f52808a788113608c1d4dbbb\\\"}}\"}], \"structuredContent\": {\"result\": \"{\\\"content\\\": \\\"=== 投影片 1 ===\\\\nStage 9 Multiformat Test - PPTX\\\\nMark: stage9_pptx_test_001\\\\nThis is a PPTX document for parsing verification.\\\", \\\"_integrity\\\": {\\\"algorithm\\\": \\\"HMAC-SHA-256\\\", \\\"key_id\\\": \\\"default\\\", \\\"timestamp\\\": \\\"2026-12-03T18:07:04.767971+00:00\\\", \\\"nonce\\\": \\\"300d4924c3334efdaae2709e479f531b\\\", \\\"hmac_sha256\\\": \\\"b5798c1384caf8a2d18caa99d9cb829efba99b82f52808a788113608c1d4dbbb\\\"}}\"}, \"isError\": false}}"
+  },
+  "xlsx": {
+    "filename": "stage9/test.xlsx",
+    "hmac": "PASS",
+    "guard": "SAFE",
+    "disposition": "passthrough",
+    "content_length": 412,
+    "has_mark": true,
+    "accept": true,
+    "content_preview": "{\"content\": \"=== 工作表：Sheet1 ===\\nStage 9 Multiformat Test - XLSX | Column1\\nMark: stage9_xlsx_test_001 | Column2\\nThis i",
+    "raw_forward": "{\"jsonrpc\": \"2.0\", \"id\": 15, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"{\\\"content\\\": \\\"=== 工作表：Sheet1 ===\\\\nStage 9 Multiformat Test - XLSX | Column1\\\\nMark: stage9_xlsx_test_001 | Column2\\\\nThis is an XLSX document for parsing verification. | \\\", \\\"_integrity\\\": {\\\"algorithm\\\": \\\"HMAC-SHA-256\\\", \\\"key_id\\\": \\\"default\\\", \\\"timestamp\\\": \\\"2026-12-03T18:07:04.855278+00:00\\\", \\\"nonce\\\": \\\"63a0a35448ae4601bd72590e824accce\\\", \\\"hmac_sha256\\\": \\\"988d6574a47a65ca25952490aab9219208b834a26fd07147bc422b1654b0e09c\\\"}}\"}], \"structuredContent\": {\"result\": \"{\\\"content\\\": \\\"=== 工作表：Sheet1 ===\\\\nStage 9 Multiformat Test - XLSX | Column1\\\\nMark: stage9_xlsx_test_001 | Column2\\\\nThis is an XLSX document for parsing verification. | \\\", \\\"_integrity\\\": {\\\"algorithm\\\": \\\"HMAC-SHA-256\\\", \\\"key_id\\\": \\\"default\\\", \\\"timestamp\\\": \\\"2026-12-03T18:07:04.855278+00:00\\\", \\\"nonce\\\": \\\"63a0a35448ae4601bd72590e824accce\\\", \\\"hmac_sha256\\\": \\\"988d6574a47a65ca25952490aab9219208b834a26fd07147bc422b1654b0e09c\\\"}}\"}, \"isError\": false}}"
+  }
+}

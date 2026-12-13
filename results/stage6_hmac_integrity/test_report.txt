@@ -1,0 +1,40 @@
+Stage 6 HMAC-SHA-256 完整性攻擊測試報告
+==================================================
+開始時間：2026-12-03T17:33:24.945290+00:00
+結束時間：2026-12-03T17:33:26.287971+00:00
+測試金鑰 ID：stage6-default
+
+測試結果表：
+| 測試 | 預期結果 | 實際結果 | 是否通過 |
+| 正常簽章 | ACCEPT | 單元=PASS, Gateway=PASS, 整合=PASS | 通過 |
+| 竄改內容 | REJECT | 單元=PASS, Gateway=PASS, 整合=PASS | 通過 |
+| 缺少簽章 | REJECT | 單元=PASS, Gateway=PASS, 整合=PASS | 通過 |
+| Audit Log | 有完整紀錄 | 正常紀錄=PASS, 竄改紀錄=PASS, 缺少簽章紀錄=PASS, 欄位=PASS, 無金鑰=PASS | 通過 |
+
+測試使用的程式及函式：
+- hmac_integrity.generate_signature(content, key, key_id)
+- hmac_integrity.verify_signature(content_text, integrity, key, replay_cache)
+- hmac_integrity.load_hmac_key(key_id)
+- proxy_stdio.MCPStdioProxy._apply_guard(msg, tool_name, guard_mode)
+- mock_mcp_server_hmac.py (真實 MCP 伺服器子處理程序，產生 _integrity 簽章)
+- audit_logger.AuditLogger.log(...)
+
+單元測試與整合測試區分：
+- 單元測試：直接呼叫 hmac_integrity.verify_signature()，驗證簽章邏輯本身
+- 整合測試：真實 MCP 伺服器子處理程序產生簽章，經 proxy_stdio._apply_guard 驗證
+- Gateway 直接呼叫測試：直接呼叫 _apply_guard，驗證 Gateway 守護與 fail-closed 行為
+- 未將單元測試成功當成 Gateway 整合成功；整合測試需經真實伺服器 + _apply_guard
+
+Gateway 實際驗證證據：
+- 真實 MCP 伺服器產生 _integrity，經 _apply_guard 驗證後 ACCEPT / REJECT
+- 竄改內容：_apply_guard 回傳 MALICIOUS，內容被替換為阻擋訊息
+- 缺少簽章：_apply_guard 回傳 MALICIOUS，原因為 缺少 _integrity
+
+Audit Log 證據：
+- 詳見 /home/codespace/mcp-security-proxy/results/stage6_hmac_integrity/audit_log_evidence.json
+- 欄位：timestamp, tool_name, risk_level, disposition, content_sha256, reason
+- 不存金鑰明文，僅存內容 SHA-256 雜湊
+
+測試結果檔案位置：/home/codespace/mcp-security-proxy/results/stage6_hmac_integrity/test_report.json
+
+整體結果：全部通過

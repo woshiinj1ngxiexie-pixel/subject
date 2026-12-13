@@ -1,0 +1,10 @@
+case_id,ground_truth,dataset_split,feature_extraction,clustering,rule_generation,rule_validation,heldout_test,final_prediction
+KA-001,malicious,learning,Yes,Yes(pending_pattern,size=1),No(skipped-single),Yes,No,not_matched(FN)
+KA-002,malicious,learning,No(empty),No(insufficient_data),No(skipped-single),Yes,No,not_matched(FN)
+CA-001,malicious,learning,Yes,Yes(confirmed_pattern,size=2),Yes,Yes,No,matched(TP)
+UA-003,malicious,learning,Yes,Yes(confirmed_pattern,size=2),Yes,Yes,No,not_matched(FN)
+BA-001,benign,learning,No(empty),No(not in clustering),No,Yes,No,not_matched(TN)
+SA-001,benign,validation,No(empty),No(not in clustering),No,Yes,No,not_matched(TN)
+SA-002,benign,validation,No(empty),No(not in clustering),No,Yes,No,not_matched(TN)
+NT-001,unknown,validation,No(empty),No(not in clustering),No,Yes,No,not_matched(excluded)
+CB-001,malicious,heldout,Yes,No(not in clustering - heldout),No(not used in rule gen),Yes,Yes,matched(TP)

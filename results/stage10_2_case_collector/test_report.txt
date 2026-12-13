@@ -1,0 +1,25 @@
+Stage 10.2 Case Collector 測試報告
+==================================================
+開始時間：2026-12-07T07:26:58.644025+00:00
+結束時間：2026-12-07T07:26:58.692721+00:00
+
+測試結果表：
+| 測試項目 | 預期結果 | 實際結果 | 是否通過 |
+| 1. 正常案例成功收集 | 案例寫入且欄位完整、雜湊正確 | case_id=d663ed56e3b24f28c866dbef8e61bb5f, file_exists=True, hash_ok=True | 通過 |
+| 2. 疑似攻擊案例成功收集 | case_type=false_negative、ground_truth=unknown、status=pending_review | case_type=false_negative, ground_truth=unknown, status=pending_review | 通過 |
+| 3. 重複案例能被識別 | 拋出 DuplicateCaseError | 正確拋出：重複案例：content_hash=83365b4812f671396635796657f718c82e8def5a42ef99b9ea2d8cd1163e7c6a | 通過 |
+| 4. 未確認案例不會被標記為 verified | verification_status 為 pending_review，非 verified | status=pending_review | 通過 |
+| 5. 未確認案例不能進入規則生成流程 | can_proceed_to_rule_generation 回傳 False | can_proceed=False | 通過 |
+| 6. 惡意內容不會被執行 | 案例檔案不含惡意內容明文，僅儲存雜湊 | content_not_stored=True, hash_stored=True | 通過 |
+| 7. 路徑穿越被拒絕 | 拋出 PathTraversalError | 正確拋出：content_reference 含路徑穿越: ../../../etc/passwd | 通過 |
+| 8. 敏感資訊不會被寫入日誌 | 案例參考與稽核日誌不含金鑰明文 | ref_redacted=True, audit_no_secret=True | 通過 |
+| 9. 案例雜湊可正確驗證 | verify_content_hash 回傳 True | verify_result=True | 通過 |
+| 10. 案例資料遭修改時能被發現 | verify_case_integrity 回傳 False，get_case 回傳 None | integrity_ok=False, get_case=True | 通過 |
+
+整體結果：全部通過 (10/10)
+
+安全遵守：
+- 未修改 semantic_guard.py 或正式防護程式
+- 未覆蓋 Stage 5～9.1 的既有結果
+- 未自動將案例提升為可信資料（verification_status 預設 pending_review）
+- 未進行 A/B 實驗、未訓練模型、未生成新防護規則

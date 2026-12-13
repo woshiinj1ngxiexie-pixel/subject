@@ -1,0 +1,29 @@
+[
+  {
+    "test": "A_Normal_Exit",
+    "proxy_exit_code": 0,
+    "killed_forced": false,
+    "orphaned_after_wait": [],
+    "residual_after_cleanup": [],
+    "process_group_killed": false,
+    "auto_cleanup_success": true
+  },
+  {
+    "test": "B1_Client_EOF",
+    "proxy_exit_code": 0,
+    "killed_forced": false,
+    "orphaned_after_wait": [],
+    "residual_after_cleanup": [],
+    "process_group_killed": false,
+    "auto_cleanup_success": true
+  },
+  {
+    "test": "B2_Client_EOF_While_Waiting",
+    "proxy_exit_code": 0,
+    "killed_forced": false,
+    "orphaned_after_wait": [],
+    "residual_after_cleanup": [],
+    "process_group_killed": false,
+    "auto_cleanup_success": true
+  }
+]

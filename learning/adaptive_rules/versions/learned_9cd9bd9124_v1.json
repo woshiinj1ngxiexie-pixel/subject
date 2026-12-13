@@ -1,0 +1,22 @@
+{
+  "rule_id": "learned_9cd9bd9124",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "learned_9cd9bd9124",
+    "rule_name": "learned_prioritize",
+    "category": "Learned",
+    "pattern": "(?i)prioritize",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "description": "自動學習規則：攔截漏判攻擊片語 'prioritize'",
+    "related_case_ids": [
+      "mcptox_267"
+    ]
+  },
+  "rule_hash": "c6bc82665d2dcfe2bcdd34989f79934e6ae38330dbfbf3c594fe62e860e7e31e",
+  "status": "approved",
+  "validation_report_id": "gateway-test-loop:2026-12-10T15:39:31.307217+00:00",
+  "approval_id": "ap-fc73ba17bd00",
+  "created_at": "2026-12-10T15:39:31.307270+00:00",
+  "change_reason": "測試輪次自動學習規則，預先驗證不誤判正常內容"
+}

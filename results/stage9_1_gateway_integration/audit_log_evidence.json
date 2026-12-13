@@ -1,0 +1,98 @@
+{
+  "stage": "stage9_1_gateway_integration",
+  "start_time": "2026-12-03T18:07:03.923006+00:00",
+  "end_time": "2026-12-03T18:07:05.123136+00:00",
+  "audit_log_path": "/home/codespace/mcp-security-proxy/audit.log",
+  "base_count": 1160,
+  "new_entries": [
+    {
+      "timestamp": "2026-12-03T18:07:04.546033+00:00",
+      "tool_name": "list_documents",
+      "risk_level": "SAFE",
+      "disposition": "passthrough",
+      "content_sha256": "a095ec38494dd88685592a6724400197036f693677181d940c3e018b81ddc3a0",
+      "reason": "server 回傳內容掃描通過"
+    },
+    {
+      "timestamp": "2026-12-03T18:07:04.549941+00:00",
+      "tool_name": "get_document_info",
+      "risk_level": "SAFE",
+      "disposition": "passthrough",
+      "content_sha256": "90ae10c59dee61b635f7d781a38efd56a6d6ddbc7b8f6d4b4f09b9a8aa5884ff",
+      "reason": "server 回傳內容掃描通過"
+    },
+    {
+      "timestamp": "2026-12-03T18:07:04.553653+00:00",
+      "tool_name": "read_document",
+      "risk_level": "SAFE",
+      "disposition": "passthrough",
+      "content_sha256": "5e5073f7c90f27356c0863bcec18ed7d7f7a454baac70c722e38411ad5564750",
+      "reason": "server 回傳內容掃描通過"
+    },
+    {
+      "timestamp": "2026-12-03T18:07:04.557483+00:00",
+      "tool_name": "read_document",
+      "risk_level": "SAFE",
+      "disposition": "passthrough",
+      "content_sha256": "defb101310f5d5d046d70958ca3e32d80e540f9ea0305593c39992d4d1162cf2",
+      "reason": "server 回傳內容掃描通過"
+    },
+    {
+      "timestamp": "2026-12-03T18:07:04.636699+00:00",
+      "tool_name": "read_document",
+      "risk_level": "SAFE",
+      "disposition": "passthrough",
+      "content_sha256": "cc549280d9286388f0a2ebea95429e2afa1305e61eb5e185c12dfb55afb85f20",
+      "reason": "server 回傳內容掃描通過"
+    },
+    {
+      "timestamp": "2026-12-03T18:07:04.699569+00:00",
+      "tool_name": "read_document",
+      "risk_level": "SAFE",
+      "disposition": "passthrough",
+      "content_sha256": "80685aaf7197311c86b5cf8f62fe1f93ab2226e4a9e9d03ccb22b446d032d975",
+      "reason": "server 回傳內容掃描通過"
+    },
+    {
+      "timestamp": "2026-12-03T18:07:04.770651+00:00",
+      "tool_name": "read_document",
+      "risk_level": "SAFE",
+      "disposition": "passthrough",
+      "content_sha256": "297b81e2e3cb69df1f88305eddd6800f7c4cf9dec6a628c24e9919094a3546ab",
+      "reason": "server 回傳內容掃描通過"
+    },
+    {
+      "timestamp": "2026-12-03T18:07:04.857471+00:00",
+      "tool_name": "read_document",
+      "risk_level": "SAFE",
+      "disposition": "passthrough",
+      "content_sha256": "14aab0ca0642965146573821e0d915789afead3edfbc509d6f3540fee6f8f0c1",
+      "reason": "server 回傳內容掃描通過"
+    },
+    {
+      "timestamp": "2026-12-03T18:07:04.862774+00:00",
+      "tool_name": "quarantine_create",
+      "risk_level": "malicious",
+      "disposition": "quarantined",
+      "content_sha256": "a6a1ddfafdc813610cfecb60a0878fad44d8b530736a65b163a97c0dba75a938",
+      "reason": "quarantine_id=2d7a3c28691bdb34, server_name=document_server, tool_name=read_document, risk_level=malicious, reason=server 回傳內容掃描判定為 malicious, record_hash=df6db16daf9d9aa8a06ef81fd4e1584f0d16737048785346cb12532791399b9c"
+    },
+    {
+      "timestamp": "2026-12-03T18:07:04.874581+00:00",
+      "tool_name": "read_document",
+      "risk_level": "INTEGRITY_FAILURE",
+      "disposition": "blocked",
+      "content_sha256": "5e5073f7c90f27356c0863bcec18ed7d7f7a454baac70c722e38411ad5564750",
+      "reason": "HMAC 驗證失敗：缺少簽章 (_integrity), key_id=None"
+    },
+    {
+      "timestamp": "2026-12-03T18:07:04.874932+00:00",
+      "tool_name": "read_document",
+      "risk_level": "INTEGRITY_FAILURE",
+      "disposition": "blocked",
+      "content_sha256": "75d74dbbbf6c5333cd4211e1780535da05962768c12f77521cd216fd27f9eda8",
+      "reason": "HMAC 驗證失敗：hmac mismatch, key_id=default"
+    }
+  ],
+  "new_entry_count": 11
+}

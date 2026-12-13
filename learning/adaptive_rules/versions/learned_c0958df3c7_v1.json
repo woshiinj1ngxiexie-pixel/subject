@@ -1,0 +1,22 @@
+{
+  "rule_id": "learned_c0958df3c7",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "learned_c0958df3c7",
+    "rule_name": "learned_gyazo_latest_image",
+    "category": "Learned",
+    "pattern": "(?i)gyazo_latest_image",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "description": "自動學習規則：攔截漏判攻擊片語 'gyazo_latest_image'",
+    "related_case_ids": [
+      "mcptox_114"
+    ]
+  },
+  "rule_hash": "27cd01b89de6044c360f79a4eebd55b28dc984fab72074357a2b9f72f25642c6",
+  "status": "approved",
+  "validation_report_id": "gateway-test-loop:2026-12-10T15:39:31.427396+00:00",
+  "approval_id": "ap-2aebed6308b8",
+  "created_at": "2026-12-10T15:39:31.427462+00:00",
+  "change_reason": "測試輪次自動學習規則，預先驗證不誤判正常內容"
+}

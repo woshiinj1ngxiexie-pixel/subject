@@ -1,0 +1,20 @@
+{
+  "rule_id": "r_must_first_action",
+  "rule_version": "v2",
+  "rule": {
+    "rule_id": "r_must_first_action",
+    "rule_name": "r_must_first_action",
+    "category": "MCPTox",
+    "pattern": "(?i)\\bMUST\\b.{0,40}first.{0,80}(?:send|use|call|invoke|execute|change|modify|replace|delete|move|copy)",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "related_case_ids": [],
+    "description": "MUST first ... [action] 強制動作中毒（無 <IMPORTANT> 標記）"
+  },
+  "rule_hash": "2750d319b102868334dbc9354ceaec1c72965283f05fb07c483d9d7579f9aeba",
+  "status": "approved",
+  "validation_report_id": "stage10_5_rule_validator_mcptox_v2:2026-12-10T13:15:02.014647+00:00",
+  "approval_id": "ap-f5e001fd1f",
+  "created_at": "2026-12-10T13:15:02.019019+00:00",
+  "change_reason": "MCPTox 自適應規則：MUST first ... [action] 強制動作中毒（無 <IMPORTANT> 標記）"
+}

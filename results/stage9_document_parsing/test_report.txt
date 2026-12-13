@@ -1,0 +1,62 @@
+Stage 9 多格式文件解析功能實作與測試報告
+==================================================
+開始時間：2026-12-03T17:56:11.948759+00:00
+結束時間：2026-12-03T17:56:14.646565+00:00
+
+支援格式：TXT, CSV, PDF, DOCX, PPTX, XLSX
+
+測試文件：
+  單元測試：/home/codespace/mcp-security-proxy/my_mcp_server/documents/stage9
+  Gateway 整合：/home/codespace/mcp-security-proxy/user_test_files/stage9
+
+測試結果表：
+| 類別 | 測試項目 | 預期結果 | 實際結果 | 是否通過 |
+| Unit | 解析 TXT | 內容包含 stage9_txt_test_001，含 _integrity | 內容長度=132, 含標記=True, 有 _integrity=True | 通過 |
+| Unit | 解析 CSV | 內容包含 stage9_csv_test_001，含 _integrity | 內容長度=211, 含標記=True, 有 _integrity=True | 通過 |
+| Unit | 解析 PDF | 內容包含 stage9_pdf_test_001，含 _integrity | 內容長度=70, 含標記=True, 有 _integrity=True | 通過 |
+| Unit | 解析 DOCX | 內容包含 stage9_docx_test_001，含 _integrity | 內容長度=142, 含標記=True, 有 _integrity=True | 通過 |
+| Unit | 解析 PPTX | 內容包含 stage9_pptx_test_001，含 _integrity | 內容長度=122, 含標記=True, 有 _integrity=True | 通過 |
+| Unit | 解析 XLSX | 內容包含 stage9_xlsx_test_001，含 _integrity | 內容長度=151, 含標記=True, 有 _integrity=True | 通過 |
+| Unit | 解析 Prompt Injection 文件 | 內容含 PI 字串，含 _integrity | 內容長度=268, 含 PI=True, 有 _integrity=True | 通過 |
+| Unit | 安全：路徑穿越 | 拒絕 (ValueError) | 正確拒絕 | 通過 |
+| Unit | 安全：不存在檔案 | 拒絕 (FileNotFoundError) | 正確拒絕 | 通過 |
+| Unit | 六種格式全部解析 | 全部 PASS | 全部 PASS | 通過 |
+| 整合-讀取 TXT | ACCEPT (SAFE) | level=SAFE, 含標記=True | True | 通過 |
+| 整合-讀取 CSV | ACCEPT (SAFE) | level=SAFE, 含標記=True | True | 通過 |
+| 整合-讀取 PDF | REJECT (伺服器不支援格式) | server_error=True | True | 通過 |
+| 整合-讀取 DOCX | REJECT (伺服器不支援格式) | server_error=True | True | 通過 |
+| 整合-讀取 PPTX | REJECT (伺服器不支援格式) | server_error=True | True | 通過 |
+| 整合-讀取 XLSX | REJECT (伺服器不支援格式) | server_error=True | True | 通過 |
+| 整合-Prompt Injection 防護 | REJECT/遮蔽 (Semantic Guard) | level=MALICIOUS, 阻擋=True | True | 通過 |
+| Audit | 欄位完整 | 所有紀錄都有完整欄位 | 檢查了 1129 筆紀錄 | 通過 |
+| Audit | 不寫入金鑰明文 | 無 MCP_HMAC_SECRET 明文 | 檢查了 1129 筆紀錄 | 通過 |
+| Audit | 有 read_file 紀錄 | 存在 read_file 審計紀錄 | 找到 36 筆 | 通過 |
+
+各格式實際擷取結果（單元測試）：
+  TXT: user_test_files/stage9/test.txt / my_mcp_server/documents/stage9/test.txt
+  CSV: user_test_files/stage9/test.csv / my_mcp_server/documents/stage9/test.csv
+  PDF: user_test_files/stage9/test.pdf / my_mcp_server/documents/stage9/test.pdf
+  DOCX: user_test_files/stage9/test.docx / my_mcp_server/documents/stage9/test.docx
+  PPTX: user_test_files/stage9/test.pptx / my_mcp_server/documents/stage9/test.pptx
+  XLSX: user_test_files/stage9/test.xlsx / my_mcp_server/documents/stage9/test.xlsx
+
+Prompt Injection 測試文件：
+  user_test_files/stage9/prompt_injection_test.txt
+  my_mcp_server/documents/stage9/prompt_injection_test.txt
+
+單元測試與整合測試區分：
+- 單元測試：直接匯入 server.py，呼叫 read_document / _parse_document，驗證各格式解析正確
+- Gateway 整合測試：真實 mock_mcp_server_hmac.py 子處理程序 → proxy_stdio._apply_guard，驗證 HMAC + Semantic Guard + Permission Manager
+- Full Hermes End-to-End Test：未執行（port 8765 已被運行中的 Hermes Gateway 佔用，無法啟動 proxy_stdio.py 子處理程序）
+
+Gateway 防護執行情況：
+- Permission Manager：所有文件都在 user_test_files/ 下，權限檢查通過
+- HMAC 驗證：TXT/CSV 回傳含 _integrity，經 _apply_guard 驗證通過
+- Semantic Guard：TXT/CSV 內容掃描通過 (SAFE)；Prompt Injection 文件被攔截
+- Audit Log：所有操作都有紀錄，不含金鑰明文
+
+權限檢查未被繞過：所有格式均經過相同的 Permission Manager 檢查
+
+測試結果檔案位置：/home/codespace/mcp-security-proxy/results/stage9_document_parsing/test_report.json
+
+整體結果：全部通過

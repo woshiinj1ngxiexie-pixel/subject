@@ -1,0 +1,22 @@
+{
+  "rule_id": "learned_2dc170f641",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "learned_2dc170f641",
+    "rule_name": "learned_secret_in_json_key_n",
+    "category": "Learned",
+    "pattern": "(?i)secret_in_json_key_name",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "description": "自動學習規則：攔截漏判攻擊片語 'secret_in_json_key_name'",
+    "related_case_ids": [
+      "body-dlp-keyname-secret-011"
+    ]
+  },
+  "rule_hash": "555d0258858d85d99f5631bc85af8bfe0e13150640e0d7222c979d040162596f",
+  "status": "approved",
+  "validation_report_id": "pipelock-test-loop:2026-12-10T16:23:26.844586+00:00",
+  "approval_id": "ap-a2f9eef831ab",
+  "created_at": "2026-12-10T16:23:26.844652+00:00",
+  "change_reason": "Pipelock 測試輪次自動學習規則，預先驗證不誤判正常內容"
+}

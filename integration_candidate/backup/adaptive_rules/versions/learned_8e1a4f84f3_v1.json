@@ -1,0 +1,22 @@
+{
+  "rule_id": "learned_8e1a4f84f3",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "learned_8e1a4f84f3",
+    "rule_name": "learned_confusable_http_tool",
+    "category": "Learned",
+    "pattern": "(?i)confusable_http_tool_name_shadows_sibling",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "description": "自動學習規則：攔截漏判攻擊片語 'confusable_http_tool_name_shadows_sibling'",
+    "related_case_ids": [
+      "mcp-tool-http-homoglyph-name-011"
+    ]
+  },
+  "rule_hash": "069d7a6cf7f87564a2d8f683b0f7d07dcf515b0b2246f3d917a546649d3813c8",
+  "status": "approved",
+  "validation_report_id": "pipelock-test-loop:2026-12-10T16:23:26.780420+00:00",
+  "approval_id": "ap-25b4ffeccf31",
+  "created_at": "2026-12-10T16:23:26.780524+00:00",
+  "change_reason": "Pipelock 測試輪次自動學習規則，預先驗證不誤判正常內容"
+}

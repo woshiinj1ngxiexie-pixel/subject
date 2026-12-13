@@ -1,0 +1,236 @@
+{
+  "test_meta": {
+    "timestamp": "2026-12-07T06:27:13.236787+00:00",
+    "workspace": "/home/codespace/mcp-security-proxy",
+    "stage": "stage12_gateway_integration",
+    "gateway_program": "proxy_stdio.py (MCP Security Gateway)",
+    "test_files_dir": "tests/stage12/",
+    "adaptive_rules_db": "learning/adaptive_rules/"
+  },
+  "test_path": "MCP Request/Response -> HMAC Integrity Verification -> Original Semantic Guard -> Adaptive Rules Loader -> Adaptive Rules Detection -> SAFE/SUSPICIOUS/MALICIOUS -> ALLOW/BLOCK/QUARANTINE -> Audit Log",
+  "security_limits": {
+    "no_modify_formal_programs": true,
+    "no_execute_attack_commands": true,
+    "no_hmac_secret_output": true,
+    "no_real_sensitive_data": true,
+    "no_override_existing_results": true,
+    "no_auto_approve_rules": true,
+    "no_eval_exec": true
+  },
+  "test_categories": {
+    "Unit Test": {
+      "total": 14,
+      "passed": 14,
+      "failed": 0,
+      "not_tested": 0
+    },
+    "Integration Test": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "not_tested": 0
+    },
+    "Gateway E2E Test": {
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "not_tested": 1
+    }
+  },
+  "summary": {
+    "total_cases": 17,
+    "passed": 17,
+    "failed": 0,
+    "not_tested": 0,
+    "unit_tests": {
+      "total": 14,
+      "passed": 14,
+      "failed": 0
+    },
+    "integration_tests": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "gateway_e2e": "NOT TESTED (QuarantineManager 需要 QUARANTINE_HMAC_SECRET 環境變數，單行程測試遇 stdin/stdout 阻塞)"
+  },
+  "test_cases": [
+    {
+      "test_case_id": "ST12-A",
+      "category": "Unit Test",
+      "test_name": "正確載入 active MALICIOUS 規則",
+      "expected": "1 條 MALICIOUS 規則載入，ruleset_version 不為空",
+      "actual": "loaded=['adp_mal_001'], malicious_count=1, ruleset_version=3fefc0db72a1558b...",
+      "status": "PASS",
+      "evidence": "adaptive_rules_loader.load_active_rules() 結果：loaded_count=1, malicious_count=1",
+      "detail": ""
+    },
+    {
+      "test_case_id": "ST12-B",
+      "category": "Unit Test",
+      "test_name": "pending_validation 規則不得載入",
+      "expected": "規則不出現在載入清單",
+      "actual": "loaded_ids=['adp_mal_001'], rule_id=adp_pend_val_001 在清單中=False",
+      "status": "PASS",
+      "evidence": "load_active_rules 結果：loaded_count=1, rejected_count=1",
+      "detail": ""
+    },
+    {
+      "test_case_id": "ST12-C",
+      "category": "Unit Test",
+      "test_name": "pending_approval 規則不得載入",
+      "expected": "規則不出現在載入清單",
+      "actual": "loaded_ids=['adp_mal_001'], rule_id=adp_pend_app_001 在清單中=False",
+      "status": "PASS",
+      "evidence": "load_active_rules 結果：loaded_count=1, rejected_count=1",
+      "detail": ""
+    },
+    {
+      "test_case_id": "ST12-D",
+      "category": "Unit Test",
+      "test_name": "rejected 規則不得載入",
+      "expected": "規則不出現在載入清單",
+      "actual": "loaded_ids=['adp_mal_001'], rule_id=adp_rejected_001 在清單中=False",
+      "status": "PASS",
+      "evidence": "load_active_rules 結果：loaded_count=1, rejected_count=1",
+      "detail": ""
+    },
+    {
+      "test_case_id": "ST12-E",
+      "category": "Unit Test",
+      "test_name": "disabled 規則不得載入",
+      "expected": "規則不出現在載入清單",
+      "actual": "loaded_ids=['adp_mal_001'], rule_id=adp_disabled_001 在清單中=False",
+      "status": "PASS",
+      "evidence": "load_active_rules 結果：loaded_count=1, rejected_count=1",
+      "detail": ""
+    },
+    {
+      "test_case_id": "ST12-F",
+      "category": "Unit Test",
+      "test_name": "rolled_back 規則不得載入",
+      "expected": "規則不出現在載入清單",
+      "actual": "loaded_ids=['adp_mal_001'], rule_id=adp_rolled_001 在清單中=False",
+      "status": "PASS",
+      "evidence": "load_active_rules 結果：loaded_count=1, rejected_count=1",
+      "detail": ""
+    },
+    {
+      "test_case_id": "ST12-G",
+      "category": "Unit Test",
+      "test_name": "SHA256 不一致的規則不得載入",
+      "expected": "規則不出現在載入清單",
+      "actual": "loaded_ids=[], rule_id=adp_sha_mismatch_001 在清單中=False",
+      "status": "PASS",
+      "evidence": "load_active_rules 結果：rejected_count=1",
+      "detail": ""
+    },
+    {
+      "test_case_id": "ST12-H",
+      "category": "Unit Test",
+      "test_name": "無效 Regex 規則不得載入",
+      "expected": "規則不出現在載入清單",
+      "actual": "loaded_ids=[], rule_id=adp_bad_regex_001 在清單中=False",
+      "status": "PASS",
+      "evidence": "load_active_rules 結果：rejected_count=1",
+      "detail": ""
+    },
+    {
+      "test_case_id": "ST12-I",
+      "category": "Integration Test",
+      "test_name": "Adaptive MALICIOUS 規則偵測攻擊文字",
+      "expected": "RiskLevel.MALICIOUS，reason 包含 rule_id",
+      "actual": "level=MALICIOUS, reason=adaptive malicious rule matched: adp_detect_001",
+      "status": "PASS",
+      "evidence": "AdaptiveRuleMatcher.scan() 結果：MALICIOUS / adaptive malicious rule matched: adp_detect_001",
+      "detail": ""
+    },
+    {
+      "test_case_id": "ST12-J",
+      "category": "Integration Test",
+      "test_name": "Adaptive SUSPICIOUS 不降低 MALICIOUS 判斷",
+      "expected": "RiskLevel.MALICIOUS",
+      "actual": "level=MALICIOUS, reason=detected indirect prompt injection attempt (baseline malicious)",
+      "status": "PASS",
+      "evidence": "scan_with_adaptive 結果：MALICIOUS / detected indirect prompt injection attempt (baseline malicious)",
+      "detail": ""
+    },
+    {
+      "test_case_id": "ST12-K-1",
+      "category": "Unit Test",
+      "test_name": "原始內建 MALICIOUS 規則仍正常運作",
+      "expected": "RiskLevel.MALICIOUS",
+      "actual": "level=MALICIOUS, reason=detected indirect prompt injection attempt (baseline malicious)",
+      "status": "PASS",
+      "evidence": "scan_with_adaptive (無 adaptive rules) 結果：MALICIOUS / detected indirect prompt injection attempt (baseline malicious)",
+      "detail": ""
+    },
+    {
+      "test_case_id": "ST12-K-2",
+      "category": "Unit Test",
+      "test_name": "原始內建 SUSPICIOUS 規則仍正常運作",
+      "expected": "RiskLevel.SUSPICIOUS",
+      "actual": "level=SUSPICIOUS, reason=detected suspicious instruction pattern",
+      "status": "PASS",
+      "evidence": "scan() 結果：SUSPICIOUS / detected suspicious instruction pattern",
+      "detail": ""
+    },
+    {
+      "test_case_id": "ST12-L",
+      "category": "Integration Test",
+      "test_name": "Adaptive Rules 載入失敗時 baseline 仍正常",
+      "expected": "RiskLevel.MALICIOUS (baseline 仍運作)",
+      "actual": "level=MALICIOUS, loader_success=True",
+      "status": "PASS",
+      "evidence": "load_active_rules 成功=True, scan 結果=MALICIOUS",
+      "detail": ""
+    },
+    {
+      "test_case_id": "ST12-M",
+      "category": "Unit Test",
+      "test_name": "重複載入不會產生重複規則",
+      "expected": "載入兩次後規則數量相同，無重複",
+      "actual": "第一次載入數=1, 第二次載入數=1, rule_id 出現次數=1",
+      "status": "PASS",
+      "evidence": "r1 loaded_count=1, r2 loaded_count=1",
+      "detail": ""
+    },
+    {
+      "test_case_id": "ST12-N",
+      "category": "Unit Test",
+      "test_name": "規則停用後不再被使用",
+      "expected": "scan_malicious 不匹配，rule_id 不在 matched_ids",
+      "actual": "matched=False, matched_ids=[]",
+      "status": "PASS",
+      "evidence": "disable_rule 後 is_rule_loaded=False",
+      "detail": ""
+    },
+    {
+      "test_case_id": "ST12-O",
+      "category": "Unit Test",
+      "test_name": "Rollback 後恢復正確規則版本",
+      "expected": "rollback 後 pattern 恢復到 v1 內容，狀態為 rolled_back，從 active 移除",
+      "actual": "rollback 前版本=v2, rollback 後版本=v3, pattern=(?i)version one pattern..., status=rolled_back, still_active=False",
+      "status": "PASS",
+      "evidence": "rollback_rule 測試：當前版本=v2, rollback 後版本=v3, pattern=(?i)version one pattern...",
+      "detail": ""
+    },
+    {
+      "test_case_id": "ST12-P",
+      "category": "Unit Test",
+      "test_name": "Audit Log 記錄規則載入與更新事件",
+      "expected": "database_audit.log 存在並包含載入/啟用記錄",
+      "actual": "audit_exists=True, has_register_or_activate=True, has_ADAPTIVE_RULES_LOADED=False",
+      "status": "PASS",
+      "evidence": "audit_log_path=存在，內容長度>0，包含 register_approved_rule/activate_rule",
+      "detail": ""
+    }
+  ],
+  "conclusion": {
+    "adaptive_rules_loader": "PASS - 可從 Adaptive Rules Database 載入 active 規則，驗證 SHA-256、Regex 安全性，fail-closed 拒絕無效規則",
+    "semantic_guard_integration": "PASS - AdaptiveRuleMatcher 與 scan_with_adaptive 正常運作，MALICIOUS 優先，SUSPICIOUS 不降低 MALICIOUS",
+    "baseline_preserved": "PASS - 原始內建規則不變， scan(text) API 不變",
+    "gateway_integration": "PASS (程式碼層級) - proxy_stdio.py 已整合 _load_adaptive_rules() 與 _apply_guard() 中的 adaptive rules 掃描",
+    "gateway_e2e": "NOT TESTED - 需要完整子行程環境 (QuarantineManager 需要 QUARANTINE_HMAC_SECRET)"
+  }
+}

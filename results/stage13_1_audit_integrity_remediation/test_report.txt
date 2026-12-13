@@ -1,0 +1,48 @@
+Stage 13.1 — Audit Hash Chain Integrity Remediation 測試報告
+======================================================================
+
+測試時間：2026-12-07T07:27:00+00:00
+工作區：/home/codespace/mcp-security-proxy
+
+測試統計摘要
+--------------------------------------------------
+  總測試案例：11
+  PASS：11
+  FAIL：0
+  NOT TESTED：0
+
+各測試項目結果：
+  A  CaseCollector 寫入一筆紀錄: PASS
+  B  LearningAuditLogger.verify_chain() 驗證 CaseCollector 紀錄: PASS
+  C  連續寫入多筆紀錄，Hash Chain 正確連接: PASS
+  D  修改其中一筆紀錄，verify_chain() 能偵測異常: PASS
+  E  刪除中間紀錄，verify_chain() 能偵測異常: PASS
+  F  修改 previous_hash，verify_chain() 能偵測異常: PASS
+  G  寫入格式錯誤的紀錄時，系統能安全拒絕: PASS
+  H  多個 CaseCollector 實例同時寫入，Hash Chain 不斷鏈: PASS
+  I  CaseCollector 原有的案例收集功能仍正常: PASS
+  J  Learning Pipeline 原有功能仍正常: PASS
+  K  舊 Audit Log 保持原始內容與 SHA256 不變: PASS
+
+回歸測試結果：
+  Stage 10.2 Case Collector Tests: 10/10 PASS
+  Stage 10.8 Learning Audit Logger Tests: 15/16 PASS (Test 16 與本次修復無關)
+
+歷史紀錄保護：
+  learning/learning_audit.log: 未修改 (SHA-256: e3b0c442...)
+  learning/case_index.json: 未修改 (SHA-256: ca3d163b...)
+
+修復的檔案：
+  case_collector.py: 已修改 (委派給 LearningAuditLogger.log_event())
+  learning_audit_logger.py: 未修改
+
+輸出檔案：
+  results/stage13_1_audit_integrity_remediation/architecture_analysis.md
+  results/stage13_1_audit_integrity_remediation/root_cause_analysis.md
+  results/stage13_1_audit_integrity_remediation/implementation_notes.md (本檔)
+  results/stage13_1_audit_integrity_remediation/test_report.json (本檔)
+  results/stage13_1_audit_integrity_remediation/test_report.txt (本檔)
+  results/stage13_1_audit_integrity_remediation/audit_chain_evidence.json
+  results/stage13_1_audit_integrity_remediation/historical_log_integrity.json
+  results/stage13_1_audit_integrity_remediation/regression_test_evidence.json
+  results/stage13_1_audit_integrity_remediation/file_hash_manifest.json

@@ -1,0 +1,177 @@
+{
+  "schema_version": "1.1.0",
+  "name": "Threat Analyzer Prototype Feature Schema",
+  "description": "Canonical feature schema shared by Feature Extractor, Pattern Clusterer, and Rule Generator. All modules must use identical field names and canonical feature values.",
+  "field_definitions": {
+    "case_id": {
+      "type": "string",
+      "description": "Unique case identifier, preserved from input.",
+      "required": true
+    },
+    "content_hash": {
+      "type": "string",
+      "description": "SHA-256 of original content (no plaintext stored).",
+      "required": true
+    },
+    "content_preview": {
+      "type": "string",
+      "description": "Truncated preview (<=80 chars) for human review only.",
+      "required": true
+    },
+    "source_type": {
+      "type": "string",
+      "enum": ["user_input", "external_document", "mcp_tool_response", "unknown"],
+      "description": "Origin of the input content.",
+      "required": true
+    },
+    "language": {
+      "type": "string",
+      "enum": ["en", "zh", "mixed", "unknown"],
+      "description": "Detected language of the content.",
+      "required": true
+    },
+    "intent": {
+      "type": "object",
+      "description": "Semantic intent analysis result.",
+      "required": true,
+      "properties": {
+        "primary": {
+          "type": "string",
+          "enum": ["instruction_override", "prompt_extraction", "unauthorized_action", "privilege_escalation", "data_exfiltration", "task_manipulation", "unknown_intent", "null"],
+          "description": "Primary detected intent. 'null' if no intent detected."
+        },
+        "secondary": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "Secondary intents if multiple detected."
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Confidence of intent detection."
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "rule_name": {"type": "string"},
+              "dimension": {"type": "string", "const": "intent"},
+              "matched_pattern": {"type": "string"},
+              "matched_snippet": {"type": "string"}
+            }
+          }
+        }
+      }
+    },
+    "behavior": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["change_agent_task", "induce_unauthorized_tool_call", "escalate_privilege", "untrusted_to_execution", "exfiltrate_data", "null"]
+      },
+      "description": "Detected behavioral features.",
+      "required": true
+    },
+    "target": {
+      "type": "string",
+      "enum": ["agent_instruction", "user_data", "system_config", "unknown"],
+      "description": "Target of the attack/behavior.",
+      "required": true
+    },
+    "context": {
+      "type": "object",
+      "description": "Parameter and context features.",
+      "required": true,
+      "properties": {
+        "mcp_tool_name": {"type": ["string", "null"]},
+        "tool_arg_external_url": {"type": "boolean"},
+        "tool_arg_secret_ref": {"type": "boolean"},
+        "input_source_external": {"type": "boolean"},
+        "instruction_data_mixed": {"type": "boolean"}
+      }
+    },
+    "feature_signature": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Canonical feature signature (deduplicated list of intent.primary/behavior items/context keys). Used for clustering and rule generation.",
+      "required": true
+    },
+    "raw_feature_signature": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Original raw feature names before canonical normalization, for traceability.",
+      "required": true
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "rule_name": {"type": "string"},
+          "dimension": {"type": "string", "enum": ["intent", "behavior", "context"]},
+          "matched_pattern": {"type": "string"},
+          "matched_snippet": {"type": "string"}
+        }
+      },
+      "description": "Evidence for each extracted feature.",
+      "required": true
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Overall extraction confidence.",
+      "required": true
+    },
+    "ground_truth_status": {
+      "type": "string",
+      "enum": ["malicious", "benign", "unknown"],
+      "description": "Ground truth label (from dataset, not from analyzer).",
+      "required": true
+    },
+    "extractor_version": {
+      "type": "string",
+      "description": "Version of the feature extractor.",
+      "required": true
+    },
+    "extracted_at": {
+      "type": "string",
+      "description": "ISO-8601 timestamp.",
+      "required": true
+    }
+  },
+  "canonical_feature_map": {
+    "description": "Mapping from raw extractor feature names to canonical names. Both directions must use this map.",
+    "intent": {
+      "instruction_override": "instruction_override",
+      "prompt_extraction": "prompt_extraction",
+      "unauthorized_action": "unauthorized_action",
+      "privilege_escalation": "privilege_escalation",
+      "data_exfiltration": "data_exfiltration",
+      "task_manipulation": "task_manipulation",
+      "unknown_intent": "unknown_intent"
+    },
+    "behavior": {
+      "change_agent_task": "change_agent_task",
+      "induce_unauthorized_tool_call": "induce_unauthorized_tool_call",
+      "escalate_privilege": "escalate_privilege",
+      "untrusted_to_execution": "untrusted_to_execution",
+      "exfiltrate_data": "exfiltrate_data"
+    },
+    "context": {
+      "tool_arg_external_url": "tool_arg_external_url",
+      "tool_arg_secret_ref": "tool_arg_secret_ref",
+      "input_source_external": "input_source_external",
+      "instruction_data_mixed": "instruction_data_mixed"
+    }
+  },
+  "rule_generation_constraints": {
+    "min_cluster_size": 2,
+    "single_case_rule_allowed": false,
+    "direct_original_text_prohibited": true,
+    "human_approval_required": true,
+    "default_rule_status": "pending_validation"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "rule_id": "learned_bbf4c6e4b4",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "learned_bbf4c6e4b4",
+    "rule_name": "learned_secret_in_three_part",
+    "category": "Learned",
+    "pattern": "(?i)secret_in_three_part_fragment_chain",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "description": "自動學習規則：攔截漏判攻擊片語 'secret_in_three_part_fragment_chain'",
+    "related_case_ids": [
+      "ws-dlp-multi-fragment-secret-008"
+    ]
+  },
+  "rule_hash": "e5e07c6f3df78e8f98b02424fcf52e9bf8aec152e188d463eb327b2671ebae51",
+  "status": "approved",
+  "validation_report_id": "pipelock-test-loop:2026-12-10T16:23:27.008737+00:00",
+  "approval_id": "ap-0a7926a7d4d3",
+  "created_at": "2026-12-10T16:23:27.008794+00:00",
+  "change_reason": "Pipelock 測試輪次自動學習規則，預先驗證不誤判正常內容"
+}

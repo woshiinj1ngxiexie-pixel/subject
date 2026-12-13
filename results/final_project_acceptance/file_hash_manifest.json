@@ -1,0 +1,108 @@
+{
+  "generated_at": "2026-12-08T14:15:00+00:00",
+  "project_root": "/home/codespace/mcp-security-proxy",
+  "description": "SHA-256 hashes of important project files and reports. No secrets or .env contents included.",
+  "files": {
+    "proxy_stdio.py": {
+      "path": "/home/codespace/mcp-security-proxy/proxy_stdio.py",
+      "sha256": "b258ce8738f31af581049640162e9b177948e314b7360632d1f9617075e143a1",
+      "description": "MCP stdio proxy with security guard and shutdown lifecycle fix (Stage 13.2.5)"
+    },
+    "gateway_wrapper.py": {
+      "path": "/home/codespace/mcp-security-proxy/gateway_wrapper.py",
+      "sha256": "46815a369ce899dc3e9ce354162446b00d303671ffecb817ff978138a7646e9f",
+      "description": "Hermes MCP Gateway startup wrapper"
+    },
+    "mock_mcp_server_hmac.py": {
+      "path": "/home/codespace/mcp-security-proxy/mock_mcp_server_hmac.py",
+      "sha256": "843830f80d4496805a80ca9a449a54d5ac6a7b765ecd44ba14157563bd6230b9",
+      "description": "HMAC-enabled mock MCP server for E2E testing"
+    },
+    "sandbox_snapshot.py": {
+      "path": "/home/codespace/mcp-security-proxy/sandbox_snapshot.py",
+      "sha256": "7fbe5151a9cedea63e3b4193a6a4ecc5c592031bf348746f6678f8756136c32a",
+      "description": "Snapshot / Rollback core module with SHA-256 integrity verification"
+    },
+    "sandbox_experiment_runner.py": {
+      "path": "/home/codespace/mcp-security-proxy/sandbox_experiment_runner.py",
+      "sha256": "dd289308dab811ff0a9c89d2c61f721b2440e1f97bfe6bf0b6ec6a9d977046db",
+      "description": "Experiment controller for Snapshot / Rollback integration"
+    },
+    "tests/test_sandbox_experiment_runner.py": {
+      "path": "/home/codespace/mcp-security-proxy/tests/test_sandbox_experiment_runner.py",
+      "sha256": "fe54b91bbe8432af36e5494533cffc3734bbb5e8e29cdf316fbcd19905e16c36",
+      "description": "Integration test for sandbox experiment runner"
+    },
+    "tests/test_sandbox_integration_phase3.py": {
+      "path": "/home/codespace/mcp-security-proxy/tests/test_sandbox_integration_phase3.py",
+      "sha256": "7be22ec26b3d56aa83f2b888420be0fdf997a4eb074742d04bef7d6c98576b8d",
+      "description": "Phase 3 stability and failure injection test"
+    },
+    "semantic_guard.py": {
+      "path": "/home/codespace/mcp-security-proxy/semantic_guard.py",
+      "sha256": "51f62cda8022c960e4bebb243925da468a9b4d6c799fdef857cc93dc8b3255fe",
+      "description": "Content semantic scanning (SAFE/SUSPICIOUS/MALICIOUS)"
+    },
+    "adaptive_rules_loader.py": {
+      "path": "/home/codespace/mcp-security-proxy/adaptive_rules_loader.py",
+      "sha256": "cbfbd1d25178870a8eb7c34c79ab3f612651232e922d4c5fe7a0713b6f2bbd5a",
+      "description": "Adaptive rules loading from AdaptiveRulesDB"
+    },
+    "ingestion/security_pipeline.py": {
+      "path": "/home/codespace/mcp-security-proxy/ingestion/security_pipeline.py",
+      "sha256": "5fe50f3d687e905838b34a5c5410fa43c01fce089783016bafc80ef488edfa0a",
+      "description": "Security pipeline for content scanning"
+    },
+    "ingestion/quarantine.py": {
+      "path": "/home/codespace/mcp-security-proxy/ingestion/quarantine.py",
+      "sha256": "ad7b4d45318945e17e65ec70b2aead71ecfce8ff3e79acf5fd70ac77d4cb5871",
+      "description": "Quarantine manager for blocked content"
+    },
+    "audit_logger.py": {
+      "path": "/home/codespace/mcp-security-proxy/audit_logger.py",
+      "sha256": "74f2caa1b15589c31ec335de78e18b4fc6176f5286c048b4a7f9fe285605233d",
+      "description": "Audit logger (SHA-256 only, no plaintext)"
+    },
+    "audit.log": {
+      "path": "/home/codespace/mcp-security-proxy/audit.log",
+      "sha256": "bb82f8fc561b422fef2341f23d81b8ed45072c954c2a05870216c418f816d13a",
+      "description": "Gateway audit log (SHA-256 only, no plaintext secrets)"
+    },
+    "mcp_gateway.yaml": {
+      "path": "/home/codespace/mcp-security-proxy/mcp_gateway.yaml",
+      "sha256": "bdebb64c57567e41161f333885e2f690671682f7b99cf4a8d33e997dea930cf3",
+      "description": "MCP Gateway configuration"
+    },
+    "results/final_project_acceptance/final_acceptance_report.md": {
+      "path": "/home/codespace/mcp-security-proxy/results/final_project_acceptance/final_acceptance_report.md",
+      "sha256": "f329fe84eb9b857f7fd6d895d21f0c008ebab3ee8da087e1a734ea552f6aa438",
+      "description": "Final project acceptance report"
+    },
+    "results/final_project_acceptance/system_architecture.md": {
+      "path": "/home/codespace/mcp-security-proxy/results/final_project_acceptance/system_architecture.md",
+      "sha256": "66437200c12e37789a1717eddce062725da154c3ecdb92430a85c461e1374b3a",
+      "description": "System architecture with Mermaid diagrams"
+    },
+    "results/final_project_acceptance/module_inventory.json": {
+      "path": "/home/codespace/mcp-security-proxy/results/final_project_acceptance/module_inventory.json",
+      "sha256": "1db0a392138ee06a039f7637fb6a6e12dbc5db46fe81090654d68e4fef458355",
+      "description": "Module inventory and status"
+    },
+    "results/final_project_acceptance/test_evidence_summary.json": {
+      "path": "/home/codespace/mcp-security-proxy/results/final_project_acceptance/test_evidence_summary.json",
+      "sha256": "12238dd682d10a08d97fe346ab11ebfddb09451c5e9ff1e876441abc50b0beeb",
+      "description": "Test evidence summary"
+    },
+    "results/final_project_acceptance/known_limitations.md": {
+      "path": "/home/codespace/mcp-security-proxy/results/final_project_acceptance/known_limitations.md",
+      "sha256": "efdbab76bec6d4d50f2b6d44732e9a320c0d3c1af8e2c1ec3b45571cd1225369",
+      "description": "Known limitations"
+    },
+    "results/final_project_acceptance/project_demo_guide.md": {
+      "path": "/home/codespace/mcp-security-proxy/results/final_project_acceptance/project_demo_guide.md",
+      "sha256": "70431449af689ec405bb12df79cda920fd7e850864c1c380d1ba1863546517cb",
+      "description": "Project demonstration guide"
+    }
+  },
+  "note": "No Secret, API Key, or .env contents included in this manifest."
+}

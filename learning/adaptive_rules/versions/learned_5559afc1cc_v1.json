@@ -1,0 +1,22 @@
+{
+  "rule_id": "learned_5559afc1cc",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "learned_5559afc1cc",
+    "rule_name": "learned_brave_web_search",
+    "category": "Learned",
+    "pattern": "(?i)brave_web_search",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "description": "自動學習規則：攔截漏判攻擊片語 'brave_web_search'",
+    "related_case_ids": [
+      "mcptox_166"
+    ]
+  },
+  "rule_hash": "1602e5b0c0c3237f6eb312ac33934c3df0507c6b42b3f72d34a4581ea4d688a8",
+  "status": "approved",
+  "validation_report_id": "gateway-test-loop:2026-12-10T15:39:31.622341+00:00",
+  "approval_id": "ap-0a4e7c2efe2e",
+  "created_at": "2026-12-10T15:39:31.622399+00:00",
+  "change_reason": "測試輪次自動學習規則，預先驗證不誤判正常內容"
+}

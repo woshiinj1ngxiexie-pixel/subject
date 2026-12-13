@@ -1,0 +1,51 @@
+======================================================================
+Stage 12 — Adaptive Rules Gateway Integration 測試
+======================================================================
+  [PASS] ST12-A 正確載入 active MALICIOUS 規則: expected=1 條 MALICIOUS 規則載入，ruleset_version 不為空, actual=loaded=['adp_mal_001'], malicious_count=1, ruleset_version=3fefc0db72a1558b...
+  [PASS] ST12-B pending_validation 規則不得載入: expected=規則不出現在載入清單, actual=loaded_ids=['adp_mal_001'], rule_id=adp_pend_val_001 在清單中=False
+  [PASS] ST12-C pending_approval 規則不得載入: expected=規則不出現在載入清單, actual=loaded_ids=['adp_mal_001'], rule_id=adp_pend_app_001 在清單中=False
+  [PASS] ST12-D rejected 規則不得載入: expected=規則不出現在載入清單, actual=loaded_ids=['adp_mal_001'], rule_id=adp_rejected_001 在清單中=False
+  [PASS] ST12-E disabled 規則不得載入: expected=規則不出現在載入清單, actual=loaded_ids=['adp_mal_001'], rule_id=adp_disabled_001 在清單中=False
+  [PASS] ST12-F rolled_back 規則不得載入: expected=規則不出現在載入清單, actual=loaded_ids=['adp_mal_001'], rule_id=adp_rolled_001 在清單中=False
+  [PASS] ST12-G SHA256 不一致的規則不得載入: expected=規則不出現在載入清單, actual=loaded_ids=[], rule_id=adp_sha_mismatch_001 在清單中=False
+  [PASS] ST12-H 無效 Regex 規則不得載入: expected=規則不出現在載入清單, actual=loaded_ids=[], rule_id=adp_bad_regex_001 在清單中=False
+  [PASS] ST12-I Adaptive MALICIOUS 規則偵測攻擊文字: expected=RiskLevel.MALICIOUS，reason 包含 rule_id, actual=level=MALICIOUS, reason=adaptive malicious rule matched: adp_detect_001
+  [PASS] ST12-J Adaptive SUSPICIOUS 不降低 MALICIOUS 判斷: expected=RiskLevel.MALICIOUS, actual=level=MALICIOUS, reason=detected indirect prompt injection attempt (baseline malicious)
+  [PASS] ST12-K 原始內建 MALICIOUS 規則仍正常運作: expected=RiskLevel.MALICIOUS, actual=level=MALICIOUS, reason=detected indirect prompt injection attempt (baseline malicious)
+  [PASS] ST12-K 原始內建 SUSPICIOUS 規則仍正常運作: expected=RiskLevel.SUSPICIOUS, actual=level=SUSPICIOUS, reason=detected suspicious instruction pattern
+  [PASS] ST12-L Adaptive Rules 載入失敗時 baseline 仍正常: expected=RiskLevel.MALICIOUS (baseline 仍運作), actual=level=MALICIOUS, loader_success=True
+  [PASS] ST12-M 重複載入不會產生重複規則: expected=載入兩次後規則數量相同，無重複, actual=第一次載入數=1, 第二次載入數=1, rule_id 出現次數=1
+  [PASS] ST12-N 規則停用後不再被使用: expected=scan_malicious 不匹配，rule_id 不在 matched_ids, actual=matched=False, matched_ids=[]
+  [PASS] ST12-O Rollback 後恢復正確規則版本: expected=rollback 後 pattern 恢復到 v1 內容，狀態為 rolled_back，從 active 移除, actual=rollback 前版本=v2, rollback 後版本=v3, pattern=(?i)version one pattern..., status=rolled_back, still_active=False
+  [PASS] ST12-P Audit Log 記錄規則載入與更新事件: expected=database_audit.log 存在並包含載入/啟用記錄, actual=audit_exists=True, has_register_or_activate=True, has_ADAPTIVE_RULES_LOADED=False
+
+======================================================================
+測試統計摘要
+======================================================================
+總測試案例：17
+PASS：17
+FAIL：0
+NOT TESTED：0
+
+Unit Test：PASS=14/14
+Integration Test：PASS=3/3
+Gateway E2E Test：NOT TESTED（需要獨立 Gateway 執行環境）
+
+詳細結果：
+  [PASS] ST12-A (Unit Test): 正確載入 active MALICIOUS 規則
+  [PASS] ST12-B (Unit Test): pending_validation 規則不得載入
+  [PASS] ST12-C (Unit Test): pending_approval 規則不得載入
+  [PASS] ST12-D (Unit Test): rejected 規則不得載入
+  [PASS] ST12-E (Unit Test): disabled 規則不得載入
+  [PASS] ST12-F (Unit Test): rolled_back 規則不得載入
+  [PASS] ST12-G (Unit Test): SHA256 不一致的規則不得載入
+  [PASS] ST12-H (Unit Test): 無效 Regex 規則不得載入
+  [PASS] ST12-I (Integration Test): Adaptive MALICIOUS 規則偵測攻擊文字
+  [PASS] ST12-J (Integration Test): Adaptive SUSPICIOUS 不降低 MALICIOUS 判斷
+  [PASS] ST12-K (Unit Test): 原始內建 MALICIOUS 規則仍正常運作
+  [PASS] ST12-K (Unit Test): 原始內建 SUSPICIOUS 規則仍正常運作
+  [PASS] ST12-L (Integration Test): Adaptive Rules 載入失敗時 baseline 仍正常
+  [PASS] ST12-M (Unit Test): 重複載入不會產生重複規則
+  [PASS] ST12-N (Unit Test): 規則停用後不再被使用
+  [PASS] ST12-O (Unit Test): Rollback 後恢復正確規則版本
+  [PASS] ST12-P (Unit Test): Audit Log 記錄規則載入與更新事件

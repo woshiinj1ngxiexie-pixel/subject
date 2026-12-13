@@ -1,0 +1,148 @@
+{
+  "stage": "stage10_8_learning_audit_logger",
+  "description": "Learning Audit Logger 獨立測試：稽核紀錄與 Hash Chain 驗證",
+  "start_time": "2026-12-07T07:27:02.897299+00:00",
+  "end_time": "2026-12-07T07:27:03.010985+00:00",
+  "results_dir": "/home/codespace/mcp-security-proxy/results/stage10_8_learning_audit_logger",
+  "test_log_dir": "/home/codespace/.hermes/cache/scratch/stage10_8_learning_audit_logger",
+  "known_limitations": [
+    "SHA-256 Hash Chain 能偵測部分紀錄竄改，但不能單獨防止有權限者重建整條鏈",
+    "建議搭配離線備份或不可變儲存以獲得更強保證"
+  ],
+  "summary": {
+    "total_tests": 16,
+    "passed_tests": 15,
+    "failed_tests": 1,
+    "all_passed": false
+  },
+  "details": [
+    {
+      "test": "1. 正常事件寫入",
+      "expected": "事件寫入後回傳 event_id 與 record_hash，檔案有一筆紀錄",
+      "actual": "event_id=evt_2c6af13f..., record_hash_len=64, line_count=1",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-07T07:27:02.900753+00:00"
+    },
+    {
+      "test": "2. 多筆事件連續寫入",
+      "expected": "連續寫入 10 筆，檔案恰好有 10 行",
+      "actual": "寫入=10, 檔案行數=10",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-07T07:27:02.916218+00:00"
+    },
+    {
+      "test": "3. Hash Chain 驗證",
+      "expected": "verify_chain 回傳 valid=True，紀錄數正確",
+      "actual": "valid=True, total=5, reason=Hash Chain 完整，未偵測到竄改",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-07T07:27:02.924506+00:00"
+    },
+    {
+      "test": "4. 修改紀錄偵測",
+      "expected": "竊改後 verify_chain 回傳 valid=False",
+      "actual": "valid=False, errors=1",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-07T07:27:02.929337+00:00"
+    },
+    {
+      "test": "5. 刪除紀錄偵測",
+      "expected": "刪除後 verify_chain 回傳 valid=False",
+      "actual": "valid=False, errors=['第 2 筆 previous_hash 不符（期望 82b4591ca40f4076，實際 265d4db8ab6b213b）']",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-07T07:27:02.935513+00:00"
+    },
+    {
+      "test": "6. 插入紀錄偵測",
+      "expected": "插入後 verify_chain 回傳 valid=False",
+      "actual": "valid=False, errors=['第 2 筆 previous_hash 不符（期望 03325b54fd7a3765，實際 empty）']",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-07T07:27:02.940456+00:00"
+    },
+    {
+      "test": "7. 順序變更偵測",
+      "expected": "順序變更後 verify_chain 回傳 valid=False",
+      "actual": "valid=False, errors=['第 1 筆 previous_hash 不符（期望 empty，實際 93e0ebdcc99f0a0a）']",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-07T07:27:02.951695+00:00"
+    },
+    {
+      "test": "8. 空日誌驗證",
+      "expected": "空日誌 verify_chain 回傳 valid=True，紀錄數 0",
+      "actual": "valid=True, total=0",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-07T07:27:02.952393+00:00"
+    },
+    {
+      "test": "9. 多程序寫入安全",
+      "expected": "兩個執行緒各寫入 10 筆，總計 20 筆，Hash Chain 完整",
+      "actual": "行數=20, 預期=20, chain_valid=True, errors=[]",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-07T07:27:02.990755+00:00"
+    },
+    {
+      "test": "10. 寫入失敗回報",
+      "expected": "寫入唯讀檔案拋出 WriteError",
+      "actual": "正確拋出：寫入 audit log 失敗：[Errno 13] Permission denied: '/home/codespace/.hermes/cache/scratch/stage10_8_learning_audit_logger/readonly/learning_audit.log'",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-07T07:27:02.991409+00:00"
+    },
+    {
+      "test": "11. 敏感資訊遮罩",
+      "expected": "日誌中不含 API Key / HMAC Secret 明文",
+      "actual": "no_secret_in_log=True",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-07T07:27:02.996374+00:00"
+    },
+    {
+      "test": "12. 不記錄原始攻擊內容",
+      "expected": "日誌不含原始攻擊內容，僅含 case_id 與 content_hash",
+      "actual": "attack_content_in_log=False, case_id_in_log=True",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-07T07:27:02.999440+00:00"
+    },
+    {
+      "test": "13. 依 rule_id 查詢",
+      "expected": "rule_query_1 有 2 筆事件",
+      "actual": "查詢到 2 筆，全部 rule_id 正確=True",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-07T07:27:03.005172+00:00"
+    },
+    {
+      "test": "14. 依 case_id 查詢",
+      "expected": "case_q_1 有 2 筆事件",
+      "actual": "查詢到 2 筆，全部 case_id 正確=True",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-07T07:27:03.010764+00:00"
+    },
+    {
+      "test": "15. 不修改原有 audit_logger.py",
+      "expected": "audit_logger.py 存在且未被本階段修改",
+      "actual": "mtime=2026-11-16, today=2026-12-07",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-07T07:27:03.010860+00:00"
+    },
+    {
+      "test": "16. 不修改正式防護程式",
+      "expected": "semantic_guard.py 與 proxy_stdio.py 存在且未被本階段修改",
+      "actual": "sg_mtime=2026-12-07, ps_mtime=2026-12-07, today=2026-12-07",
+      "passed": false,
+      "evidence": "",
+      "timestamp": "2026-12-07T07:27:03.010953+00:00"
+    }
+  ]
+}

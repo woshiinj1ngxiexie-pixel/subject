@@ -1,0 +1,81 @@
+{
+  "test_meta": {
+    "timestamp": "2026-12-07T07:27:00+00:00",
+    "workspace": "/home/codespace/mcp-security-proxy",
+    "stage": "stage13_1_audit_integrity_remediation"
+  },
+  "summary": {
+    "total": 11,
+    "passed": 11,
+    "failed": 0,
+    "not_tested": 0
+  },
+  "test_results": [
+    {
+      "test_case_id": "A",
+      "test_name": "CaseCollector 寫入一筆紀錄",
+      "status": "PASS",
+      "evidence": "collect_case 回傳包含 case_id 的字典"
+    },
+    {
+      "test_case_id": "B",
+      "test_name": "LearningAuditLogger.verify_chain() 驗證 CaseCollector 紀錄",
+      "status": "PASS",
+      "evidence": "verify_chain() valid=True, total_records >= 1"
+    },
+    {
+      "test_case_id": "C",
+      "test_name": "連續寫入多筆紀錄，Hash Chain 正確連接",
+      "status": "PASS",
+      "evidence": "verify_chain() valid=True, total_records >= 5"
+    },
+    {
+      "test_case_id": "D",
+      "test_name": "修改其中一筆紀錄，verify_chain() 能偵測異常",
+      "status": "PASS",
+      "evidence": "verify_chain() valid=False, 有錯誤紀錄"
+    },
+    {
+      "test_case_id": "E",
+      "test_name": "刪除中間紀錄，verify_chain() 能偵測異常",
+      "status": "PASS",
+      "evidence": "verify_chain() valid=False, 有錯誤紀錄"
+    },
+    {
+      "test_case_id": "F",
+      "test_name": "修改 previous_hash，verify_chain() 能偵測異常",
+      "status": "PASS",
+      "evidence": "verify_chain() valid=False, 有錯誤紀錄"
+    },
+    {
+      "test_case_id": "G",
+      "test_name": "寫入格式錯誤的紀錄時，系統能安全拒絕",
+      "status": "PASS",
+      "evidence": "無效 event_type 拋出 InvalidEventError"
+    },
+    {
+      "test_case_id": "H",
+      "test_name": "多個 CaseCollector 實例同時寫入，Hash Chain 不斷鏈",
+      "status": "PASS",
+      "evidence": "verify_chain() valid=True, 無寫入錯誤，total_records >= 15"
+    },
+    {
+      "test_case_id": "I",
+      "test_name": "CaseCollector 原有的案例收集功能仍正常",
+      "status": "PASS",
+      "evidence": "collect_case 成功，重複內容被拒絕，get_case/list_cases 正常"
+    },
+    {
+      "test_case_id": "J",
+      "test_name": "Learning Pipeline 原有功能仍正常",
+      "status": "PASS",
+      "evidence": "AdaptiveRulesDB.list_rules() 回傳列表"
+    },
+    {
+      "test_case_id": "K",
+      "test_name": "舊 Audit Log 保持原始內容與 SHA256 不變",
+      "status": "PASS",
+      "evidence": "正式 learning/learning_audit.log SHA256 不變"
+    }
+  ]
+}

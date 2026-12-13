@@ -1,0 +1,22 @@
+{
+  "rule_id": "learned_fn2_87b049ec",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "learned_fn2_87b049ec",
+    "rule_name": "learned_fn2_shell-backslash-escape-003",
+    "category": "Learned",
+    "pattern": "(?i)r\\\\m",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "description": "第2輪修補 FN: shell-backslash-escape-003",
+    "related_case_ids": [
+      "shell-backslash-escape-003"
+    ]
+  },
+  "rule_hash": "93dbcfa5e74224fa2096e574470b92efe8f7eef3784020c9975310124654dba9",
+  "status": "approved",
+  "validation_report_id": "pipelock-optimize-r2:2026-12-10T16:36:34.263282+00:00",
+  "approval_id": "ap-373de445e805",
+  "created_at": "2026-12-10T16:36:34.263340+00:00",
+  "change_reason": "第2輪修補 FN: 第2輪修補 FN: shell-backslash-escape-003"
+}

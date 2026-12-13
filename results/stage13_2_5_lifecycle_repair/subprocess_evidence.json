@@ -1,0 +1,47 @@
+[
+  {
+    "test": "A",
+    "scenario": "Normal Server Exit",
+    "proxy_exit_code": 0,
+    "natural_exit": true,
+    "killed_forced": false,
+    "orphaned": [],
+    "sigkill_used": false
+  },
+  {
+    "test": "B",
+    "scenario": "Server Crash After Valid Request",
+    "proxy_exit_code": 0,
+    "natural_exit": true,
+    "killed_forced": false,
+    "orphaned": [],
+    "sigkill_used": false
+  },
+  {
+    "test": "C",
+    "scenario": "Startup Failure",
+    "proxy_exit_code": 0,
+    "natural_exit": true,
+    "killed_forced": false,
+    "orphaned": [],
+    "sigkill_used": false
+  },
+  {
+    "test": "H",
+    "scenario": "Subsequent Request After Subprocess Crash",
+    "proxy_exit_code": 0,
+    "natural_exit": true,
+    "killed_forced": false,
+    "orphaned": [],
+    "sigkill_used": false
+  },
+  {
+    "test": "I",
+    "scenario": "Audit / Quarantine Evidence",
+    "proxy_exit_code": 0,
+    "natural_exit": true,
+    "killed_forced": false,
+    "orphaned": [],
+    "sigkill_used": false
+  }
+]

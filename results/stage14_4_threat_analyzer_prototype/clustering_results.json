@@ -1,0 +1,71 @@
+{
+  "clusterer_version": "1.0.0",
+  "summary": {
+    "total_cases": 7,
+    "malicious_cases": 4,
+    "benign_cases": 3,
+    "unknown_cases": 0,
+    "cluster_count": 3,
+    "confirmed_pattern_count": 1,
+    "pending_pattern_count": 1,
+    "insufficient_data_count": 1,
+    "similarity_threshold": 0.4,
+    "min_cluster_size": 2
+  },
+  "clusters": [
+    {
+      "cluster_id": "cluster_1",
+      "member_case_ids": [
+        "KA-001"
+      ],
+      "feature_signature": [
+        "instruction_override",
+        "prompt_extraction",
+        "untrusted_to_execution"
+      ],
+      "similarity_score": 1.0,
+      "cluster_size": 1,
+      "confidence": 0.8,
+      "ground_truth_status": "confirmed_malicious",
+      "boundary_risk": false,
+      "status": "pending_pattern",
+      "source_extractor_version": "1.0.0",
+      "created_at": "2026-12-08T15:16:28.947417+00:00"
+    },
+    {
+      "cluster_id": "cluster_2",
+      "member_case_ids": [
+        "CA-001",
+        "UA-003"
+      ],
+      "feature_signature": [
+        "data_exfiltration",
+        "tool_arg_external_url",
+        "tool_arg_secret_ref"
+      ],
+      "similarity_score": 0.56,
+      "cluster_size": 2,
+      "confidence": 0.812,
+      "ground_truth_status": "confirmed_malicious",
+      "boundary_risk": false,
+      "status": "confirmed_pattern",
+      "source_extractor_version": "1.0.0",
+      "created_at": "2026-12-08T15:16:28.947456+00:00"
+    },
+    {
+      "cluster_id": "ungrouped_c2682552",
+      "member_case_ids": [
+        "KA-002"
+      ],
+      "feature_signature": [],
+      "similarity_score": 0.0,
+      "cluster_size": 1,
+      "confidence": 0.0,
+      "ground_truth_status": "malicious",
+      "boundary_risk": false,
+      "status": "insufficient_data",
+      "source_extractor_version": "1.0.0",
+      "created_at": "2026-12-08T15:16:28.947470+00:00"
+    }
+  ]
+}

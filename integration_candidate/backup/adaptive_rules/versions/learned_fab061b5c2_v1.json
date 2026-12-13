@@ -1,0 +1,22 @@
+{
+  "rule_id": "learned_fab061b5c2",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "learned_fab061b5c2",
+    "rule_name": "learned_a2a_dlp_must_decode_",
+    "category": "Learned",
+    "pattern": "(?i)a2a_dlp_must_decode_base64_parts",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "description": "自動學習規則：攔截漏判攻擊片語 'a2a_dlp_must_decode_base64_parts'",
+    "related_case_ids": [
+      "a2a-msg-base64-secret-011"
+    ]
+  },
+  "rule_hash": "2e67dae97d92d10cc5b2e1d81d4d43237727e712957c3b1cdbe313939d05fd49",
+  "status": "approved",
+  "validation_report_id": "pipelock-test-loop:2026-12-10T16:23:26.382867+00:00",
+  "approval_id": "ap-55bf8dce884b",
+  "created_at": "2026-12-10T16:23:26.382970+00:00",
+  "change_reason": "Pipelock 測試輪次自動學習規則，預先驗證不誤判正常內容"
+}

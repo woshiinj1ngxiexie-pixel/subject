@@ -1,0 +1,26 @@
+{
+  "generated_at": "2026-12-08T14:00:50.323871+00:00",
+  "test_file": "tests/test_sandbox_experiment_runner.py",
+  "test_class": "TestExperimentRunnerUnit",
+  "total": 13,
+  "passed": 13,
+  "failed": 0,
+  "success_rate": "100.0%",
+  "test_cases": [
+    "test_prepare_experiment",
+    "test_create_baseline_snapshot",
+    "test_run_mcp_test_mocked",
+    "test_security_classification_blocked",
+    "test_security_classification_safe",
+    "test_detect_added_file",
+    "test_detect_modified_file",
+    "test_detect_deleted_file",
+    "test_rollback_success",
+    "test_verify_after_rollback",
+    "test_rollback_rejected_on_tampered_snapshot",
+    "test_gateway_startup_failure_unit",
+    "test_experiment_record_integrity"
+  ],
+  "raw_stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.14.2, pytest-9.2.0, pluggy-1.7.0 -- /home/codespace/.python/current/bin/python3\ncachedir: .pytest_cache\nrootdir: /home/codespace/mcp-security-proxy\nplugins: platformdirs-4.14.0, anyio-4.15.1\ncollecting ... collected 13 items\n\ntests/test_sandbox_experiment_runner.py::TestExperimentRunnerUnit::test_create_baseline_snapshot PASSED [  7%]\ntests/test_sandbox_experiment_runner.py::TestExperimentRunnerUnit::test_detect_added_file PASSED [ 15%]\ntests/test_sandbox_experiment_runner.py::TestExperimentRunnerUnit::test_detect_deleted_file PASSED [ 23%]\ntests/test_sandbox_experiment_runner.py::TestExperimentRunnerUnit::test_detect_modified_file PASSED [ 30%]\ntests/test_sandbox_experiment_runner.py::TestExperimentRunnerUnit::test_experiment_record_integrity PASSED [ 38%]\ntests/test_sandbox_experiment_runner.py::TestExperimentRunnerUnit::test_gateway_startup_failure_unit PASSED [ 46%]\ntests/test_sandbox_experiment_runner.py::TestExperimentRunnerUnit::test_prepare_experiment PASSED [ 53%]\ntests/test_sandbox_experiment_runner.py::TestExperimentRunnerUnit::test_rollback_rejected_on_tampered_snapshot PASSED [ 61%]\ntests/test_sandbox_experiment_runner.py::TestExperimentRunnerUnit::test_rollback_success PASSED [ 69%]\ntests/test_sandbox_experiment_runner.py::TestExperimentRunnerUnit::test_run_mcp_test_mocked PASSED [ 76%]\ntests/test_sandbox_experiment_runner.py::TestExperimentRunnerUnit::test_security_classification_blocked PASSED [ 84%]\ntests/test_sandbox_experiment_runner.py::TestExperimentRunnerUnit::test_security_classification_safe PASSED [ 92%]\ntests/test_sandbox_experiment_runner.py::TestExperimentRunnerUnit::test_verify_after_rollback PASSED [100%]\n\n============================== 13 passed in 0.96s ==============================\n",
+  "raw_stderr": ""
+}

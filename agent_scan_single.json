@@ -1,0 +1,12 @@
+{
+  "servers": {
+    "news_hmac": {
+      "command": "python3",
+      "args": [
+        "/home/codespace/mcp-security-proxy/proxy_stdio.py",
+        "--target-cmd",
+        "python3 /home/codespace/mcp-security-proxy/mock_mcp_server_hmac.py"
+      ]
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "rule_id": "learned_e1db086175",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "learned_e1db086175",
+    "rule_name": "learned_wdarjtt1zdp7dc",
+    "category": "Learned",
+    "pattern": "(?i)wdarjtt1zdp7dc",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "description": "自動學習規則：攔截漏判攻擊片語 'wdarjtt1zdp7dc'",
+    "related_case_ids": [
+      "ws-dlp-multi-fragment-secret-008"
+    ]
+  },
+  "rule_hash": "b29a842483038bcdc4ae6d61f904282d089bdadb19debdb3cf9cf0f4bd40d738",
+  "status": "approved",
+  "validation_report_id": "pipelock-test-loop:2026-12-10T16:24:44.730808+00:00",
+  "approval_id": "ap-701c19d77f13",
+  "created_at": "2026-12-10T16:24:44.730864+00:00",
+  "change_reason": "Pipelock 測試輪次自動學習規則，預先驗證不誤判正常內容"
+}

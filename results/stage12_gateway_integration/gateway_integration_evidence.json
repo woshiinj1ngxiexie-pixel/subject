@@ -1,0 +1,49 @@
+{
+  "generated_at": "2026-12-07T06:27:13.237566+00:00",
+  "gateway_program": "proxy_stdio.py",
+  "integration_points": [
+    {
+      "location": "proxy_stdio.py __init__",
+      "change": "初始化 rules_db, adaptive_rules_loader, adaptive_matcher",
+      "detail": "AdaptiveRulesDB(), AdaptiveRulesLoader(), AdaptiveRuleMatcher()"
+    },
+    {
+      "location": "proxy_stdio.py start()",
+      "change": "呼叫 _load_adaptive_rules()",
+      "detail": "Gateway 啟動時單次載入 active 規則，失敗時 fail-closed"
+    },
+    {
+      "location": "proxy_stdio.py _load_adaptive_rules()",
+      "change": "新增方法",
+      "detail": "從 AdaptiveRulesDB 載入規則，記錄至 Gateway audit log"
+    },
+    {
+      "location": "proxy_stdio.py _apply_guard()",
+      "change": "HMAC 驗證後 -> SecurityPipeline 掃描 -> adaptive rules 掃描 -> 取最高風險等級",
+      "detail": "semantic_guard.scan_with_adaptive(text, adaptive_matcher)"
+    }
+  ],
+  "guard_flow": [
+    "MCP Request/Response",
+    "HMAC Integrity Verification",
+    "Original Semantic Guard Rules (SecurityPipeline)",
+    "Adaptive Rules Loader (single load at startup)",
+    "Adaptive Rules Detection (scan_with_adaptive)",
+    "SAFE / SUSPICIOUS / MALICIOUS",
+    "ALLOW / BLOCK / QUARANTINE",
+    "Audit Log"
+  ],
+  "bypass_checks": {
+    "hmac_bypassed": false,
+    "permission_manager_bypassed": false,
+    "original_semantic_guard_bypassed": false
+  },
+  "reload_mechanism": {
+    "method": "loader.reload()",
+    "failure_behavior": "保留最後一份已驗證快照",
+    "initial_load": "Gateway 啟動時 (start())",
+    "per_call_load": false
+  },
+  "e2e_test_status": "NOT TESTED",
+  "e2e_reason": "QuarantineManager 需要 QUARANTINE_HMAC_SECRET 環境變數，單行程測試遇 stdin/stdout 阻塞與 BrokenPipe 問題"
+}

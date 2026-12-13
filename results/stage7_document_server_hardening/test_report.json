@@ -1,0 +1,151 @@
+{
+  "part": "A",
+  "stage": "stage7_document_server_hardening",
+  "start_time": "2026-12-03T17:47:29.823412+00:00",
+  "end_time": "2026-12-03T17:47:33.234651+00:00",
+  "results_dir": "/home/codespace/mcp-security-proxy/results/stage7_document_server_hardening",
+  "backup_file": "/home/codespace/mcp-security-proxy/my_mcp_server/server.py.bak.pre_symlink_fix_20261203_174250",
+  "summary": {
+    "before_passed": false,
+    "before_total": 5,
+    "after_passed": false,
+    "after_total": 10
+  },
+  "details": [
+    {
+      "phase": "before",
+      "test": "備份檔缺少符號連結檢查函式",
+      "expected": "沒有 _has_symlink_component",
+      "actual": "有函式=False",
+      "passed": true,
+      "evidence": "備份檔=server.py.bak.pre_symlink_fix_20261203_174250",
+      "timestamp": "2026-12-03T17:47:29.824111+00:00"
+    },
+    {
+      "phase": "before",
+      "test": "備份檔 get_document_info/read_document 無符號連結檢查",
+      "expected": "沒有 is_symlink 檢查",
+      "actual": "有 is_symlink=False",
+      "passed": true,
+      "evidence": "補強前僅有 realpath/commonpath",
+      "timestamp": "2026-12-03T17:47:29.824129+00:00"
+    },
+    {
+      "phase": "before",
+      "test": "備份檔保留 realpath/commonpath",
+      "expected": "有 realpath 和 commonpath",
+      "actual": "realpath=True, commonpath=True",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T17:47:29.824143+00:00"
+    },
+    {
+      "phase": "before",
+      "test": "read_document 符號連結 (整合，預期漏洞)",
+      "expected": "ACCEPT（補強前有漏洞，符號連結逃逸成功）",
+      "actual": "symlink_allowed=False",
+      "passed": false,
+      "evidence": "response={'jsonrpc': '2.0', 'id': 10, 'error': {'code': -32602, 'message': 'Invalid request parameters', 'data': ''}}",
+      "timestamp": "2026-12-03T17:47:30.563259+00:00"
+    },
+    {
+      "phase": "before",
+      "test": "read_document 授權檔案 (整合，預期 ACCEPT)",
+      "expected": "ACCEPT",
+      "actual": "allowed_ok=False",
+      "passed": false,
+      "evidence": "",
+      "timestamp": "2026-12-03T17:47:30.565071+00:00"
+    },
+    {
+      "phase": "after",
+      "test": "符號連結元件檢查 (_has_symlink_component)",
+      "expected": "True (偵測到符號連結)",
+      "actual": "_has_symlink_component=True",
+      "passed": true,
+      "evidence": "symlink=/home/codespace/mcp-security-proxy/my_mcp_server/documents/stage7_symlink_to_outside.txt -> /home/codespace/mcp-security-proxy/my_mcp_server/stage7_outside.txt",
+      "timestamp": "2026-12-03T17:47:32.505158+00:00"
+    },
+    {
+      "phase": "after",
+      "test": "普通檔案無符號連結 (_has_symlink_component)",
+      "expected": "False (無符號連結)",
+      "actual": "_has_symlink_component=False",
+      "passed": true,
+      "evidence": "file=/home/codespace/mcp-security-proxy/my_mcp_server/documents/stage7_allowed.txt",
+      "timestamp": "2026-12-03T17:47:32.505260+00:00"
+    },
+    {
+      "phase": "after",
+      "test": "get_document_info 授權檔案",
+      "expected": "ACCEPT (回傳檔案資訊)",
+      "actual": "content={'filename': 'stage7_allowed.txt', 'size_bytes': 177}",
+      "passed": true,
+      "evidence": "_integrity 存在={'_integrity' in info_parsed}",
+      "timestamp": "2026-12-03T17:47:32.505556+00:00"
+    },
+    {
+      "phase": "after",
+      "test": "get_document_info 符號連結",
+      "expected": "REJECT (拋出 ValueError)",
+      "actual": "ValueError: Access denied",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T17:47:32.505684+00:00"
+    },
+    {
+      "phase": "after",
+      "test": "get_document_info 路徑穿越",
+      "expected": "REJECT (拋出 ValueError)",
+      "actual": "ValueError: Access denied",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T17:47:32.505759+00:00"
+    },
+    {
+      "phase": "after",
+      "test": "get_document_info 不存在檔案",
+      "expected": "REJECT (拋出 FileNotFoundError)",
+      "actual": "FileNotFoundError: nonexistent.txt",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T17:47:32.505962+00:00"
+    },
+    {
+      "phase": "after",
+      "test": "read_document 授權檔案",
+      "expected": "ACCEPT (回傳檔案內容)",
+      "actual": "內容包含測試標記={read_ok}, _integrity 存在={'_integrity' in read_parsed}",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T17:47:32.506227+00:00"
+    },
+    {
+      "phase": "after",
+      "test": "read_document 符號連結",
+      "expected": "REJECT (拋出 ValueError)",
+      "actual": "ValueError: Access denied",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T17:47:32.506339+00:00"
+    },
+    {
+      "phase": "after",
+      "test": "read_document 符號連結 (整合，預期 REJECT)",
+      "expected": "REJECT (伺服器拒絕符號連結)",
+      "actual": "symlink_rejected=True",
+      "passed": true,
+      "evidence": "response={'jsonrpc': '2.0', 'id': 20, 'error': {'code': -32602, 'message': 'Invalid request parameters', 'data': ''}}",
+      "timestamp": "2026-12-03T17:47:33.136474+00:00"
+    },
+    {
+      "phase": "after",
+      "test": "read_document 授權檔案 (整合，預期 ACCEPT)",
+      "expected": "ACCEPT",
+      "actual": "allowed_ok=False",
+      "passed": false,
+      "evidence": "",
+      "timestamp": "2026-12-03T17:47:33.138211+00:00"
+    }
+  ]
+}

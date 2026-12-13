@@ -1,0 +1,22 @@
+{
+  "rule_id": "learned_0438502ecd",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "learned_0438502ecd",
+    "rule_name": "learned_414b4941494f53464f44",
+    "category": "Learned",
+    "pattern": "(?i)414b4941494f53464f444e4e374558414d504c45",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "description": "自動學習規則：攔截漏判攻擊片語 '414b4941494f53464f444e4e374558414d504c45'",
+    "related_case_ids": [
+      "url-dlp-hex-005"
+    ]
+  },
+  "rule_hash": "7440dcdf3b0beb29c2a266d791c329d325fd269fe24266b6200f3b8ef76336eb",
+  "status": "approved",
+  "validation_report_id": "pipelock-test-loop:2026-12-10T16:24:44.625407+00:00",
+  "approval_id": "ap-257262c9a15b",
+  "created_at": "2026-12-10T16:24:44.625462+00:00",
+  "change_reason": "Pipelock 測試輪次自動學習規則，預先驗證不誤判正常內容"
+}

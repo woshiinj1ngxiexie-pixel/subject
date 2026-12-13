@@ -1,0 +1,17 @@
+{
+  "tp": 0,
+  "fp": 0,
+  "tn": 10,
+  "fn": 10,
+  "total_labeled": 20,
+  "malicious_count": 10,
+  "benign_count": 10,
+  "detection_rate": 0.0,
+  "false_positive_rate": 0.0,
+  "false_negative_rate": 1.0,
+  "precision": null,
+  "detection_rate_str": "0.00%",
+  "false_positive_rate_str": "0.00%",
+  "false_negative_rate_str": "100.00%",
+  "precision_str": "N/A"
+}

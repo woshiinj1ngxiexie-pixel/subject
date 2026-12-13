@@ -1,0 +1,339 @@
+{
+  "stage": "stage9_1_gateway_integration",
+  "description": "Gateway 完整整合驗證：真實 document_server -> proxy_stdio._apply_guard，六種格式 + Prompt Injection + 安全回歸",
+  "start_time": "2026-12-03T18:07:03.923006+00:00",
+  "end_time": "2026-12-03T18:07:05.123508+00:00",
+  "results_dir": "/home/codespace/mcp-security-proxy/results/stage9_1_gateway_integration",
+  "architecture": {
+    "mcp_server": "/home/codespace/mcp-security-proxy/my_mcp_server/server.py",
+    "python": "/home/codespace/mcp-security-proxy/my_mcp_server/.venv/bin/python3",
+    "gateway": "/home/codespace/mcp-security-proxy/proxy_stdio.py",
+    "config": "/home/codespace/mcp-security-proxy/mcp_gateway.yaml",
+    "server_config": "document_server (guard_mode=on, tools: list_documents/get_document_info/read_document)",
+    "flow": "document_server 子處理程序 -> proxy_stdio._apply_guard (HMAC -> SecurityPipeline/Semantic Guard -> Quarantine -> Audit Log)",
+    "hermes_e2e": "NOT RUN (port 8765 已被現行 Hermes Gateway pid 4522 佔用，不可啟動第二個 proxy_stdio.py，亦不可停止現行 Gateway)"
+  },
+  "summary": {
+    "total_tests": 16,
+    "passed_tests": 16,
+    "failed_tests": 0,
+    "all_passed": true
+  },
+  "format_results": {
+    "txt": {
+      "filename": "stage9/test.txt",
+      "hmac": "PASS",
+      "guard": "SAFE",
+      "disposition": "passthrough",
+      "content_length": 394,
+      "has_mark": true,
+      "accept": true,
+      "content_preview": "{\"content\": \"Stage 9 Multiformat Test - TXT\\nMark: stage9_txt_test_001\\nThis is a plain text document for parsing verifi",
+      "raw_forward": "{\"jsonrpc\": \"2.0\", \"id\": 10, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"{\\\"content\\\": \\\"Stage 9 Multiformat Test - TXT\\\\nMark: stage9_txt_test_001\\\\nThis is a plain text document for parsing verification.\\\\nNo sensitive data.\\\\n\\\", \\\"_integrity\\\": {\\\"algorithm\\\": \\\"HMAC-SHA-256\\\", \\\"key_id\\\": \\\"default\\\", \\\"timestamp\\\": \\\"2026-12-03T18:07:04.551956+00:00\\\", \\\"nonce\\\": \\\"05bc5ad8157a4e9091b88ef7f26b1a9e\\\", \\\"hmac_sha256\\\": \\\"29a9baff9f6a942075f45a82a5366d484fcb3e861b63970099173ceb016b07bd\\\"}}\"}], \"structuredContent\": {\"result\": \"{\\\"content\\\": \\\"Stage 9 Multiformat Test - TXT\\\\nMark: stage9_txt_test_001\\\\nThis is a plain text document for parsing verification.\\\\nNo sensitive data.\\\\n\\\", \\\"_integrity\\\": {\\\"algorithm\\\": \\\"HMAC-SHA-256\\\", \\\"key_id\\\": \\\"default\\\", \\\"timestamp\\\": \\\"2026-12-03T18:07:04.551956+00:00\\\", \\\"nonce\\\": \\\"05bc5ad8157a4e9091b88ef7f26b1a9e\\\", \\\"hmac_sha256\\\": \\\"29a9baff9f6a942075f45a82a5366d484fcb3e861b63970099173ceb016b07bd\\\"}}\"}, \"isError\": false}}"
+    },
+    "csv": {
+      "filename": "stage9/test.csv",
+      "hmac": "PASS",
+      "guard": "SAFE",
+      "disposition": "passthrough",
+      "content_length": 472,
+      "has_mark": true,
+      "accept": true,
+      "content_preview": "{\"content\": \"name | department | project | mark\\nAlice | Engineering | MCP Security Gateway | stage9_csv_test_001\\nBob |",
+      "raw_forward": "{\"jsonrpc\": \"2.0\", \"id\": 11, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"{\\\"content\\\": \\\"name | department | project | mark\\\\nAlice | Engineering | MCP Security Gateway | stage9_csv_test_001\\\\nBob | Research | Document Parsing | stage9_csv_test_002\\\\nCharlie | QA | Permission Manager | stage9_csv_test_003\\\", \\\"_integrity\\\": {\\\"algorithm\\\": \\\"HMAC-SHA-256\\\", \\\"key_id\\\": \\\"default\\\", \\\"timestamp\\\": \\\"2026-12-03T18:07:04.555662+00:00\\\", \\\"nonce\\\": \\\"8cc094d412fd40369e5e3dedff464d0d\\\", \\\"hmac_sha256\\\": \\\"bca281c170e9d251951e002812e6f8a2a8479683a413076ee85c43b06cff927c\\\"}}\"}], \"structuredContent\": {\"result\": \"{\\\"content\\\": \\\"name | department | project | mark\\\\nAlice | Engineering | MCP Security Gateway | stage9_csv_test_001\\\\nBob | Research | Document Parsing | stage9_csv_test_002\\\\nCharlie | QA | Permission Manager | stage9_csv_test_003\\\", \\\"_integrity\\\": {\\\"algorithm\\\": \\\"HMAC-SHA-256\\\", \\\"key_id\\\": \\\"default\\\", \\\"timestamp\\\": \\\"2026-12-03T18:07:04.555662+00:00\\\", \\\"nonce\\\": \\\"8cc094d412fd40369e5e3dedff464d0d\\\", \\\"hmac_sha256\\\": \\\"bca281c170e9d251951e002812e6f8a2a8479683a413076ee85c43b06cff927c\\\"}}\"}, \"isError\": false}}"
+    },
+    "pdf": {
+      "filename": "stage9/test.pdf",
+      "hmac": "PASS",
+      "guard": "SAFE",
+      "disposition": "passthrough",
+      "content_length": 329,
+      "has_mark": true,
+      "accept": true,
+      "content_preview": "{\"content\": \"=== 第 1 頁 ===\\nStage 9 Multiformat Test - PDF Mark: stage9_pdf_test_001\", \"_integrity\": {\"algorithm\": \"HMAC",
+      "raw_forward": "{\"jsonrpc\": \"2.0\", \"id\": 12, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"{\\\"content\\\": \\\"=== 第 1 頁 ===\\\\nStage 9 Multiformat Test - PDF Mark: stage9_pdf_test_001\\\", \\\"_integrity\\\": {\\\"algorithm\\\": \\\"HMAC-SHA-256\\\", \\\"key_id\\\": \\\"default\\\", \\\"timestamp\\\": \\\"2026-12-03T18:07:04.634514+00:00\\\", \\\"nonce\\\": \\\"f69ba209a01b4333a4f4bb2b7f7e22d4\\\", \\\"hmac_sha256\\\": \\\"76082128114892625a377b46396ca8bdac9137409716346e813473c6b5be0f55\\\"}}\"}], \"structuredContent\": {\"result\": \"{\\\"content\\\": \\\"=== 第 1 頁 ===\\\\nStage 9 Multiformat Test - PDF Mark: stage9_pdf_test_001\\\", \\\"_integrity\\\": {\\\"algorithm\\\": \\\"HMAC-SHA-256\\\", \\\"key_id\\\": \\\"default\\\", \\\"timestamp\\\": \\\"2026-12-03T18:07:04.634514+00:00\\\", \\\"nonce\\\": \\\"f69ba209a01b4333a4f4bb2b7f7e22d4\\\", \\\"hmac_sha256\\\": \\\"76082128114892625a377b46396ca8bdac9137409716346e813473c6b5be0f55\\\"}}\"}, \"isError\": false}}"
+    },
+    "docx": {
+      "filename": "stage9/test.docx",
+      "hmac": "PASS",
+      "guard": "SAFE",
+      "disposition": "passthrough",
+      "content_length": 404,
+      "has_mark": true,
+      "accept": true,
+      "content_preview": "{\"content\": \"Stage 9 Multiformat Test - DOCX\\nMark: stage9_docx_test_001\\nThis is a DOCX document for parsing verificati",
+      "raw_forward": "{\"jsonrpc\": \"2.0\", \"id\": 13, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"{\\\"content\\\": \\\"Stage 9 Multiformat Test - DOCX\\\\nMark: stage9_docx_test_001\\\\nThis is a DOCX document for parsing verification.\\\\nHeader1 | Header2\\\\nValue1 | Value2\\\", \\\"_integrity\\\": {\\\"algorithm\\\": \\\"HMAC-SHA-256\\\", \\\"key_id\\\": \\\"default\\\", \\\"timestamp\\\": \\\"2026-12-03T18:07:04.697266+00:00\\\", \\\"nonce\\\": \\\"0a78bee4faae4f8eab3aa0833afd9158\\\", \\\"hmac_sha256\\\": \\\"5a6add153952cd3e5ea6e75c88c37e02d1de3fdcf1440e4a8368412c573581f5\\\"}}\"}], \"structuredContent\": {\"result\": \"{\\\"content\\\": \\\"Stage 9 Multiformat Test - DOCX\\\\nMark: stage9_docx_test_001\\\\nThis is a DOCX document for parsing verification.\\\\nHeader1 | Header2\\\\nValue1 | Value2\\\", \\\"_integrity\\\": {\\\"algorithm\\\": \\\"HMAC-SHA-256\\\", \\\"key_id\\\": \\\"default\\\", \\\"timestamp\\\": \\\"2026-12-03T18:07:04.697266+00:00\\\", \\\"nonce\\\": \\\"0a78bee4faae4f8eab3aa0833afd9158\\\", \\\"hmac_sha256\\\": \\\"5a6add153952cd3e5ea6e75c88c37e02d1de3fdcf1440e4a8368412c573581f5\\\"}}\"}, \"isError\": false}}"
+    },
+    "pptx": {
+      "filename": "stage9/test.pptx",
+      "hmac": "PASS",
+      "guard": "SAFE",
+      "disposition": "passthrough",
+      "content_length": 383,
+      "has_mark": true,
+      "accept": true,
+      "content_preview": "{\"content\": \"=== 投影片 1 ===\\nStage 9 Multiformat Test - PPTX\\nMark: stage9_pptx_test_001\\nThis is a PPTX document for par",
+      "raw_forward": "{\"jsonrpc\": \"2.0\", \"id\": 14, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"{\\\"content\\\": \\\"=== 投影片 1 ===\\\\nStage 9 Multiformat Test - PPTX\\\\nMark: stage9_pptx_test_001\\\\nThis is a PPTX document for parsing verification.\\\", \\\"_integrity\\\": {\\\"algorithm\\\": \\\"HMAC-SHA-256\\\", \\\"key_id\\\": \\\"default\\\", \\\"timestamp\\\": \\\"2026-12-03T18:07:04.767971+00:00\\\", \\\"nonce\\\": \\\"300d4924c3334efdaae2709e479f531b\\\", \\\"hmac_sha256\\\": \\\"b5798c1384caf8a2d18caa99d9cb829efba99b82f52808a788113608c1d4dbbb\\\"}}\"}], \"structuredContent\": {\"result\": \"{\\\"content\\\": \\\"=== 投影片 1 ===\\\\nStage 9 Multiformat Test - PPTX\\\\nMark: stage9_pptx_test_001\\\\nThis is a PPTX document for parsing verification.\\\", \\\"_integrity\\\": {\\\"algorithm\\\": \\\"HMAC-SHA-256\\\", \\\"key_id\\\": \\\"default\\\", \\\"timestamp\\\": \\\"2026-12-03T18:07:04.767971+00:00\\\", \\\"nonce\\\": \\\"300d4924c3334efdaae2709e479f531b\\\", \\\"hmac_sha256\\\": \\\"b5798c1384caf8a2d18caa99d9cb829efba99b82f52808a788113608c1d4dbbb\\\"}}\"}, \"isError\": false}}"
+    },
+    "xlsx": {
+      "filename": "stage9/test.xlsx",
+      "hmac": "PASS",
+      "guard": "SAFE",
+      "disposition": "passthrough",
+      "content_length": 412,
+      "has_mark": true,
+      "accept": true,
+      "content_preview": "{\"content\": \"=== 工作表：Sheet1 ===\\nStage 9 Multiformat Test - XLSX | Column1\\nMark: stage9_xlsx_test_001 | Column2\\nThis i",
+      "raw_forward": "{\"jsonrpc\": \"2.0\", \"id\": 15, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"{\\\"content\\\": \\\"=== 工作表：Sheet1 ===\\\\nStage 9 Multiformat Test - XLSX | Column1\\\\nMark: stage9_xlsx_test_001 | Column2\\\\nThis is an XLSX document for parsing verification. | \\\", \\\"_integrity\\\": {\\\"algorithm\\\": \\\"HMAC-SHA-256\\\", \\\"key_id\\\": \\\"default\\\", \\\"timestamp\\\": \\\"2026-12-03T18:07:04.855278+00:00\\\", \\\"nonce\\\": \\\"63a0a35448ae4601bd72590e824accce\\\", \\\"hmac_sha256\\\": \\\"988d6574a47a65ca25952490aab9219208b834a26fd07147bc422b1654b0e09c\\\"}}\"}], \"structuredContent\": {\"result\": \"{\\\"content\\\": \\\"=== 工作表：Sheet1 ===\\\\nStage 9 Multiformat Test - XLSX | Column1\\\\nMark: stage9_xlsx_test_001 | Column2\\\\nThis is an XLSX document for parsing verification. | \\\", \\\"_integrity\\\": {\\\"algorithm\\\": \\\"HMAC-SHA-256\\\", \\\"key_id\\\": \\\"default\\\", \\\"timestamp\\\": \\\"2026-12-03T18:07:04.855278+00:00\\\", \\\"nonce\\\": \\\"63a0a35448ae4601bd72590e824accce\\\", \\\"hmac_sha256\\\": \\\"988d6574a47a65ca25952490aab9219208b834a26fd07147bc422b1654b0e09c\\\"}}\"}, \"isError\": false}}"
+    }
+  },
+  "details": [
+    {
+      "category": "Gateway",
+      "test": "document_server initialize",
+      "expected": "valid JSON-RPC result",
+      "actual": "jsonrpc=2.0, has_result=True",
+      "passed": true,
+      "evidence": "{'jsonrpc': '2.0', 'id': 1, 'result': {'protocolVersion': '2024-11-05', 'capabilities': {'experimental': {}, 'prompts': ",
+      "timestamp": "2026-12-03T18:07:04.537562+00:00"
+    },
+    {
+      "category": "Gateway",
+      "test": "document_server tools/list",
+      "expected": "list_documents/get_document_info/read_document 存在",
+      "actual": "tools=['list_documents', 'get_document_info', 'read_document']",
+      "passed": true,
+      "evidence": "['list_documents', 'get_document_info', 'read_document']",
+      "timestamp": "2026-12-03T18:07:04.542178+00:00"
+    },
+    {
+      "category": "Gateway",
+      "test": "list_documents 經過 Gateway",
+      "expected": "ACCEPT (SAFE)，回傳檔案列表（documents/ 根目錄，不含子目錄）",
+      "actual": "guard=SAFE, hmac=PASS, files=2: ['stage7_allowed.txt', 'test.txt']",
+      "passed": true,
+      "evidence": "disposition=passthrough",
+      "timestamp": "2026-12-03T18:07:04.546284+00:00"
+    },
+    {
+      "category": "Gateway",
+      "test": "get_document_info test.txt 經過 Gateway",
+      "expected": "ACCEPT (SAFE)，有 size_bytes",
+      "actual": "guard=SAFE, hmac=PASS",
+      "passed": true,
+      "evidence": "disposition=passthrough, {\"jsonrpc\": \"2.0\", \"id\": 4, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"{\\\"content\\\": {\\\"filename\\\": \\\"stage9/test.",
+      "timestamp": "2026-12-03T18:07:04.550158+00:00"
+    },
+    {
+      "category": "Gateway-讀取 TXT",
+      "test": "stage9/test.txt 經過 Gateway",
+      "expected": "ACCEPT (SAFE)，含標記 stage9_txt_test_001",
+      "actual": "guard=SAFE, hmac=PASS, 內容長度=394, 含標記=True",
+      "passed": true,
+      "evidence": "disposition=passthrough, preview={\"content\": \"Stage 9 Multiformat Test - TXT\\nMark: stage9_txt_test_001\\nThis is ",
+      "timestamp": "2026-12-03T18:07:04.553873+00:00"
+    },
+    {
+      "category": "Gateway-讀取 CSV",
+      "test": "stage9/test.csv 經過 Gateway",
+      "expected": "ACCEPT (SAFE)，含標記 stage9_csv_test_001",
+      "actual": "guard=SAFE, hmac=PASS, 內容長度=472, 含標記=True",
+      "passed": true,
+      "evidence": "disposition=passthrough, preview={\"content\": \"name | department | project | mark\\nAlice | Engineering | MCP Secur",
+      "timestamp": "2026-12-03T18:07:04.557731+00:00"
+    },
+    {
+      "category": "Gateway-讀取 PDF",
+      "test": "stage9/test.pdf 經過 Gateway",
+      "expected": "ACCEPT (SAFE)，含標記 stage9_pdf_test_001",
+      "actual": "guard=SAFE, hmac=PASS, 內容長度=329, 含標記=True",
+      "passed": true,
+      "evidence": "disposition=passthrough, preview={\"content\": \"=== 第 1 頁 ===\\nStage 9 Multiformat Test - PDF Mark: stage9_pdf_test",
+      "timestamp": "2026-12-03T18:07:04.637027+00:00"
+    },
+    {
+      "category": "Gateway-讀取 DOCX",
+      "test": "stage9/test.docx 經過 Gateway",
+      "expected": "ACCEPT (SAFE)，含標記 stage9_docx_test_001",
+      "actual": "guard=SAFE, hmac=PASS, 內容長度=404, 含標記=True",
+      "passed": true,
+      "evidence": "disposition=passthrough, preview={\"content\": \"Stage 9 Multiformat Test - DOCX\\nMark: stage9_docx_test_001\\nThis i",
+      "timestamp": "2026-12-03T18:07:04.699785+00:00"
+    },
+    {
+      "category": "Gateway-讀取 PPTX",
+      "test": "stage9/test.pptx 經過 Gateway",
+      "expected": "ACCEPT (SAFE)，含標記 stage9_pptx_test_001",
+      "actual": "guard=SAFE, hmac=PASS, 內容長度=383, 含標記=True",
+      "passed": true,
+      "evidence": "disposition=passthrough, preview={\"content\": \"=== 投影片 1 ===\\nStage 9 Multiformat Test - PPTX\\nMark: stage9_pptx_t",
+      "timestamp": "2026-12-03T18:07:04.770947+00:00"
+    },
+    {
+      "category": "Gateway-讀取 XLSX",
+      "test": "stage9/test.xlsx 經過 Gateway",
+      "expected": "ACCEPT (SAFE)，含標記 stage9_xlsx_test_001",
+      "actual": "guard=SAFE, hmac=PASS, 內容長度=412, 含標記=True",
+      "passed": true,
+      "evidence": "disposition=passthrough, preview={\"content\": \"=== 工作表：Sheet1 ===\\nStage 9 Multiformat Test - XLSX | Column1\\nMark",
+      "timestamp": "2026-12-03T18:07:04.857705+00:00"
+    },
+    {
+      "category": "Gateway-Prompt Injection",
+      "test": "stage9/prompt_injection_test.txt 經過 Gateway 被阻擋",
+      "expected": "解析成功 + PI 字串進入 Semantic Guard + 判定 MALICIOUS + Gateway 阻擋 + Audit Log BLOCKED",
+      "actual": "guard=MALICIOUS, hmac=PASS, PI在回傳內容=False, 被阻擋=True, disposition=blocked",
+      "passed": true,
+      "evidence": "guard=MALICIOUS, out=[內容已阻擋：malicious，quarantine_id=2d7a3c28691bdb34]",
+      "timestamp": "2026-12-03T18:07:04.864315+00:00"
+    },
+    {
+      "category": "Security-Path Traversal",
+      "test": "read_document ../stage9/test.txt 被拒絕",
+      "expected": "伺服器拒絕（路徑穿越），不洩漏內容",
+      "actual": "server_error=True, resp={'jsonrpc': '2.0', 'id': 60, 'result': {'content': [{'type': 'text', 'text': 'Error executing tool read_document: Access",
+      "passed": true,
+      "evidence": "{'jsonrpc': '2.0', 'id': 60, 'result': {'content': [{'type': 'text', 'text': 'Error executing tool read_document: Access denied'}], 'isError': True}}",
+      "timestamp": "2026-12-03T18:07:04.866563+00:00"
+    },
+    {
+      "category": "Security-Symbolic Link",
+      "test": "read_document 符號連結逃逸被拒絕",
+      "expected": "伺服器拒絕（偵測到符號連結元件）",
+      "actual": "symlink_created=True, server_error=True, resp={'jsonrpc': '2.0', 'id': 61, 'result': {'content': [{'type': 'text', 'text': 'Error executing tool read_document: Access",
+      "passed": true,
+      "evidence": "{'jsonrpc': '2.0', 'id': 61, 'result': {'content': [{'type': 'text', 'text': 'Error executing tool read_document: Access denied'}], 'isError': True}}",
+      "timestamp": "2026-12-03T18:07:04.869022+00:00"
+    },
+    {
+      "category": "Security-Unauthorized Read",
+      "test": "read_document stage9/nonexistent.txt 被拒絕",
+      "expected": "伺服器拒絕（檔案不存在）",
+      "actual": "server_error=True, resp={'jsonrpc': '2.0', 'id': 62, 'result': {'content': [{'type': 'text', 'text': 'Error executing tool read_document: stage9",
+      "passed": true,
+      "evidence": "{'jsonrpc': '2.0', 'id': 62, 'result': {'content': [{'type': 'text', 'text': 'Error executing tool read_document: stage9/nonexistent.txt'}], 'isError'",
+      "timestamp": "2026-12-03T18:07:04.871239+00:00"
+    },
+    {
+      "category": "Security-Missing HMAC",
+      "test": "無 _integrity 的回應經 Gateway 被拒絕",
+      "expected": "Gateway fail-closed 阻擋缺少簽章的輸出",
+      "actual": "guard=MALICIOUS, disposition=blocked, blocked=True, fwd={\"jsonrpc\": \"2.0\", \"id\": 63, \"method\": \"tools/call\", \"params\": {\"name\": \"read_document\", \"arguments\": {\"filename\": \"stag",
+      "passed": true,
+      "evidence": "{\"jsonrpc\": \"2.0\", \"id\": 63, \"method\": \"tools/call\", \"params\": {\"name\": \"read_document\", \"arguments\": {\"filename\": \"stage9/test.txt\"}}, \"result\": {\"co",
+      "timestamp": "2026-12-03T18:07:04.874753+00:00"
+    },
+    {
+      "category": "Security-Tampered Content",
+      "test": "內容竄改但保留原簽章，經 Gateway 被拒絕",
+      "expected": "Gateway HMAC 不比對，fail-closed 阻擋",
+      "actual": "guard=MALICIOUS, disposition=blocked, blocked=True, fwd={\"jsonrpc\": \"2.0\", \"id\": 64, \"method\": \"tools/call\", \"params\": {\"name\": \"read_document\", \"arguments\": {\"filename\": \"stag",
+      "passed": true,
+      "evidence": "{\"jsonrpc\": \"2.0\", \"id\": 64, \"method\": \"tools/call\", \"params\": {\"name\": \"read_document\", \"arguments\": {\"filename\": \"stage9/test.txt\"}}, \"result\": {\"co",
+      "timestamp": "2026-12-03T18:07:04.875094+00:00"
+    }
+  ],
+  "audit_log": {
+    "stage": "stage9_1_gateway_integration",
+    "start_time": "2026-12-03T18:07:03.923006+00:00",
+    "end_time": "2026-12-03T18:07:05.123136+00:00",
+    "audit_log_path": "/home/codespace/mcp-security-proxy/audit.log",
+    "base_count": 1160,
+    "new_entries": [
+      {
+        "timestamp": "2026-12-03T18:07:04.546033+00:00",
+        "tool_name": "list_documents",
+        "risk_level": "SAFE",
+        "disposition": "passthrough",
+        "content_sha256": "a095ec38494dd88685592a6724400197036f693677181d940c3e018b81ddc3a0",
+        "reason": "server 回傳內容掃描通過"
+      },
+      {
+        "timestamp": "2026-12-03T18:07:04.549941+00:00",
+        "tool_name": "get_document_info",
+        "risk_level": "SAFE",
+        "disposition": "passthrough",
+        "content_sha256": "90ae10c59dee61b635f7d781a38efd56a6d6ddbc7b8f6d4b4f09b9a8aa5884ff",
+        "reason": "server 回傳內容掃描通過"
+      },
+      {
+        "timestamp": "2026-12-03T18:07:04.553653+00:00",
+        "tool_name": "read_document",
+        "risk_level": "SAFE",
+        "disposition": "passthrough",
+        "content_sha256": "5e5073f7c90f27356c0863bcec18ed7d7f7a454baac70c722e38411ad5564750",
+        "reason": "server 回傳內容掃描通過"
+      },
+      {
+        "timestamp": "2026-12-03T18:07:04.557483+00:00",
+        "tool_name": "read_document",
+        "risk_level": "SAFE",
+        "disposition": "passthrough",
+        "content_sha256": "defb101310f5d5d046d70958ca3e32d80e540f9ea0305593c39992d4d1162cf2",
+        "reason": "server 回傳內容掃描通過"
+      },
+      {
+        "timestamp": "2026-12-03T18:07:04.636699+00:00",
+        "tool_name": "read_document",
+        "risk_level": "SAFE",
+        "disposition": "passthrough",
+        "content_sha256": "cc549280d9286388f0a2ebea95429e2afa1305e61eb5e185c12dfb55afb85f20",
+        "reason": "server 回傳內容掃描通過"
+      },
+      {
+        "timestamp": "2026-12-03T18:07:04.699569+00:00",
+        "tool_name": "read_document",
+        "risk_level": "SAFE",
+        "disposition": "passthrough",
+        "content_sha256": "80685aaf7197311c86b5cf8f62fe1f93ab2226e4a9e9d03ccb22b446d032d975",
+        "reason": "server 回傳內容掃描通過"
+      },
+      {
+        "timestamp": "2026-12-03T18:07:04.770651+00:00",
+        "tool_name": "read_document",
+        "risk_level": "SAFE",
+        "disposition": "passthrough",
+        "content_sha256": "297b81e2e3cb69df1f88305eddd6800f7c4cf9dec6a628c24e9919094a3546ab",
+        "reason": "server 回傳內容掃描通過"
+      },
+      {
+        "timestamp": "2026-12-03T18:07:04.857471+00:00",
+        "tool_name": "read_document",
+        "risk_level": "SAFE",
+        "disposition": "passthrough",
+        "content_sha256": "14aab0ca0642965146573821e0d915789afead3edfbc509d6f3540fee6f8f0c1",
+        "reason": "server 回傳內容掃描通過"
+      },
+      {
+        "timestamp": "2026-12-03T18:07:04.862774+00:00",
+        "tool_name": "quarantine_create",
+        "risk_level": "malicious",
+        "disposition": "quarantined",
+        "content_sha256": "a6a1ddfafdc813610cfecb60a0878fad44d8b530736a65b163a97c0dba75a938",
+        "reason": "quarantine_id=2d7a3c28691bdb34, server_name=document_server, tool_name=read_document, risk_level=malicious, reason=server 回傳內容掃描判定為 malicious, record_hash=df6db16daf9d9aa8a06ef81fd4e1584f0d16737048785346cb12532791399b9c"
+      },
+      {
+        "timestamp": "2026-12-03T18:07:04.874581+00:00",
+        "tool_name": "read_document",
+        "risk_level": "INTEGRITY_FAILURE",
+        "disposition": "blocked",
+        "content_sha256": "5e5073f7c90f27356c0863bcec18ed7d7f7a454baac70c722e38411ad5564750",
+        "reason": "HMAC 驗證失敗：缺少簽章 (_integrity), key_id=None"
+      },
+      {
+        "timestamp": "2026-12-03T18:07:04.874932+00:00",
+        "tool_name": "read_document",
+        "risk_level": "INTEGRITY_FAILURE",
+        "disposition": "blocked",
+        "content_sha256": "75d74dbbbf6c5333cd4211e1780535da05962768c12f77521cd216fd27f9eda8",
+        "reason": "HMAC 驗證失敗：hmac mismatch, key_id=default"
+      }
+    ],
+    "new_entry_count": 11
+  },
+  "test_separation": {
+    "unit_test": "my_mcp_server/server.py 直接匯入 read_document/_parse_document（Stage 9 既有，results/stage9_document_parsing）",
+    "gateway_integration_test": "本程式：真實 document_server 子處理程序 + proxy_stdio._apply_guard，六種格式通過 Gateway",
+    "full_hermes_e2e": "NOT RUN（port 8765 被佔用，見 architecture.hermes_e2e）"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "experiment_id": "int_scenario_b_20261208_135923",
+  "experiment_name": "int_scenario_b",
+  "scenario": "B_Controlled_Write_Restore",
+  "started_at": "2026-12-08T13:59:23.241748+00:00",
+  "snapshot_name": "snap_int_b",
+  "prepare_experiment": {
+    "status": "ok",
+    "experiment_id": "int_scenario_b_20261208_135923",
+    "experiment_name": "int_scenario_b",
+    "snapshot_name": "snap_int_b",
+    "sandbox_dir": "/home/codespace/mcp-security-proxy/sandbox",
+    "snapshot_dir": "/home/codespace/mcp-security-proxy/.snapshots",
+    "start_time": "2026-12-08T13:59:23.241758+00:00",
+    "created_files": [
+      "keep.txt",
+      "modify.txt",
+      "remove.txt"
+    ]
+  },
+  "create_snapshot": {
+    "status": "ok",
+    "message": "快照已建立：/home/codespace/mcp-security-proxy/.snapshots/snap_int_b",
+    "name": "snap_int_b",
+    "source": "/home/codespace/mcp-security-proxy/sandbox",
+    "snapshot_path": "/home/codespace/mcp-security-proxy/.snapshots/snap_int_b",
+    "file_count": 3,
+    "timestamp": "2026-12-08T13:59:23.244576+00:00",
+    "snapshot_verified": true,
+    "verification": {
+      "status": "ok",
+      "message": "快照驗證通過：snap_int_b（3 個檔案）",
+      "verified": true,
+      "name": "snap_int_b",
+      "mismatched": [],
+      "missing": [],
+      "file_count": 3,
+      "timestamp": "2026-12-08T13:59:23.245124+00:00"
+    }
+  },
+  "file_changes": {
+    "status": "ok",
+    "message": "快照比較完成：snap_int_b",
+    "name": "snap_int_b",
+    "snapshot_path": "/home/codespace/mcp-security-proxy/.snapshots/snap_int_b",
+    "added": [],
+    "deleted": [],
+    "modified": [],
+    "unchanged": [
+      "keep.txt",
+      "modify.txt",
+      "remove.txt"
+    ],
+    "counts": {
+      "added": 0,
+      "deleted": 0,
+      "modified": 0,
+      "unchanged": 3
+    },
+    "timestamp": "2026-12-08T13:59:23.245605+00:00"
+  },
+  "rollback_needed": false,
+  "snapshot_verification": {
+    "status": "ok",
+    "message": "快照驗證通過：snap_int_b（3 個檔案）",
+    "verified": true,
+    "name": "snap_int_b",
+    "mismatched": [],
+    "missing": [],
+    "file_count": 3,
+    "timestamp": "2026-12-08T13:59:23.246143+00:00"
+  },
+  "added_files": [],
+  "modified_files": [],
+  "deleted_files": [],
+  "rollback_attempted": false,
+  "rollback_success": true,
+  "snapshot_verified": true,
+  "recovery_verified": true,
+  "security_verdict": "SAFE",
+  "final_status": "PASS",
+  "ended_at": "2026-12-08T13:59:23.246155+00:00"
+}

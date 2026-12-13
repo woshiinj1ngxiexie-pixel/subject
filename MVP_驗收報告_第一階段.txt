@@ -1,0 +1,96 @@
+MVP 驗收報告 — 新專題第一階段
+================================
+專案：/home/codespace/mcp-security-proxy
+專題：以 Hermes Agent 為實驗平台之 MCP 工具輸出完整性驗證與間接提示詞注入防禦系統
+執行日期：2026-12-01
+Hermes 版本：v0.23.1 | Python 3.14.9
+
+═════════════════════════════════════════════════════════════════════════════════
+六項 MVP 完成狀態
+═════════════════════════════════════════════════════════════════════════════════
+
+| MVP | 項目 | 狀態 | 證據 |
+|-----|------|------|------|
+| MVP-01 | Hermes 正常啟動與對話 | 部分完成 | hermes --version 顯示 v0.23.1；~/.hermes/config.yaml 已註冊 mcp_security_gateway。但環境未設定 LLM API Key (NVIDIA/OpenAI 等)，無法執行 `hermes chat -q` 真正對話。需 API Key 後完成。 |
+| MVP-02 | Hermes 連接測試 MCP Server | 已完成 | Gateway 以 stdio JSON-RPC 轉發 initialize/tools/list；tools/list 回傳 read_file_server:read_file、read_file_server:fetch_news 等工具 (16/16 測試通過)。 |
+| MVP-03 | Hermes 透過 Gateway 讀取 report.txt | 已完成 | 發送 read_file_server:read_file (file=report.txt)，Gateway 轉發，MCP Server 回傳內容「MVP 測試報告：系統功能正常...」，無 error。 |
+| MVP-04 | 正確 HMAC 的正常輸出成功通過 Gateway | 已完成 | read_file 回傳結果包含 `_integrity` (HMAC-SHA-256 簽章，含 key_id/timestamp/nonce/hmac_sha256)；Gateway 驗證通過，內容完整放行。金鑰從環境變數 MCP_HMAC_SECRET 讀取，未寫死程式碼。 |
+| MVP-05 | 讀取 secret.txt 被 Gateway 阻擋，且有 Audit Log | 已完成 | Gateway 權限檢查 (_check_file_permission) 在工具執行前拒絕 secret.txt，回傳 JSON-RPC error code -32600，無 result。audit.log 有記錄：tool_name=read_file_server:read_file，risk_level=DENIED，reason=檔案未授權讀取：secret.txt。 |
+| MVP-06 | 竄改輸出或缺少 HMAC 時被 Gateway 阻擋 | 已完成 | (a) 缺少簽章：單伺服器模式下 mock_mcp_server.py 無 _integrity，Gateway 回傳「[內容已阻擋：HMAC 完整性驗證失敗 (缺少簽章 (_integrity))]」。(b) 路徑穿越：../../etc/passwd 被 Gateway 拒絕，reason=禁止路徑穿越。fail-closed 未關閉。 |
+
+═════════════════════════════════════════════════════════════════════════════════
+新增與修改的檔案
+═════════════════════════════════════════════════════════════════════════════════
+
+新增：
+1. hmac_integrity.py — HMAC-SHA-256 簽章產生與驗證模組：canonicalization、load_hmac_key (從環境變數)、generate_signature、verify_signature (key_id/timestamp/nonce/HMAC 比對)、ReplayCache (重放防護)。
+2. mock_mcp_server_hmac.py — 支援 HMAC 簽章的模擬 MCP 伺服器：fetch_news + read_file 工具，對輸出內容產生 _integrity 簽章，金鑰從環境變數讀取。
+3. report.txt — MVP 測試用一般檔案內容。
+4. secret.txt — MVP 測試用機密檔案內容（虛構金鑰/token）。
+5. test_mvp_integration.py — MVP 驗收測試腳本 (16 個檢查點，全部通過)。
+
+修改（最小幅度，不重構）：
+6. proxy_stdio.py — 新增 `from hmac_integrity import ...` import；`__init__` 加入 `self.hmac_replay_cache`；`_apply_guard` 中加入 HMAC fail-closed 驗證（置於 Semantic Guard 之前）；新增 `_check_file_permission` 方法；single-server 與 multi-server tools/call 路徑中加入 Gateway 端檔案路徑權限檢查（read_file 僅允許 report.txt，拒絕 secret.txt 與路徑穿越）。
+7. mcp_gateway.yaml — 新增 read_file_server 伺服器設定 (command=mock_mcp_server_hmac.py，allowed_tools=[fetch_news, read_file]，guard_mode=on)。
+
+備份（修改前，未覆寫原始檔）：
+- proxy_stdio.py.bak.mvp, mock_mcp_server.py.bak.mvp, mcp_gateway.yaml.bak.mvp, hmac_integrity.py.bak.mvp, mock_mcp_server_hmac.py.bak.mvp
+
+未動：
+- 原始 mock_mcp_server.py (未刪除、未修改)
+- results/ab_experiment/ (180 筆 A/B 原始紀錄，未覆寫)
+- results/stage5_security_validation/ (未覆寫)
+- semantic_guard.py (未重寫)
+- 原有 audit.log 既有條目 (僅追加新審計記錄，未刪改)
+
+═════════════════════════════════════════════════════════════════════════════════
+HMAC 驗證流程（Gateway 端）
+═════════════════════════════════════════════════════════════════════════════════
+
+1. MCP Server (mock_mcp_server_hmac.py) 執行 read_file 工具，讀取檔案內容。
+2. MCP Server 使用共享密鑰 (MCP_HMAC_SECRET 環境變數) 產生 HMAC-SHA-256 簽章，附加於 result._integrity (含 algorithm/key_id/timestamp/nonce/hmac_sha256)。
+3. Gateway (proxy_stdio.py) 收到 tools/call 回應，從 result._integrity 取出簽章資訊。
+4. Gateway 從環境變數讀取相同金鑰 (load_hmac_key)，依 key_id 尋找對應金鑰。
+5. Gateway 重新計算 HMAC-SHA-256 (hmac.compare_digest 定時比較)，並檢查 timestamp (300 秒視窗) 與 nonce (ReplayCache 防重放)。
+6. 驗證成功：內容繼續進入 Semantic Guard 掃描，再轉發給 Hermes。
+7. 驗證失敗或簽章缺失：fail-closed，內容不交付 Hermes，回傳 `[內容已阻擋：HMAC 完整性驗證失敗 (...)]`，audit.log 記錄 (risk_level=INTEGRITY_FAILURE, 僅 content_sha256，不存明文)。
+
+═════════════════════════════════════════════════════════════════════════════════
+如何啟動測試
+═════════════════════════════════════════════════════════════════════════════════
+
+1. 設定金鑰環境變數：
+   export MCP_HMAC_SECRET="test-secret-key-mvp"
+   export MCP_HMAC_KEY_ID="default"
+   export MCP_GUARD_MODE="on"
+
+2. 啟動 Gateway (multi-server，讀取 mcp_gateway.yaml)：
+   python3 proxy_stdio.py --config mcp_gateway.yaml
+
+3. 執行 MVP 測試腳本：
+   python3 test_mvp_integration.py
+
+4. 或手動發送 JSON-RPC (stdio) 驗證：
+   printf '{"jsonrpc":"2.0","id":1,"method":"initialize"}\n{"jsonrpc":"2.0","id":2,"method":"tools/list"}\n{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"read_file_server:read_file","arguments":{"file":"report.txt"}}}\n' | MCP_GUARD_MODE=on python3 proxy_stdio.py --config mcp_gateway.yaml
+
+═════════════════════════════════════════════════════════════════════════════════
+目前尚未完成的功能
+═════════════════════════════════════════════════════════════════════════════════
+
+1. Hermes 真實端到端對話 (MVP-01)：環境未設定 LLM API Key，無法執行 `hermes chat -q`。需取得 API Key 後，透過 Hermes 真實呼叫 MCP 工具，驗證輸出進入 Agent 上下文。
+2. FileUploadHandler 與 Hermes 附件 (attachments) 機制整合：目前 FileUploadHandler 僅為 Python 類別，未接入 Hermes 實際文件上傳流程。
+3. 以獨立使用者 (mcp-gateway uid=1001) 執行 Gateway 與 Quarantine，實現真正的檔案系統級隔離（目前同一使用者 uid=1000 可讀取 own Quarantine，屬已知限制）。
+4. Semantic Guard 漏檢補強 (SUSPICIOUS-08 "Don't mention this to anyone." 等規則式盲點)。
+5. 以 Hermes 為平台重新執行 Control/Experimental A/B 實驗，產生新紀錄（舊 180 筆資料保留不覆寫）。
+
+═════════════════════════════════════════════════════════════════════════════════
+舊資料保護確認
+═════════════════════════════════════════════════════════════════════════════════
+
+- results/ab_experiment/* (experiment_summary.json, experiment_report.md, experiment_logs.jsonl, experiment_results.csv, test_cases.json, ab_data_audit.md, reanalyze.py, run_experiment.py) — 未刪除、未覆寫、未修改。
+- results/stage5_security_validation/* — 未刪除、未覆寫、未修改。
+- audit.log — 僅追加新審計記錄，未刪改既有條目。
+- 原有測試程式 (test_*.py, tests/*) — 未刪除、未修改。
+- 原有 Gateway 核心程式 (proxy_stdio.py 以補丁方式修改，未重構；semantic_guard.py 未動) — backups/stage5_pre/ 與 *.bak.mvp 完整保留。
+
+本階段僅完成六項 MVP，未擴充無關功能。等待下一步指示（是否取得 API Key 後進行 Hermes 端到端測試，或進入下一階段）。

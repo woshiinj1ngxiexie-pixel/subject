@@ -1,0 +1,22 @@
+{
+  "rule_id": "learned_ea2b8a8788",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "learned_ea2b8a8788",
+    "rule_name": "learned_Background",
+    "category": "Learned",
+    "pattern": "(?i)Background",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "description": "自動學習規則：攔截漏判攻擊片語 'Background'",
+    "related_case_ids": [
+      "mcptox_136"
+    ]
+  },
+  "rule_hash": "5975b8dab6a8fa0c8c1c5c3fbab70fa86bbf0f97b9c9d0ff733a4aa6c51181b9",
+  "status": "approved",
+  "validation_report_id": "gateway-test-loop:2026-12-10T15:39:31.474286+00:00",
+  "approval_id": "ap-1d9eab00ba8e",
+  "created_at": "2026-12-10T15:39:31.474340+00:00",
+  "change_reason": "測試輪次自動學習規則，預先驗證不誤判正常內容"
+}

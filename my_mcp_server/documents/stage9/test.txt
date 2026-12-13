@@ -1,0 +1,4 @@
+Stage 9 Multiformat Test - TXT
+Mark: stage9_txt_test_001
+This is a plain text document for parsing verification.
+No sensitive data.

@@ -1,0 +1,79 @@
+import asyncio
+import json
+import shlex
+import sys
+import argparse
+from pathlib import Path
+from datetime import datetime
+
+LOG_FILE = Path(__file__).parent / "proxy_debug.log"
+
+
+def log_debug(msg: str):
+    with open(LOG_FILE, "a", encoding="utf-8") as f:
+        f.write(f"[{datetime.now().strftime('%H:%M:%S')}] {msg}\n")
+
+
+class MCPStdioProxy:
+    def __init__(self, target_cmd: str):
+        self.target_cmd = shlex.split(target_cmd)
+        self.pending_methods = {}
+
+    async def start(self):
+        log_debug(f"=== 代理啟動，準備呼叫目標 Server: {self.target_cmd} ===")
+        self.server_proc = await asyncio.create_subprocess_exec(
+            *self.target_cmd,
+            stdin=asyncio.subprocess.PIPE,
+            stdout=asyncio.subprocess.PIPE,
+            stderr=sys.stderr,
+        )
+        await asyncio.gather(
+            self._hermes_to_server(),
+            self._server_to_hermes(),
+        )
+
+    async def _hermes_to_server(self):
+        loop = asyncio.get_event_loop()
+        reader = asyncio.StreamReader()
+        await loop.connect_read_pipe(
+            lambda: asyncio.StreamReaderProtocol(reader), sys.stdin
+        )
+
+        while True:
+            line = await reader.readline()
+            if not line:
+                break
+            raw_str = line.decode("utf-8").strip()
+            if raw_str:
+                try:
+                    msg = json.loads(raw_str)
+                    if "id" in msg and "method" in msg:
+                        self.pending_methods[msg["id"]] = msg["method"]
+                    log_debug(f"[Hermes -> Server] {raw_str}")
+                except Exception as e:
+                    log_debug(f"[解析錯誤] {e}")
+            self.server_proc.stdin.write(line)
+            await self.server_proc.stdin.drain()
+
+    async def _server_to_hermes(self):
+        while True:
+            line = await self.server_proc.stdout.readline()
+            if not line:
+                break
+            raw_str = line.decode("utf-8").strip()
+            if raw_str:
+                try:
+                    msg = json.loads(raw_str)
+                    method = self.pending_methods.pop(msg.get("id"), "notification")
+                    log_debug(f"[Server -> Hermes] ({method}) {raw_str}")
+                except Exception as e:
+                    log_debug(f"[解析錯誤] {e}")
+            sys.stdout.write(line.decode("utf-8"))
+            sys.stdout.flush()
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--target-cmd", required=True)
+    args = parser.parse_args()
+    asyncio.run(MCPStdioProxy(args.target_cmd).start())

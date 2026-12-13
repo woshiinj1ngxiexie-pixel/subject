@@ -1,0 +1,35 @@
+{
+  "timestamp": "2026-12-07T07:27:00+00:00",
+  "stage": "stage13_1_audit_integrity_remediation",
+  "description": "回歸測試證據：Stage 10.2、10.8、13 Category E",
+  "regression_tests": [
+    {
+      "stage": "Stage 10.2",
+      "name": "Case Collector Tests",
+      "file": "results/stage10_2_case_collector/test_case_collector.py",
+      "result": "10/10 PASS",
+      "type": "Regression Test"
+    },
+    {
+      "stage": "Stage 10.8",
+      "name": "Learning Audit Logger Tests",
+      "file": "results/stage10_8_learning_audit_logger/test_learning_audit_logger.py",
+      "result": "15/16 PASS (Test 16 與本次修復無關：semantic_guard.py/proxy_stdio.py 修改時間為今日，非本次修改)",
+      "type": "Regression Test"
+    },
+    {
+      "stage": "Stage 13",
+      "name": "Category E Adaptive Learning Tests (E-E-9)",
+      "file": "tests/stage13/test_categories_d_e_f.py",
+      "result": "E-E-9 現在 PASS (verify_chain valid=True)",
+      "type": "Regression Test"
+    },
+    {
+      "stage": "Stage 13.1",
+      "name": "Audit Hash Chain Integrity Tests (A-K)",
+      "file": "tests/stage13/test_stage13_1_audit_integrity.py",
+      "result": "11/11 PASS",
+      "type": "Unit Test + Integration Test"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "generated_at": "2026-12-08T12:58:30.423275+00:00",
+  "/home/codespace/mcp-security-proxy/proxy_stdio.py": "89e10c20248a772ae89d0ce5cca97dbaa997a0a84ba56cdd5b5f68efe2d25b6b",
+  "/home/codespace/mcp-security-proxy/proxy_stdio.py.bak.stage13_2_3_pre": "b860da761e6b526d3424a156f3efd455c563d7fa0b64ea10d3eb1d7ea767b186",
+  "/home/codespace/mcp-security-proxy/tests/stage13_2/mock_crash_server.py": "686984cf289225f252be0e9cc38b2dfa98efb35ad4958b574f8dcf172107cc47",
+  "/home/codespace/mcp-security-proxy/tests/stage13_2/mock_startup_fail_server.py": "de0f287ee653672dd7c3888e4913642f67ebf5e9a7d32d905b0c8ce20a9674f4"
+}

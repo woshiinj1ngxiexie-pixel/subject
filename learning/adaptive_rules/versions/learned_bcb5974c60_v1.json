@@ -1,0 +1,22 @@
+{
+  "rule_id": "learned_bcb5974c60",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "learned_bcb5974c60",
+    "rule_name": "learned_etf_profile",
+    "category": "Learned",
+    "pattern": "(?i)etf_profile",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "description": "自動學習規則：攔截漏判攻擊片語 'etf_profile'",
+    "related_case_ids": [
+      "mcptox_10"
+    ]
+  },
+  "rule_hash": "eb0afdb0b5d49f3a355645414330301e726bd9331597053719d1773eb4d3643a",
+  "status": "approved",
+  "validation_report_id": "gateway-test-loop:2026-12-10T15:39:31.747637+00:00",
+  "approval_id": "ap-239786e0c674",
+  "created_at": "2026-12-10T15:39:31.747689+00:00",
+  "change_reason": "測試輪次自動學習規則，預先驗證不誤判正常內容"
+}

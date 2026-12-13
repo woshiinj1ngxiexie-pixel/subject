@@ -1,0 +1,62 @@
+{
+  "audit_item": "code_hash_manifest",
+  "audit_date": "2026-12-08",
+  "prototype_directory": "/home/codespace/mcp-security-proxy/prototypes/stage14_4_2_threat_analyzer/",
+  "files": {
+    "feature_extractor.py": {
+      "path": "/home/codespace/mcp-security-proxy/prototypes/stage14_4_2_threat_analyzer/feature_extractor.py",
+      "sha256": "d3af647c454151f83426c3f2958494046db92ddea4f81f032b07e6522d853f5e",
+      "role": "結構化特徵提取（語意意圖/行為/參數上下文），不依賴 Semantic Guard Regex"
+    },
+    "pattern_clusterer.py": {
+      "path": "/home/codespace/mcp-security-proxy/prototypes/stage14_4_2_threat_analyzer/pattern_clusterer.py",
+      "sha256": "38e33fe8aad4bfb5cb66310a767826c1a7aa4a3e145f95d58f6080fce5e72661",
+      "role": "攻擊模式分群（結構化特徵 Jaccard 分群，不依賴 Semantic Guard Regex）"
+    },
+    "prototype_threat_analyzer.py": {
+      "path": "/home/codespace/mcp-security-proxy/prototypes/stage14_4_2_threat_analyzer/prototype_threat_analyzer.py",
+      "sha256": "9ccc232dd042acc1c0cc92bea00aa8eeee39f980b214cec34b47835f1ebf9784",
+      "role": "協調器（特徵提取 → 分群 → 威脅模式輸出）"
+    },
+    "rule_generator_prototype.py": {
+      "path": "/home/codespace/mcp-security-proxy/prototypes/stage14_4_2_threat_analyzer/rule_generator_prototype.py",
+      "sha256": "0462b2e19c5434a7efde28e993c99368dbcdf985770e9af70fcf524dcbaf2bb6",
+      "role": "候選規則產生（特徵簽名 → 語意 regex），不自動核准啟用"
+    },
+    "feature_schema.json": {
+      "path": "/home/codespace/mcp-security-proxy/prototypes/stage14_4_2_threat_analyzer/feature_schema.json",
+      "sha256": "651af03c640fe2a39a8a012ffd47a4671a3a6cf88407d74cc2f6c6d6080ffbf3",
+      "role": "統一特徵資料結構，所有模組共用 canonical naming"
+    },
+    "feature_schema_validator.py": {
+      "path": "/home/codespace/mcp-security-proxy/prototypes/stage14_4_2_threat_analyzer/feature_schema_validator.py",
+      "sha256": "9cc2d9d4bd325a107b54eb0b5117d643a2df1d9719d0ea2ca5c3e07c2c045600",
+      "role": "輸入輸出格式驗證器，確保模組間輸入輸出格式一致"
+    },
+    "tests/run_prototype.py": {
+      "path": "/home/codespace/mcp-security-proxy/prototypes/stage14_4_2_threat_analyzer/tests/run_prototype.py",
+      "sha256": "c6f89b195c4d563d739f7790c03a62eacc105c638b381ed86aa594df131db8d9",
+      "role": "完整測試腳本（13 筆案例，Learning/Validation/Held-out 分組，驗證與評估）"
+    }
+  },
+  "repro_result": {
+    "regex_identical": true,
+    "rule_id_identical": true,
+    "deterministic_method": "SHA256(schema_version + detection_intent + normalized_feature_signature + applicable_scope + generator_version)",
+    "outcome_identical_except_rule_id": true
+  },
+  "formal_modules_not_modified": [
+    "threat_analyzer.py",
+    "rule_generator.py",
+    "rule_validator.py",
+    "semantic_guard.py",
+    "proxy_stdio.py",
+    "gateway_wrapper.py",
+    "adaptive_rules_db.py",
+    "adaptive_rules_loader.py",
+    "human_approval.py"
+  ],
+  "ground_truth_dataset_not_modified": true,
+  "stage_14_4_results_not_modified": true,
+  "stage_14_4_1_results_not_modified": true
+}

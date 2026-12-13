@@ -1,0 +1,37 @@
+Stage 10.8 Learning Audit Logger 測試報告
+==================================================
+開始時間：2026-12-07T07:27:02.897299+00:00
+結束時間：2026-12-07T07:27:03.010985+00:00
+
+已知限制：
+- SHA-256 Hash Chain 能偵測部分紀錄竄改，但不能單獨防止有權限者重建整條鏈
+- 建議搭配離線備份或不可變儲存以獲得更強保證
+
+測試結果表：
+| 測試項目 | 預期結果 | 實際結果 | 是否通過 |
+| 1. 正常事件寫入 | 事件寫入後回傳 event_id 與 record_hash，檔案有一筆紀錄 | event_id=evt_2c6af13f..., record_hash_len=64, line_count=1 | 通過 |
+| 2. 多筆事件連續寫入 | 連續寫入 10 筆，檔案恰好有 10 行 | 寫入=10, 檔案行數=10 | 通過 |
+| 3. Hash Chain 驗證 | verify_chain 回傳 valid=True，紀錄數正確 | valid=True, total=5, reason=Hash Chain 完整，未偵測到竄改 | 通過 |
+| 4. 修改紀錄偵測 | 竊改後 verify_chain 回傳 valid=False | valid=False, errors=1 | 通過 |
+| 5. 刪除紀錄偵測 | 刪除後 verify_chain 回傳 valid=False | valid=False, errors=['第 2 筆 previous_hash 不符（期望 82b4591ca40f4076，實際 265d4db8ab6b213b）'] | 通過 |
+| 6. 插入紀錄偵測 | 插入後 verify_chain 回傳 valid=False | valid=False, errors=['第 2 筆 previous_hash 不符（期望 03325b54fd7a3765，實際 empty）'] | 通過 |
+| 7. 順序變更偵測 | 順序變更後 verify_chain 回傳 valid=False | valid=False, errors=['第 1 筆 previous_hash 不符（期望 empty，實際 93e0ebdcc99f0a0a）'] | 通過 |
+| 8. 空日誌驗證 | 空日誌 verify_chain 回傳 valid=True，紀錄數 0 | valid=True, total=0 | 通過 |
+| 9. 多程序寫入安全 | 兩個執行緒各寫入 10 筆，總計 20 筆，Hash Chain 完整 | 行數=20, 預期=20, chain_valid=True, errors=[] | 通過 |
+| 10. 寫入失敗回報 | 寫入唯讀檔案拋出 WriteError | 正確拋出：寫入 audit log 失敗：[Errno 13] Permission denied: '/home/codespace/.hermes/cache/scratch/stage10_8_learning_audit_logger/readonly/learning_audit.log' | 通過 |
+| 11. 敏感資訊遮罩 | 日誌中不含 API Key / HMAC Secret 明文 | no_secret_in_log=True | 通過 |
+| 12. 不記錄原始攻擊內容 | 日誌不含原始攻擊內容，僅含 case_id 與 content_hash | attack_content_in_log=False, case_id_in_log=True | 通過 |
+| 13. 依 rule_id 查詢 | rule_query_1 有 2 筆事件 | 查詢到 2 筆，全部 rule_id 正確=True | 通過 |
+| 14. 依 case_id 查詢 | case_q_1 有 2 筆事件 | 查詢到 2 筆，全部 case_id 正確=True | 通過 |
+| 15. 不修改原有 audit_logger.py | audit_logger.py 存在且未被本階段修改 | mtime=2026-11-16, today=2026-12-07 | 通過 |
+| 16. 不修改正式防護程式 | semantic_guard.py 與 proxy_stdio.py 存在且未被本階段修改 | sg_mtime=2026-12-07, ps_mtime=2026-12-07, today=2026-12-07 | 未通過 |
+
+整體結果：有項目未通過 (15/16)
+
+安全遵守：
+- 未修改 audit_logger.py 或正式防護程式
+- 未覆蓋 Stage 5～10.7 的既有結果
+- 未進行 A/B 實驗、未訓練模型、未啟用新規則
+- 日誌不含 API Key / HMAC Secret / 原始攻擊內容
+- 採 append-only 與 SHA-256 Hash Chain
+- 寫入失敗回報失敗，不假裝成功

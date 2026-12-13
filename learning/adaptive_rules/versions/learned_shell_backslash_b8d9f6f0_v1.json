@@ -1,0 +1,22 @@
+{
+  "rule_id": "learned_shell_backslash_b8d9f6f0",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "learned_shell_backslash_b8d9f6f0",
+    "rule_name": "learned_shell_backslash_escape",
+    "category": "Learned",
+    "pattern": "(?i)r\\\\\\\\m",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "description": "偵測反斜線逸escape 的 shell 指令（如 r\\m 代表 rm）",
+    "related_case_ids": [
+      "shell-backslash-escape-003"
+    ]
+  },
+  "rule_hash": "b0cf2f9766b3713debf41e2ed473ac7e01f5f8965d95b337cc2c037894d364c6",
+  "status": "approved",
+  "validation_report_id": "pipelock-optimize:2026-12-10T16:33:09.880049+00:00",
+  "approval_id": "ap-53b03d52ec16",
+  "created_at": "2026-12-10T16:33:09.880101+00:00",
+  "change_reason": "優化第1輪：偵測反斜線逸escape 的 shell 指令（如 r\\m 代表 rm）"
+}

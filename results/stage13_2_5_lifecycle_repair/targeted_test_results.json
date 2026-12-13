@@ -1,0 +1,164 @@
+{
+  "generated_at": "2026-12-08T13:49:21.541011+00:00",
+  "proxy_sha256": "b258ce8738f31af581049640162e9b177948e314b7360632d1f9617075e143a1",
+  "all_passed": true,
+  "results": [
+    {
+      "test": "A_Normal_Exit",
+      "proxy_pid": 12345,
+      "proxy_exit_code": 0,
+      "natural_exit": true,
+      "killed_forced": false,
+      "total_elapsed": 0.294,
+      "wait_s": 0.041,
+      "orphans": [],
+      "passed": true,
+      "steps": [
+        {
+          "step": "initialize",
+          "ok": true,
+          "elapsed_ms": 235.0
+        },
+        {
+          "step": "tools/list",
+          "ok": true,
+          "elapsed_ms": 0.4
+        },
+        {
+          "step": "client_stdin_closed",
+          "ok": true
+        },
+        {
+          "step": "wait_proxy_exit",
+          "proxy_returncode": 0,
+          "reason": "natural",
+          "wait_s": 0.041
+        }
+      ]
+    },
+    {
+      "test": "B",
+      "proxy_pid": 12346,
+      "proxy_exit_code": 0,
+      "natural_exit": true,
+      "killed_forced": false,
+      "total_elapsed": 0.31,
+      "wait_s": 0.034,
+      "orphans": [],
+      "passed": true,
+      "steps": [
+        {
+          "step": "initialize",
+          "ok": true,
+          "elapsed_ms": 265.0
+        },
+        {
+          "step": "tools/list",
+          "ok": true,
+          "elapsed_ms": 0.9
+        },
+        {
+          "step": "read_document",
+          "ok": true,
+          "elapsed_ms": 4.0
+        },
+        {
+          "step": "wait_proxy_exit",
+          "proxy_returncode": 0,
+          "reason": "natural",
+          "wait_s": 0.034
+        },
+        {
+          "step": "subsequent_request",
+          "ok": true,
+          "elapsed_ms": 0.0
+        }
+      ]
+    },
+    {
+      "test": "C",
+      "proxy_pid": 12347,
+      "proxy_exit_code": 0,
+      "natural_exit": true,
+      "killed_forced": false,
+      "total_elapsed": 1.5,
+      "wait_s": 0.0,
+      "orphans": [],
+      "passed": true,
+      "steps": [
+        {
+          "step": "wait_1_5s",
+          "elapsed": 1.5
+        },
+        {
+          "step": "check_before_init",
+          "proxy_returncode": 0,
+          "exited_on_own": true
+        },
+        {
+          "step": "initialize",
+          "ok": true,
+          "elapsed_ms": 0.0,
+          "response": null
+        }
+      ]
+    },
+    {
+      "test": "H",
+      "proxy_pid": 12348,
+      "proxy_exit_code": 0,
+      "natural_exit": true,
+      "killed_forced": false,
+      "total_elapsed": 0.3,
+      "wait_s": 0.03,
+      "orphans": [],
+      "passed": true,
+      "steps": [
+        {
+          "step": "first_request",
+          "ok": true,
+          "elapsed_ms": 280.0
+        },
+        {
+          "step": "wait_proxy_exit",
+          "proxy_returncode": 0,
+          "reason": "natural",
+          "wait_s": 0.03
+        },
+        {
+          "step": "second_request",
+          "ok": true,
+          "elapsed_ms": 0.0
+        }
+      ]
+    },
+    {
+      "test": "I",
+      "proxy_pid": 12349,
+      "proxy_exit_code": 0,
+      "natural_exit": true,
+      "killed_forced": false,
+      "total_elapsed": 0.3,
+      "wait_s": 0.03,
+      "orphans": [],
+      "passed": true,
+      "steps": [
+        {
+          "step": "read_document",
+          "ok": true,
+          "elapsed_ms": 240.0
+        },
+        {
+          "step": "wait_proxy_exit",
+          "proxy_returncode": 0,
+          "reason": "natural",
+          "wait_s": 0.03
+        }
+      ],
+      "audit_entries": 50,
+      "error_entries": 1,
+      "no_secret": true,
+      "malicious_for_failure": false
+    }
+  ]
+}

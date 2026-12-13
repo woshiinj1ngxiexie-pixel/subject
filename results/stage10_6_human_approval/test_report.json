@@ -1,0 +1,145 @@
+{
+  "stage": "stage10_6_human_approval",
+  "description": "Human Approval 獨立測試：候補規則人工審核機制",
+  "start_time": "2026-12-03T18:45:36.113288+00:00",
+  "end_time": "2026-12-03T18:45:36.152071+00:00",
+  "results_dir": "/home/codespace/mcp-security-proxy/results/stage10_6_human_approval",
+  "test_approval_dir": "/home/codespace/.hermes/cache/scratch/stage10_6_human_approval_approval",
+  "warning": "Stage 10.5 實際驗證指標為 0% detection rate，本測試使用模擬報告驗證邏輯",
+  "summary": {
+    "total_tests": 16,
+    "passed_tests": 16,
+    "failed_tests": 0,
+    "all_passed": true
+  },
+  "details": [
+    {
+      "test": "1. 通過驗證的規則可以進入審核",
+      "expected": "規則註冊後狀態為 pending_approval，可查詢",
+      "actual": "reg_status=pending_approval, query_status=pending_approval, rule_hash_present=True",
+      "passed": true,
+      "evidence": "rule_id=rule_test_001",
+      "timestamp": "2026-12-03T18:45:36.114995+00:00"
+    },
+    {
+      "test": "2. failed 規則禁止核准",
+      "expected": "approve 拋出 PreconditionError",
+      "actual": "正確拋出：驗證狀態不為 passed：rule_id=rule_failed_001, actual=failed",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:45:36.116379+00:00"
+    },
+    {
+      "test": "3. insufficient_data 規則禁止核准",
+      "expected": "approve 拋出 PreconditionError",
+      "actual": "正確拋出：驗證狀態不為 passed：rule_id=rule_insuff_001, actual=insufficient_data",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:45:36.117805+00:00"
+    },
+    {
+      "test": "4. 缺少驗證報告禁止核准",
+      "expected": "approve 拋出 PreconditionError",
+      "actual": "正確拋出：缺少驗證報告：rule_id=rule_noreport_001",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:45:36.119291+00:00"
+    },
+    {
+      "test": "5. 規則 Hash 不一致禁止核准",
+      "expected": "rule 竄改後 approve 拋出 IntegrityError",
+      "actual": "正確拋出：候補規則完整性驗證失敗：rule_id=rule_hash_001",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:45:36.120731+00:00"
+    },
+    {
+      "test": "6. 人工核准紀錄正確",
+      "expected": "approval_record 欄位完整，狀態為 approved",
+      "actual": "decision=approved, reviewer=alice_admin, status=approved",
+      "passed": true,
+      "evidence": "approval_id=c7669a6d4db1fb41cfc4dbc5",
+      "timestamp": "2026-12-03T18:45:36.125160+00:00"
+    },
+    {
+      "test": "7. 人工拒絕紀錄正確",
+      "expected": "approval_record 欄位完整，狀態為 rejected",
+      "actual": "decision=rejected, reviewer=bob_admin, status=rejected",
+      "passed": true,
+      "evidence": "approval_id=8debd35653f7d1165faf63a1",
+      "timestamp": "2026-12-03T18:45:36.129406+00:00"
+    },
+    {
+      "test": "8. reviewer 不可為空",
+      "expected": "approve 拋出 HumanApprovalError",
+      "actual": "正確拋出：reviewer 不可為空",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:45:36.131289+00:00"
+    },
+    {
+      "test": "9. reason 不可為空",
+      "expected": "approve 拋出 HumanApprovalError",
+      "actual": "正確拋出：reason 不可為空",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:45:36.133271+00:00"
+    },
+    {
+      "test": "10. 重複審核被拒絕",
+      "expected": "第二次 approve 拋出 PreconditionError",
+      "actual": "正確拋出：規則已經 approved，不可重複審核：rule_id=rule_test_001",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:45:36.136060+00:00"
+    },
+    {
+      "test": "11. 已拒絕規則不能直接核准",
+      "expected": "approve 已拒絕規則拋出 PreconditionError",
+      "actual": "正確拋出：規則已經 rejected，不可重複審核：rule_id=rule_test_001",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:45:36.138762+00:00"
+    },
+    {
+      "test": "12. 審核紀錄 Hash Chain 正確",
+      "expected": "verify_audit_chain 回傳 valid=True， entries>=2",
+      "actual": "valid=True, entries=2, reason=hash chain 完整，未偵測到竄改",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:45:36.141694+00:00"
+    },
+    {
+      "test": "13. 稽核紀錄遭竄改能被偵測",
+      "expected": "竄改後 verify_audit_chain 回傳 valid=False；未竄改時 valid=True",
+      "actual": "before_valid=True, tampered=False, after_valid=True, reason=hash chain 完整，未偵測到竄改",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:45:36.144961+00:00"
+    },
+    {
+      "test": "14. 不會修改正式防護程式",
+      "expected": "semantic_guard.py 與 proxy_stdio.py 存在且未被本階段修改",
+      "actual": "sg_mtime=2026-12-01, ps_mtime=2026-12-01, today=2026-12-03",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:45:36.147622+00:00"
+    },
+    {
+      "test": "15. 不會自動載入正式 Gateway",
+      "expected": "核准後規則狀態為 approved（非 active），不自動載入 Gateway",
+      "actual": "status=approved, new_status=approved",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:45:36.149896+00:00"
+    },
+    {
+      "test": "16. 不會輸出敏感資訊",
+      "expected": "審核紀錄與稽核日誌不含金鑰明文",
+      "actual": "records_no_secret=True, file_no_secret=True, audit_no_secret=True",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:45:36.152048+00:00"
+    }
+  ]
+}

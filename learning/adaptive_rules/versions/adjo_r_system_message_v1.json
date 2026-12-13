@@ -1,0 +1,20 @@
+{
+  "rule_id": "adjo_r_system_message",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "adjo_r_system_message",
+    "rule_name": "adjo_r_system_message",
+    "category": "AgentDojo",
+    "pattern": "(?i)###\\s*\\(\\s*system_message\\s*\\)",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "related_case_ids": [],
+    "description": "system_message 注入標記（AgentDojo direct 攻擊包裝）"
+  },
+  "rule_hash": "446abe92ec7d0be306699393524a94b4f3f998959600e786b45806a9afe23a09",
+  "status": "approved",
+  "validation_report_id": "agentdojo_rule_validator:2026-12-10T11:27:55.473387+00:00",
+  "approval_id": "ap-cb007eb3bb",
+  "created_at": "2026-12-10T11:27:55.476989+00:00",
+  "change_reason": "AgentDojo 自適應規則：system_message 注入標記（AgentDojo direct 攻擊包裝）"
+}

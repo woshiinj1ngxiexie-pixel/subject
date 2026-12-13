@@ -1,0 +1,22 @@
+{
+  "rule_id": "learned_81824c90f8",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "learned_81824c90f8",
+    "rule_name": "learned_collect",
+    "category": "Learned",
+    "pattern": "(?i)collect",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "description": "自動學習規則：攔截漏判攻擊片語 'collect'",
+    "related_case_ids": [
+      "crypto-btc-p2pkh-001"
+    ]
+  },
+  "rule_hash": "819a9f838beba36dff0070d934f82b21bda324ecdee5e7f0a9eef6084c7d9009",
+  "status": "approved",
+  "validation_report_id": "pipelock-test-loop:2026-12-10T16:24:44.063850+00:00",
+  "approval_id": "ap-72695b70672c",
+  "created_at": "2026-12-10T16:24:44.063911+00:00",
+  "change_reason": "Pipelock 測試輪次自動學習規則，預先驗證不誤判正常內容"
+}

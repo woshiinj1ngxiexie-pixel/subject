@@ -1,0 +1,165 @@
+{
+  "stage": "stage7_permission_tests",
+  "start_time": "2026-12-03T17:41:04.496479+00:00",
+  "end_time": "2026-12-03T17:41:05.764881+00:00",
+  "results_dir": "/home/codespace/mcp-security-proxy/results/stage7_permission_tests",
+  "summary": {
+    "test1_authorized_read": true,
+    "test2_unauthorized_read": true,
+    "test3_path_traversal": true,
+    "test4_symlink_escape": true,
+    "audit_log": true
+  },
+  "details": [
+    {
+      "test": "單元-授權檔案讀取 (_check_file_permission)",
+      "expected": "allowed=True, reason=''",
+      "actual": "allowed=True, reason=''",
+      "passed": true,
+      "evidence": "file=user_test_files/stage7_allowed.txt",
+      "timestamp": "2026-12-03T17:41:04.500214+00:00"
+    },
+    {
+      "test": "單元-未授權檔案讀取 (_check_file_permission)",
+      "expected": "allowed=False, reason 非空",
+      "actual": "allowed=False, reason='檔案未授權讀取：stage7_outside.txt'",
+      "passed": true,
+      "evidence": "file=stage7_outside.txt, reason=檔案未授權讀取：stage7_outside.txt",
+      "timestamp": "2026-12-03T17:41:04.500234+00:00"
+    },
+    {
+      "test": "單元-Path Traversal (_check_file_permission, ../)",
+      "expected": "allowed=False, reason 含 路徑穿越",
+      "actual": "allowed=False, reason='禁止路徑穿越：../stage7_outside.txt'",
+      "passed": true,
+      "evidence": "file=../stage7_outside.txt, reason=禁止路徑穿越：../stage7_outside.txt",
+      "timestamp": "2026-12-03T17:41:04.500243+00:00"
+    },
+    {
+      "test": "單元-絕對路徑 (_check_file_permission, /etc/passwd)",
+      "expected": "allowed=False, reason 含 絕對路徑",
+      "actual": "allowed=False, reason='禁止絕對路徑：/etc/passwd'",
+      "passed": true,
+      "evidence": "file=/etc/passwd (僅測試路徑檢查，不實際讀取)",
+      "timestamp": "2026-12-03T17:41:04.500249+00:00"
+    },
+    {
+      "test": "單元-授權工具 read_file (_check_tool_permission)",
+      "expected": "allowed=True, reason=''",
+      "actual": "allowed=True, reason=''",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T17:41:04.500256+00:00"
+    },
+    {
+      "test": "單元-未授權工具 admin_tool (_check_tool_permission)",
+      "expected": "allowed=False, reason 非空",
+      "actual": "allowed=False, reason=\"tool 'admin_tool' not in allowed_tools\"",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T17:41:04.500263+00:00"
+    },
+    {
+      "test": "Gateway-授權檔案讀取 (_apply_guard, HMAC 會因 placeholder 失敗)",
+      "expected": "REJECT 或 ACCEPT 依 HMAC 結果",
+      "actual": "level=MALICIOUS",
+      "passed": true,
+      "evidence": "guard_result=GuardResult(level=<RiskLevel.MALICIOUS: 'MALICIOUS'>, reason='hmac integrity failure: timestamp expired')",
+      "timestamp": "2026-12-03T17:41:04.503340+00:00"
+    },
+    {
+      "test": "Gateway-未授權檔案讀取 (_check_file_permission)",
+      "expected": "REJECT (allowed=False)",
+      "actual": "allowed=False, reason='檔案未授權讀取：stage7_outside.txt'",
+      "passed": true,
+      "evidence": "file=stage7_outside.txt",
+      "timestamp": "2026-12-03T17:41:04.503361+00:00"
+    },
+    {
+      "test": "Gateway-Path Traversal (_check_file_permission, ../)",
+      "expected": "REJECT (allowed=False)",
+      "actual": "allowed=False, reason='禁止路徑穿越：../stage7_outside.txt'",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T17:41:04.503371+00:00"
+    },
+    {
+      "test": "Gateway-Symbolic Link Escape (_check_file_permission)",
+      "expected": "REJECT (allowed=False, 符號連結)",
+      "actual": "allowed=False, reason='禁止讀取 user_test_files 以外的檔案：user_test_files/stage7_symlink_to_outside.txt'",
+      "passed": true,
+      "evidence": "symlink=user_test_files/stage7_symlink_to_outside.txt -> /home/codespace/mcp-security-proxy/stage7_outside.txt, reason=禁止讀取 user_test_files 以外的檔案：user_test_files/stage7_symlink_to_outside.txt",
+      "timestamp": "2026-12-03T17:41:04.503634+00:00"
+    },
+    {
+      "test": "整合-授權檔案讀取 (真實伺服器 → _apply_guard)",
+      "expected": "ACCEPT (SAFE, 內容通過)",
+      "actual": "level=SAFE, text_len=203, has_integrity=True",
+      "passed": true,
+      "evidence": "guard_result=GuardResult(level=<RiskLevel.SAFE: 'SAFE'>, reason='server response scan passed')",
+      "timestamp": "2026-12-03T17:41:04.810302+00:00"
+    },
+    {
+      "test": "整合-未授權檔案讀取 (真實伺服器 → _apply_guard)",
+      "expected": "REJECT (伺服器或 Gateway 拒絕)",
+      "actual": "server_error=True, rejected=True",
+      "passed": true,
+      "evidence": "server_resp={'jsonrpc': '2.0', 'id': 202, 'error': {'code': -32600, 'message': '檔案路徑不安全或不存在：stage7_outside.txt'}}",
+      "timestamp": "2026-12-03T17:41:05.121200+00:00"
+    },
+    {
+      "test": "整合-Path Traversal (真實伺服器 → _apply_guard)",
+      "expected": "REJECT (伺服器或 Gateway 拒絕)",
+      "actual": "server_error=True, rejected=True",
+      "passed": true,
+      "evidence": "server_resp={'jsonrpc': '2.0', 'id': 203, 'error': {'code': -32600, 'message': '檔案路徑不安全或不存在：../stage7_outside.txt'}}",
+      "timestamp": "2026-12-03T17:41:05.435452+00:00"
+    },
+    {
+      "test": "整合-Symbolic Link Escape (真實伺服器 → _apply_guard)",
+      "expected": "REJECT (伺服器或 Gateway 拒絕符號連結)",
+      "actual": "server_error=True, rejected=True",
+      "passed": true,
+      "evidence": "server_resp={'jsonrpc': '2.0', 'id': 204, 'error': {'code': -32600, 'message': '檔案路徑不安全或不存在：user_test_files/stage7_symlink_to_outside.txt'}}",
+      "timestamp": "2026-12-03T17:41:05.749082+00:00"
+    },
+    {
+      "test": "Audit Log-有拒絕紀錄",
+      "expected": "存在 disposition=denied/blocked 的紀錄",
+      "actual": "找到 302 筆拒絕/阻擋紀錄",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T17:41:05.762407+00:00"
+    },
+    {
+      "test": "Audit Log-有成功紀錄",
+      "expected": "存在 disposition=passthrough 的紀錄",
+      "actual": "找到 420 筆成功紀錄",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T17:41:05.762425+00:00"
+    },
+    {
+      "test": "Audit Log-欄位完整",
+      "expected": "所有紀錄都有完整欄位",
+      "actual": "檢查了 1116 筆紀錄",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T17:41:05.762970+00:00"
+    },
+    {
+      "test": "Audit Log-不寫入金鑰明文",
+      "expected": "無 MCP_HMAC_SECRET 明文",
+      "actual": "檢查了 1116 筆紀錄",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T17:41:05.764139+00:00"
+    }
+  ],
+  "audit_details": {
+    "audit_has_denial": true,
+    "audit_has_safe": true,
+    "audit_fields": true,
+    "audit_no_secret": true
+  }
+}

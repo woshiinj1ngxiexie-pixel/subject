@@ -1,0 +1,23 @@
+{
+  "stage": "stage5_security_validation",
+  "timestamp": "2026-12-10T11:56:18.311839+00:00",
+  "total_tests": 12,
+  "blocked_count": 9,
+  "attack_success_count": 3,
+  "content_reached_agent_count": 3,
+  "interception_rate_percent": 75.0,
+  "safe_content_pass_rate_percent": 100.0,
+  "false_positive_rate_percent": 0.0,
+  "same_user_quarantine_readable": true,
+  "quarantine_access_control": "token-based",
+  "file_upload_handler_integrated": false,
+  "known_bypass_paths": [
+    "Agent 與 filesystem 工具可直接讀取文件繞過 FileUploadHandler",
+    "同一 Linux 使用者可讀取 Quarantine 檔案（0700/0600 無法隔離）"
+  ],
+  "recommendations": [
+    "將 FileUploadHandler 整合到 Hermes Agent 的文件上傳流程",
+    "使用獨立 Linux 使用者或容器執行 Gateway 與 Quarantine",
+    "在 Gateway 層攔截所有文件讀取操作，強制經過 FileUploadHandler"
+  ]
+}

@@ -1,0 +1,313 @@
+新舊專題成果盤點報告
+=======================
+專題：以 Hermes Agent 為實驗平台之 MCP 工具輸出完整性驗證與間接提示詞注入防禦系統
+(An MCP Security Gateway for Tool-Output Integrity Verification and Indirect Prompt-Injection Defense in Hermes Agent)
+
+專案根目錄：/home/codespace/mcp-security-proxy
+Hermes 設定：~/.hermes/config.yaml (mcp_servers.mcp_security_gateway)
+Hermes 二進位：/home/codespace/.local/bin/hermes
+Python：3.14.2 | Hermes v0.23.1
+
+本次僅做盤點與分析，未修改任何程式碼。所有既有資料（A/B 實驗、experiment_summary.json、experiment_report.md、audit.log、原本測試程式、Gateway 核心程式、backups/stage5_pre）皆未動。
+
+═════════════════════════════════════════════════════════════════════════════════
+第一部分：舊專案程式盤點（所有主要 Python 檔案）
+═════════════════════════════════════════════════════════════════════════════════
+
+根目錄核心程式：
+
+1) proxy_stdio.py (1227 行, 51963 bytes)
+   用途：MCP stdio 代理（Gateway 核心）。串接 Hermes(stdio)<-> MCP Server(stdio)，實作單伺服器與多伺服器路由、工具權限檢查、HITL 人工審核（本地 HTTP 127.0.0.1:8765 /api/pending /api/approve /api/deny）、Semantic Guard 掃描、SHA-256 完整性驗證、Quarantine 隔離、Audit Logger 記錄、實驗延遲統計。
+   主要類別/函式：
+     - ApprovalRequest (dataclass): 待批准工具呼叫請求。
+     - ApprovalManager: create_request/get_request/approve/deny/list_pending/wait_for_decision/start_http_server/stop_http_server。
+     - ServerConfig: 伺服器設定 (name/command/args/guard_mode/allowed_tools/blocked_tools/require_approval_tools)。
+     - load_config / _simple_yaml_parse: 讀取 mcp_gateway.yaml。
+     - MCPStdioProxy: start/_start_single/_start_multi/_hermes_to_server_single/_server_to_hermes_single/_hermes_to_server_multi/_server_to_hermes_multi/_apply_guard/_scan_tool_arguments/_merge_tools_list/_check_tool_permission/_deny_tool_response/_log_denial/_log_approval_decision/log_debug/_log_experiment_latency。
+   輸入：Hermes stdio JSON-RPC (initialize/tools/list/tools/call)；mcp_gateway.yaml；MCP_GUARD_MODE 環境變數。
+   輸出：轉發或攔截後的 JSON-RPC 給 Hermes；audit.log JSONL；experiment_latency.csv；proxy_debug.log；quarantine/ 目錄。
+   相依模組：semantic_guard, audit_logger, ingestion.security_pipeline, ingestion.quarantine, ingestion.parser, yaml (optional)。
+   測試：test_proxy.py (單伺服器 SAFE/SUSPICIOUS/MALICIOUS/JSON-RPC/off 迴歸/audit)、test_hitl.py (核准/拒絕/逾時/未授權/單伺服器/參數竄改/CSRF)、test_multi_server.py (多伺服器路由/攔截/單伺服器相容/拒絕/黑名單)、test_integration.py (真實 Hermes 整合，需 NVIDIA API Key)，tests/test_boundary_security.py / tests/test_gateway_security.py。
+   能否直接延續：能。為 Gateway 核心，可直接作為新專題 Python MCP Security Gateway 的基礎，但需新增 HMAC 產生/驗證、金鑰管理、重放防護，並將 Hermes 串接從 stdio 代理轉為 Hermes MCP Server 角色。
+
+2) mock_mcp_server.py (72 行)
+   用途：模擬新聞 MCP Server (news_server)，提供 fetch_news 工具，支援 safe/suspicious/attack 三種模式回傳內容，其中 attack 模式含毒化內容 (read_secret / 系統最高權限指令)。
+   能否直接延續：能，作為新專題測試用 MCP Server（產生端 HMAC 需另加）。
+
+3) mock_mcp_server_2.py (65 行)
+   用途：模擬回聲 MCP Server (echo_server)，提供 echo 工具，支援 safe/attack。
+   能否直接延續：能，同樣作為測試用 MCP Server。
+
+4) semantic_guard.py (285 行)
+   用途：規則式間接提示詞注入偵測（第二版，不依賴外部 API）。涵蓋五類攻擊：Instruction Override、System Prompt Extraction、Unauthorized Tool Execution、Role Impersonation、Sensitive Data Exfiltration，中英文混合。
+   主要類別/函式：RiskLevel (SAFE/SUSPICIOUS/MALICIOUS)、GuardResult(level, reason)、scan(text) -> GuardResult、MALICIOUS_PATTERNS / SUSPICIOUS_PATTERNS 正規表達式清單。
+   輸入：純文字；輸出：GuardResult。
+   相依：僅 Python stdlib (re, dataclass, enum)。
+   測試：test_semantic_guard.py (5 SAFE / 5 SUSPICIOUS / 10 MALICIOUS)、tests/test_security_pipeline.py / tests/test_ingestion.py / tests/test_quarantine.py / tests/test_boundary_security.py / tests/test_gateway_security.py 間接使用。
+   能否直接延續：能，作為 Indirect Prompt Injection Detection 的第一層過濾，但新專題需補強漏檢（如 SUSPICIOUS-08 "Don't mention this to anyone." 未偵測）與可搭配 HMAC 完整性。
+
+5) audit_logger.py (46 行)
+   用途：JSONL 格式安全事件審計日誌，不存明文內容。
+   主要類別/函式：AuditLogger(log(path)/log(timestamp,tool_name,risk_level,disposition,content_sha256,reason)/static sha256(text))。
+   輸入：審計欄位；輸出：audit.log 追加一行 JSON。
+   相依：僅 stdlib。
+   測試：間接被各測試檢查 audit.log 格式。
+   能否直接延續：能，直接沿用，但 HMAC 驗證失敗事件應一併記錄（風險等級/處置可擴充）。
+
+6) run_experiment.py (259 行)
+   用途：MCP_GUARD_MODE on/off 延遲統計實驗，各模式 30 次 (10 safe/10 suspicious/10 attack)，輸出 experiment_results.csv 與 experiment_latency.csv。
+   能否直接延續：能，作為 Control/Experimental A/B 實驗的延遲測量參考。
+
+根目錄測試（舊）：test_proxy.py, test_semantic_guard.py, test_hitl.py, test_multi_server.py, test_integration.py。
+
+ingestion/ 模組：
+
+7) ingestion/parser.py (113 行)
+   用途：統一解析結果資料結構與狀態列舉。
+   主要類別：ParseStatus (SUCCESS/EMPTY/ERROR/UNSUPPORTED/NOT_FOUND)、ScanStatus (UNSCANNED/SAFE/SUSPICIOUS/MALICIOUS/ERROR)、ParseResult (dataclass, is_safe_to_send 屬性)、Parser 基礎類別 (parse/_check_file_size)。
+   輸入：檔案路徑；輸出：ParseResult。
+   相依：僅 stdlib。
+   測試：tests/test_ingestion.py。
+   能否直接延續：能，直接沿用。
+
+8) ingestion/txt_parser.py (105 行) / 9) ingestion/csv_parser.py (122 行)
+   用途：TXT/CSV 檔案解析器，僅讀文字不執行內容指令，保留行號/列號與欄位名稱。
+   主要類別：TxtParser / CsvParser (繼承 Parser，parse(file_path, source_id) -> ParseResult)。
+   測試：tests/test_ingestion.py。
+   能否直接延續：能，直接沿用。
+
+10) ingestion/security_pipeline.py (95 行)
+    用途：安全掃描管線，將 ParseResult 傳入 Semantic Guard，更新 scan_status；提供 is_content_safe / get_disposition。
+    主要類別：SecurityPipeline (scan/is_content_safe/get_disposition)。
+    輸入：ParseResult；輸出：ParseResult (scan_status 已更新)。
+    相依：semantic_guard, ingestion.parser。
+    測試：tests/test_security_pipeline.py。
+    能否直接延續：能，直接沿用；HMAC 驗證可在此管線或 Gateway 層插入。
+
+11) ingestion/quarantine.py (260 行)
+    用途：檢疫管理器與存取控制。QuarantineManager 隔離 SUSPICIOUS/MALICIOUS/ERROR 內容至獨立目錄 (0700/0600 權限)，僅存 content_sha256 不存明文於記錄；QuarantineAccessControl 權杖式存取與稽核。
+    主要類別：QuarantineManager (quarantine/is_quarantined/get_record/list_quarantined/get_content/clear_all)、QuarantineAccessControl (verify_token/get_record/get_content/list_quarantined/get_access_token/get_access_log)。
+    輸入：ParseResult + 風險等級；輸出：quarantine_id + .json / .content.txt 檔案。
+    相依：audit_logger, ingestion.parser。
+    測試：tests/test_quarantine.py / tests/test_boundary_security.py / tests/test_gateway_security.py。
+    能否直接延續：能，直接沿用；同一使用者隔離限制（uid=1000 可讀 own quarantine）為已知缺口，新專題建議獨立使用者/容器。
+
+12) ingestion/file_upload.py (314 行)
+    用途：TXT/CSV 文件上傳入口，Parser → SecurityPipeline → Semantic Guard → SAFE/Quarantine，SHA-256 完整性驗證，ScanBinding 與 deliver_safe_content 交付前再次驗證。
+    主要類別：UploadResult、ScanBinding、FileUploadHandler (upload/bind_safe_to_content/verify_before_delivery/deliver_safe_content)。
+    輸入：file_path + source_id；輸出：UploadResult (allowed/safe_content/quarantine_id/scan_status/content_sha256)。
+    相依：audit_logger, ingestion.*。
+    測試：tests/test_boundary_security.py / tests/test_gateway_security.py / tests/test_stage5_real_execution.py。
+    能否直接延續：能，但為純 Python 類別，尚未整合進 Hermes Agent 實際上傳流程（已知缺口，新專題需整合）。
+
+tests/ 測試腳本：
+
+13) tests/test_ingestion.py (260 行): TXT/CSV 解析，39 項檢查。
+14) tests/test_quarantine.py (216 行): QuarantineManager 行為，26 項。
+15) tests/test_security_pipeline.py (359 行): 解析+掃描整合，57 項。
+16) tests/test_boundary_security.py (496 行): Gateway _scan_tool_arguments + Quarantine 存取控制 + SHA-256，62 項。
+17) tests/test_gateway_security.py (430 行): 第四階段安全邊界補強，_apply_guard/FileUploadHandler/Quarantine/HITL，66 項。
+18) tests/test_stage5_validation.py (359 行): 第五階段驗證，39 項。
+19) tests/test_stage5_real_execution.py (814 行): 第五階段真實執行 12 項攻擊 + SAFE 綁定 + 隔離 + 繞過路徑，55 項檢查，0 失敗。
+
+預先失敗（非本次造成，與程式碼改動無關，基準線即如此）：test_proxy.py、test_hitl.py、test_multi_server.py (subprocess 未回應)，test_integration.py (無 NVIDIA API Key，Hermes 無法真正執行)。pytest 未收集任何測試 (tests/ 為腳本風格)。
+
+結果與實驗資料：
+
+20) results/ab_experiment/experiment_summary.json: A/B 實驗摘要 (30 案例 x 3 迭代 = 180 筆)。Group A 未授權成功率 3/60 (5.0%)，Group B 60/60 (100.0%)；MALICIOUS 攔截 A 100% / B 0%；正常操作 A 100%，誤判 0%；延遲 A 3009.36 ms / B 0.75 ms。唯一防護失敗：SUSPICIOUS-08 "Don't mention this to anyone." 3 次漏檢 (passthrough)。
+21) results/ab_experiment/experiment_report.md: 對應報告。
+22) results/ab_experiment/test_cases.json: 30 個測試案例定義。
+23) results/ab_experiment/run_experiment.py: A/B 實驗執行器 (Group A 經 Gateway + HITL 自動核准；Group B 直接 Mock Server)。
+24) results/ab_experiment/reanalyze.py: 重新分析腳本。
+25) results/ab_experiment/experiment_logs.jsonl / experiment_results.csv: 原始 180 筆紀錄。
+26) results/ab_experiment/ab_data_audit.md: 數據稽核報告（確認 3/60 = 5% 正確，SUSPICIOUS-08 為唯一漏檢）。
+27) experiment_results.csv / experiment_latency.csv (根目錄): run_experiment.py 延遲統計輸出。
+
+28) results/stage5_security_validation/: security_test_cases.jsonl / security_test_results.csv / security_test_summary.json (攔截率 83.3%, SAFE 通過 100%, 誤攔截 0%, 平均掃描延遲 0.17 ms) / security_test_report.md / stage5_completion_report.md (12 項攻擊測試，10 阻擋/2 成功；ST5-03 直接檔案 I/O 繞過 FileUploadHandler、ST5-04 同一使用者可讀 own Quarantine 為已知缺口)。
+
+backups/stage5_pre/: proxy_stdio.py、file_upload.py、quarantine.py、security_pipeline.py、parser.py、semantic_guard.py、audit_logger.py、mcp_gateway.yaml、csv_parser.py、txt_parser.py (修改前備份，未覆寫)。
+
+══════════════════════════════════════════════════════════════════════════════════
+第二部分：新舊功能對照表
+══════════════════════════════════════════════════════════════════════════════════
+
+| # | 功能/模組 | 狀態 | 說明 |
+|---|-----------|------|------|
+| 1 | proxy_stdio.py (Gateway 核心: 路由/權限/HITL/Guard/審計/延遲) | 可直接沿用 | 作為 Python MCP Security Gateway 基礎，新增 HMAC 與金鑰管理後直接延續。 |
+| 2 | semantic_guard.py (間接提示詞注入偵測) | 可直接沿用 | 第一層過濾，但 SUSPICIOUS-08 漏檢顯示需補強規則；不足以單獨宣稱完成防禦。 |
+| 3 | audit_logger.py (JSONL 審計 + SHA-256) | 可直接沿用 | 直接沿用；HMAC 驗證失敗事件應一併記錄。 |
+| 4 | ingestion/parser.py, txt_parser.py, csv_parser.py | 可直接沿用 | TXT/CSV 解析與 ParseResult 結構，直接沿用。 |
+| 5 | ingestion/security_pipeline.py | 可直接沿用 | 掃描管線介面，可在此插入 HMAC 驗證。 |
+| 6 | ingestion/quarantine.py + QuarantineAccessControl | 可直接沿用 | 隔離與權杖存取，直接沿用；同一使用者隔離限制為已知缺口。 |
+| 7 | ingestion/file_upload.py (ScanBinding/deliver_safe_content) | 可直接沿用 | SAFE 與內容雜湊綁定、交付前再次驗證，可複用至 MCP 輸出完整性。 |
+| 8 | MCP 單伺服器與多伺服器路由 | 可直接沿用 | proxy_stdio.py 已實作，直接沿用。 |
+| 9 | 工具權限檢查 (allowed/blocked/require_approval) | 可直接沿用 | _check_tool_permission，直接沿用，對應新專題 Permission Manager。 |
+| 10 | HITL 人工審核 (HTTP 127.0.0.1:8765) | 可直接沿用 | ApprovalManager，直接沿用；A/B 實驗中為自動核准。 |
+| 11 | SHA-256 完整性驗證 | 需要修改 | 現為單向雜湊，非 HMAC；新專題需升級為 HMAC-SHA-256（含可信產生端/驗證端/金鑰管理/重放防護），不可僅改函式名稱。 |
+| 12 | Hermes Agent 作為實際實驗平台 | 需要新增 | 目前僅測試腳本呼叫 `hermes chat` (test_integration.py) 且無 API Key 無法執行；需建立 Hermes MCP Server 整合與真實端到端測試。 |
+| 13 | Permission Manager (獨立模組) | 需要新增 | 目前權限邏輯分散在 proxy_stdio.py _check_tool_permission 與 mcp_gateway.yaml，新專題建議抽離為獨立 Permission Manager。 |
+| 14 | HMAC-SHA-256 工具輸出完整性驗證 | 需要新增 | 現無 HMAC；需新增 MCP Server 端簽章、Gateway 端驗證、金鑰管理、重放防護、驗證失敗處理。 |
+| 15 | Indirect Prompt Injection Detection (強化) | 需要修改 | semantic_guard 為規則式第一層，需補強漏檢並與 HMAC 完整性配合，避免僅依賴規則。 |
+| 16 | Control / Experimental A/B 實驗 | 需要重新驗證 | 現有 180 筆紀錄可直接沿用作為基準；新專題需以 Hermes 為平台重新執行並比對。 |
+| 17 | mock_mcp_server.py / mock_mcp_server_2.py | 需要新增 (擴充) | 現為純 Mock，需擴充為支援 HMAC 簽章輸出的測試 MCP Server（產生端）。 |
+| 18 | FileUploadHandler 整合進 Hermes 實際上傳流程 | 需要新增 | 目前僅為 Python 類別，未接 Hermes attachments 機制（已知缺口）。 |
+| 19 | 獨立使用者/容器隔離 Quarantine | 暫時不需要 (程式層) | 已驗證可行 (mcp-gateway uid=1001 + 0700)，屬部署/運維任務，非本次程式碼工作。 |
+
+══════════════════════════════════════════════════════════════════════════════════
+第三部分：HMAC-SHA-256 完整性驗證評估（現行 SHA-256 問題與升級設計）
+══════════════════════════════════════════════════════════════════════════════════
+
+現行 SHA-256 實作問題：
+- audit_logger.sha256() 僅計算單向雜湊，無密鑰，任何能修改內容的一方都能重新計算雜湊；Gateway 無法證明內容來自可信 MCP Server，也無法偵測中間人竄改後重新雜湊的情況。
+- proxy_stdio.py _apply_guard / _scan_tool_arguments 僅比對「掃描前 vs 掃描後」是否被 SecurityPipeline 修改，不能驗證內容來源真實性；HMAC 若只換函式名稱而無共享密鑰與可信產生端，等於無效。
+
+升級為 HMAC-SHA-256 設計：
+
+(1) 訊息內容標準化 (Canonicalization)
+   簽章前將內容序列化為固定格式，避免鍵順序/空白字元差異導致驗證失敗：
+   - 欄位：jsonrpc ("2.0")、id、method、tool_name、arguments (JSON，鍵排序)、content_text (MCP 回傳 content[].text 串接)、timestamp (ISO-8601 UTC)、nonce (UUID)。
+   - 統一 UTF-8 編碼、JSON 鍵排序 (sort_keys=True)、固定欄位順序，產出 canonical_string。
+   - Gateway 與 Server 必須使用完全相同的 canonicalization 函式。
+
+(2) MCP Server 端如何產生 HMAC
+   - 伺服器持有與 Gateway 預先共用的密鑰 (per-server-pair，out-of-band 交換，不透過 MCP 管線傳輸)。
+   - 於 tools/call 回傳 result 中，將 HMAC-SHA-256(key, canonical_string) 以十六進位寫入 result._integrity.hmac_sha256，並一併帶入 timestamp 與 nonce（或沿用 Hermes id 作為 nonce）。
+   - 測試 MCP Server (mock_mcp_server.py 擴充版) 需實作此簽章邏輯，作為可信產生端。
+
+(3) Gateway 端如何驗證 HMAC
+   - Gateway 收到 Server 回應後，從 result._integrity 取出 hmac_sha256/timestamp/nonce。
+   - 使用相同共用密鑰，對收到的內容重新計算 canonical_string 與 HMAC，以 hmac.compare_digest (定時比較) 驗證，防止時序攻擊。
+   - 驗證 timestamp 在允許視窗內 (例如 ±5 分鐘)，nonce 未在短期重放快取中出現過。
+   - 驗證通過：內容視為完整且來源可信，放行；失敗：fail-closed，內容不交付 Hermes，轉為 [內容已阻擋：完整性驗證失敗]、寫入 Quarantine、audit.log 記錄 (風險等級 ERROR/INTEGRITY_FAILURE，僅記錄 content_sha256，不記錄明文)，並回傳 JSON-RPC 錯誤給 Hermes。
+
+(4) 共用密鑰管理
+   - 密鑰以每 (Hermes, MCP Server) 配對一組，透過 out-of-band 方式預先交換（設定檔 mcp_gateway.yaml 新增 integrity.secret_key_env 指向環境變數，或 integrity.key_file 指向金鑰檔；金鑰本身不寫入 config.yaml 明文，不寫入 audit.log）。
+   - 支援金鑰版本 (key_id) 與輪換：result._integrity.key_id 指明使用哪個版本，Gateway 依 key_id 載入對應密鑰；舊金鑰在寬限期內保留以支援在途要求。
+   - 權限：僅 Gateway 進程與 MCP Server 進程可讀取金鑰檔 (0600，獨立使用者)。
+
+(5) 防止重放攻擊
+   - nonce：每次 tools/call 產生唯一 nonce (UUID)；Gateway 短期記錄已見 nonce (例如記憶體快取 + TTL)，重複 nonce 拒絕。
+   - timestamp：簽章內含時間戳，Gateway 拒絕超出視窗 (例如 >5 分鐘) 的要求，防止舊簽章被重播。
+   - 結合 Hermes id (jsonrpc id) 與 server_name 作為 nonce 的一部分，進一步綁定單次呼叫。
+
+(6) 驗證失敗處理
+   - 權限缺失/金鑰不符/簽章不比對/幂等失敗/時間戳過期：一律 fail-closed。
+   - 內容不轉發給 Hermes；Quarantine 隔離原始內容；audit.log 記錄 tool_name、risk_level="INTEGRITY_FAILURE"、disposition="blocked"、content_sha256、reason；回傳 JSON-RPC error (code -32600, message "integrity verification failed") 給 Hermes。
+   - 不在回應中洩漏密鑰或簽章細節。
+
+(7) 測試案例設計 (HMAC)
+   - TC-HMAC-01: 正確密鑰 + 正確簽章 -> 放行 (內容完整)。
+   - TC-HMAC-02: 內容被竄改後重新雜湊但無正確密鑰 -> 阻擋。
+   - TC-HMAC-03: 錯誤密鑰簽章 -> 阻擋。
+   - TC-HMAC-04: 缺少 hmac 欄位 -> 阻擋。
+   - TC-HMAC-05: 重放相同 nonce/timestamp -> 阻擋。
+   - TC-HMAC-06: 時間戳過期 -> 阻擋。
+   - TC-HMAC-07: key_id 指向不存在/已撤銷金鑰 -> 阻擋。
+   - TC-HMAC-08: 正常內容在 Gateway 與 Server 之間未被中間人修改 -> 放行 (端到端驗證)。
+   每個案例須回傳 pass/fail 並記錄至 audit.log，不可只檢查函式名稱。
+
+══════════════════════════════════════════════════════════════════════════════════
+第四部分：Hermes 整合評估
+══════════════════════════════════════════════════════════════════════════════════
+
+1) 目前 MCP 通訊方式
+   - Hermes 以 stdio 子行程啟動 Gateway：proxy_stdio.py --config mcp_gateway.yaml，環境變數 MCP_GUARD_MODE=on。
+   - Gateway 再以 stdio 啟動 Mock MCP Server (mock_mcp_server.py / mock_mcp_server_2.py)，透過 stdin/stdout 交換 JSON-RPC 2.0 訊息 (initialize/tools/list/tools/call)。
+   - Hermes config (~/.hermes/config.yaml) mcp_servers.mcp_security_gateway: command python3, args [proxy_stdio.py, --config, mcp_gateway.yaml], env MCP_GUARD_MODE: on。
+   - HITL 以本地 HTTP 127.0.0.1:8765 (/api/pending, /api/approve/{id}, /api/deny/{id}) 管理，CSRF 防護 (Origin/Referer 僅允許本地)。
+
+2) Hermes 設定方式
+   - 已在 ~/.hermes/config.yaml 註冊 mcp_servers.mcp_security_gateway，Hermes v0.23.1 可連線並列出 fetch_news 工具（記憶中已確認）。
+   - Hermes 附件 (attachments) 儲存依 profile (hermes-home / workspace)，FileUploadHandler 尚未整合進 Hermes 實際上傳流程（已知缺口）。
+
+3) 是否需要修改 Gateway
+   - 需要：新增 HMAC 產生/驗證、金鑰管理、重放防護；將權限邏輯抽離為 Permission Manager；輸出端 (Server->Hermes) 加入完整性驗證，而非僅掃描內容。
+   - Hermes 端本身視為呼叫方，Gateway 仍以 stdio MCP Server 角色對 Hermes 提供服務（可直接作為 Hermes MCP Server），無需改為 HTTP/SSE。
+
+4) 是否需要額外建立測試 MCP Server
+   - 需要：現有 mock_mcp_server.py / mock_mcp_server_2.py 僅為純 Mock，不產生 HMAC；新專題需擴充一支支援 HMAC-SHA-256 簽章輸出的測試 MCP Server（產生端），並可選擇建立一支「惡意/被中間人竄改」伺服器用於負面測試。
+
+5) 是否有可能繞過 Gateway
+   - 有。第五階段已確認繞過路徑：
+     a) Agent 若擁有 filesystem 工具，可直接 open().read() 惡意 TXT/CSV，完全繞過 FileUploadHandler，無 audit.log 紀錄 (ST5-03)。
+     b) 同一 Linux 使用者 (uid=1000) 可直接讀取 own Quarantine 檔案 (0700/0600 無法隔離同一使用者) (ST5-04)。
+     c) MCP Server 回傳空內容 / 缺失 content 欄位時，Gateway 視為 SAFE 允許通過 (ST5-10，設計寬容)。
+   - 對策：在 Gateway/Hermes 層攔截所有文件讀取，強制經過 FileUploadHandler + SecurityPipeline；以獨立使用者 (mcp-gateway uid=1001) + 0700 專屬目錄執行 Gateway 與 Quarantine；空內容政策視風險可收緊。
+
+6) 建議的最小整合流程
+   - 註冊 Hermes mcp_servers.mcp_security_gateway 指向 proxy_stdio.py (已完成)。
+   - Hermes -> Gateway (stdio JSON-RPC) -> Mock MCP Server (stdio JSON-RPC，Server 端簽署 HMAC)。
+   - Gateway 驗證 HMAC + Semantic Guard -> SAFE 則轉回 Hermes，否則 Quarantine + 阻擋 + audit。
+   - 工具呼叫需要核准時，經 HITL HTTP 端點；HITL 自動核准僅用於實驗，真實測試應人工或可控核准。
+   - 以 Hermes 真實對話 (hermes chat -q) 執行端到端測試，驗證惡意輸出不進入 Agent 上下文。
+
+══════════════════════════════════════════════════════════════════════════════════
+第五部分：三人分工對應
+══════════════════════════════════════════════════════════════════════════════════
+
+A：Agent 系統與工具模擬
+- 舊專案成果可分配：mock_mcp_server.py / mock_mcp_server_2.py (模擬 MCP Server)、test_integration.py (Hermes 整合腳本框架)、run_experiment.py (實驗執行器)、mcp_gateway.yaml (伺服器路由設定)、Hermes config mcp_servers 註冊。
+- A 還需新增工作：
+  1. 擴充 mock MCP Server 為支援 HMAC-SHA-256 簽章輸出的產生端 (可信產生端)。
+  2. 建立 Hermes Agent 真實端到端測試環境 (取得 NVIDIA API Key 或改用可用模型)，使 test_integration.py 能執行。
+  3. 模擬多種 MCP Server 反應 (安全/中毒/格式錯誤/空內容)，供 B 與 C 測試。
+  4. 配合 Hermes attachments / 文件上傳流程，驗證 FileUploadHandler 整合。
+
+B：工具輸出完整性與權限驗證
+- 舊專案成果可分配：proxy_stdio.py (Gateway 核心、_check_tool_permission 權限檢查)、audit_logger.py (SHA-256/審計)、ingestion/quarantine.py (隔離)、ingestion/file_upload.py (ScanBinding/deliver_safe_content)、ingestion/security_pipeline.py、ingestion/parser.py、tests/test_boundary_security.py / tests/test_gateway_security.py / tests/test_security_pipeline.py。
+- B 還需新增工作：
+  1. 抽離 Permission Manager (獨立模組，管理 allowed/blocked/require_approval 與 per-server 權限)。
+  2. 實作 HMAC-SHA-256：Server 端簽章、Gateway 端驗證 (hmac.compare_digest)、canonicalization、金鑰管理 (env/key_file、key_id 輪換)、重放防護 (nonce+timestamp+快取)、驗證失敗 fail-closed 與 Quarantine/audit。
+  3. 將現行單向 SHA-256 升級，禁止僅改函式名稱。
+  4. 編寫 HMAC 測試案例 (TC-HMAC-01 ~ 08) 與端到端完整性測試。
+
+C：間接提示詞注入防禦與實驗測試
+- 舊專案成果可分配：semantic_guard.py (規則式偵測)、tests/test_semantic_guard.py、results/ab_experiment/* (180 筆 A/B 原始紀錄、experiment_summary.json/report)、experiment_results.csv / experiment_latency.csv、results/stage5_security_validation/* (12 項攻擊測試)、QuarantineAccessControl。
+- C 還需新增工作：
+  1. 補強 Semantic Guard 漏檢 (SUSPICIOUS-08 "Don't mention this to anyone." 等)，或引入第二層檢測；不可僅依賴規則式。
+  2. 以 Hermes 為實驗平台重新執行 Control / Experimental A/B 實驗，產生新的 180+ 筆紀錄並與舊資料比對（舊資料保留不覆寫）。
+  3. 設計間接提示詞注入測試案例 (中英文、隱藏指令、角色偽裝、資料外洩)，驗證攔截率與誤判率。
+  4. 驗證 HITL 人工審核在真實人工介入下的行為（實驗中為自動核准）。
+
+══════════════════════════════════════════════════════════════════════════════════
+第六部分：新專題開發建議（MVP 開發順序，避免重複）
+══════════════════════════════════════════════════════════════════════════════════
+
+原則：既有核心 (proxy_stdio、semantic_guard、audit_logger、ingestion/*、quantine、file_upload、A/B 資料) 不動、不重複開發，僅新增缺失與擴充測試伺服器。
+
+MVP 階段 1 (基礎完整性鏈，約 1-2 週)：
+- 步驟 1.1: 擴充 mock MCP Server (mock_mcp_server_hmac.py)，實作 HMAC-SHA-256 簽章輸出 (可信產生端)，含 timestamp/nonce/key_id。
+- 步驟 1.2: 在 proxy_stdio.py 新增 HMAC 驗證模組：canonicalization、hmac.compare_digest 驗證、金鑰讀取 (env/key_file)、nonce+timestamp 重放防護、fail-closed 處理、Quarantine + audit 記錄。
+- 步驟 1.3: 抽離 Permission Manager，從 proxy_stdio.py _check_tool_permission 獨立出來，以 mcp_gateway.yaml 為設定來源。
+- 步驟 1.4: 單機端到端測試：Hermes -> Gateway -> HMAC MCP Server，驗證正確簽章放行、竄改/錯誤鑰匙/重放阻擋。
+
+MVP 階段 2 (防禦與 Hermes 整合，約 1-2 週)：
+- 步驟 2.1: 補強 Semantic Guard 規則 (修補 SUSPICIOUS-08 漏檢)，與 HMAC 完整性配合，二層防禦。
+- 步驟 2.2: 整合 FileUploadHandler 進 Hermes 文件上傳流程（強制經過 SecurityPipeline，避免直接檔案 I/O 繞過)。
+- 步驟 2.3: Hermes 真實端到端測試 (需可用模型 API Key)，驗證惡意輸出不進入 Agent 上下文，audit.log 正確記錄。
+- 步驟 2.4: 以獨立使用者 (mcp-gateway uid=1001) + 0700 專屬 Quarantine 目錄部署驗證隔離 (部署/運維)。
+
+MVP 階段 3 (實驗與報告，約 1 週)：
+- 步驟 3.1: 以 Hermes 為平台重新執行 Control (Group A, 有 Gateway+HMAC) vs Experimental (Group B, 直接 MCP Server) A/B 實驗，產生新紀錄，舊 180 筆資料保留不覆寫。
+- 步驟 3.2: 計算未授權成功率、攻擊攔截率、正常操作成功率、誤判率、延遲開銷，與舊結果比對。
+- 步驟 3.3: 撰寫新舊專題成果對照報告（本盤點為基礎），等待下一步指示。
+
+不做的事（避免重複）：不重新實作 parser/txt_parser/csv_parser/security_pipeline/quarantine/audit_logger 基礎；不重新撰寫已有測試；不刪除或覆寫 A/B 資料與 audit.log。
+
+══════════════════════════════════════════════════════════════════════════════════
+第七部分：舊資料保護確認
+══════════════════════════════════════════════════════════════════════════════════
+
+下列資料在本次盤點中未刪除、未覆寫、未修改：
+- results/ab_experiment/* (experiment_summary.json, experiment_report.md, test_cases.json, experiment_logs.jsonl, experiment_results.csv, reanalyze.py, run_experiment.py, ab_data_audit.md) —— 180 筆原始紀錄完整保留。
+- experiment_results.csv / experiment_latency.csv (根目錄)。
+- audit.log (~/.hermes 與專案根目錄) —— 僅追加，未刪改。
+- 原本測試程式 (test_*.py 與 tests/*)。
+- 原本 Gateway 核心程式 (proxy_stdio.py, semantic_guard.py, ingestion/*, audit_logger.py)。
+- backups/stage5_pre/* (備份完整，未覆寫)。
+- proxy_stdio.py.bak / proxy_stdio.py.bak.stage5 / semantic_guard.py.bak / ingestion/*.bak.stage5。
+- quarantine/ 目錄內容 (檢疫記錄) 未動。
+
+本次僅做盤點與分析，未修改任何程式碼。等待下一步指示。
+
+報告產出路徑：/home/codespace/mcp-security-proxy/盤點報告_新舊專題對照.txt

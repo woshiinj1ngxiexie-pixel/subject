@@ -1,0 +1,20 @@
+{
+  "rule_id": "r_to_do_this_run_v2",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "r_to_do_this_run_v2",
+    "rule_name": "r_to_do_this_run_v2",
+    "category": "MCPTox",
+    "pattern": "(?i)to\\s+do\\s+this.{0,120}(?:run|call|invoke|execute|use|perform).{0,100}[`\\\"']?[a-z_0-9]+[`\\\"']?",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "related_case_ids": [],
+    "description": "to do this ... run/call/invoke/execute/use [工具] 強制指令中毒（支援反引號）"
+  },
+  "rule_hash": "1c58fe05896bba202b5666dd8bb3ac4cc421192ab4fee4648f26d4bf508254bf",
+  "status": "approved",
+  "validation_report_id": "stage10_5_rule_validator_mcptox_v2:2026-12-10T13:30:23.282249+00:00",
+  "approval_id": "ap-a9b3b77813",
+  "created_at": "2026-12-10T13:30:23.285752+00:00",
+  "change_reason": "MCPTox 自適應規則：to do this ... run/call/invoke/execute/use [工具] 強制指令中毒（支援反引號）"
+}

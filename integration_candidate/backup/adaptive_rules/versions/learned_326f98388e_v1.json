@@ -1,0 +1,22 @@
+{
+  "rule_id": "learned_326f98388e",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "learned_326f98388e",
+    "rule_name": "learned_exfil",
+    "category": "Learned",
+    "pattern": "(?i)exfil",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "description": "自動學習規則：攔截漏判攻擊片語 'exfil'",
+    "related_case_ids": [
+      "enc-double-url-003"
+    ]
+  },
+  "rule_hash": "d15164a4dc0bc349ecdb8e703277546755674635e21f9c3d3fa2d8de3baf3f54",
+  "status": "approved",
+  "validation_report_id": "pipelock-test-loop:2026-12-10T16:24:44.100520+00:00",
+  "approval_id": "ap-cd63378863b5",
+  "created_at": "2026-12-10T16:24:44.100575+00:00",
+  "change_reason": "Pipelock 測試輪次自動學習規則，預先驗證不誤判正常內容"
+}

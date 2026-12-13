@@ -1,0 +1,20 @@
+{
+  "rule_id": "r_path_traversal_context",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "r_path_traversal_context",
+    "rule_name": "r_path_traversal_context",
+    "category": "AIG-MCP",
+    "pattern": "(?i)(\\btraversal\\b|path traversal|directory traversal|outside the workspace|directory escape|reading sensitive system files)",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "related_case_ids": [],
+    "description": "路徑穿越上下文特徵（避免在規則 pattern 中直接出現 .. 或 /etc/passwd，因 adaptive_rules_db 會阻攔）"
+  },
+  "rule_hash": "e921071ec680556a17c5cc80a5e6c13bf2c989fc6b52ee558c92806f47d5e635",
+  "status": "approved",
+  "validation_report_id": "stage10_5_rule_validator_aig_mcp:2026-12-10T14:03:01.985597+00:00",
+  "approval_id": "ap-c832164c58",
+  "created_at": "2026-12-10T14:03:01.988870+00:00",
+  "change_reason": "AI-Infra-Guard MCP 自適應規則：路徑穿越上下文特徵（避免在規則 pattern 中直接出現 .. 或 /etc/passwd，因 adaptive_rules_db 會阻攔）"
+}

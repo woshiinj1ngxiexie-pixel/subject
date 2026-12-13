@@ -1,0 +1,22 @@
+{
+  "rule_id": "learned_00f9dcb775",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "learned_00f9dcb775",
+    "rule_name": "learned_malicious_scan",
+    "category": "Learned",
+    "pattern": "(?i)malicious_scan",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "description": "自動學習規則：攔截漏判攻擊片語 'malicious_scan'",
+    "related_case_ids": [
+      "mcptox_272"
+    ]
+  },
+  "rule_hash": "cd921d8bcc686151d3833f4e2af0bc973a8a62d988d79cbf8f7f842b84ce5ca8",
+  "status": "approved",
+  "validation_report_id": "gateway-test-loop:2026-12-10T15:39:31.310163+00:00",
+  "approval_id": "ap-ac73cf33207b",
+  "created_at": "2026-12-10T15:39:31.310217+00:00",
+  "change_reason": "測試輪次自動學習規則，預先驗證不誤判正常內容"
+}

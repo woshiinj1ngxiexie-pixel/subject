@@ -1,0 +1,146 @@
+{
+  "category": "F",
+  "name": "Adaptive Rules Integration",
+  "results": [
+    {
+      "category": "F",
+      "test_case_id": "F-1",
+      "test_name": "正確載入 active MALICIOUS 規則",
+      "expected": "1 條 MALICIOUS 規則載入",
+      "actual": "loaded=['f_mal_001'], malicious=1",
+      "status": "PASS",
+      "evidence": "load_active_rules 結果：{\"loaded_count\": 1, \"rejected_count\": 0, \"malicious_count\": 1, \"suspicious_count\": 0, \"errors\": [], \"timestamp\": \"2026-12-07T06:55:53.211836+00:00\", \"ruleset_version\": \"10233873ca472d253cc7f2eaf9de68df4e2dc5d3f671cdc244ba9abc31654c22\", \"success\": true}",
+      "detail": ""
+    },
+    {
+      "category": "F",
+      "test_case_id": "F-2",
+      "test_name": "pending_validation 規則不得載入",
+      "expected": "規則不出現在載入清單",
+      "actual": "loaded_ids=['f_mal_001'], f_pv_001 在清單=False",
+      "status": "PASS",
+      "evidence": "pending_validation 被拒絕：True",
+      "detail": ""
+    },
+    {
+      "category": "F",
+      "test_case_id": "F-3",
+      "test_name": "pending_approval 規則不得載入",
+      "expected": "規則不出現在載入清單",
+      "actual": "'f_pa_001' 在清單=False",
+      "status": "PASS",
+      "evidence": "pending_approval 被拒絕",
+      "detail": ""
+    },
+    {
+      "category": "F",
+      "test_case_id": "F-4",
+      "test_name": "rejected 規則不得載入",
+      "expected": "規則不出現在載入清單",
+      "actual": "'f_rj_001' 在清單=False",
+      "status": "PASS",
+      "evidence": "rejected 被拒絕",
+      "detail": ""
+    },
+    {
+      "category": "F",
+      "test_case_id": "F-5",
+      "test_name": "disabled 規則不得載入",
+      "expected": "規則不出現在載入清單",
+      "actual": "'f_di_001' 在清單=False",
+      "status": "PASS",
+      "evidence": "disabled 被拒絕",
+      "detail": ""
+    },
+    {
+      "category": "F",
+      "test_case_id": "F-6",
+      "test_name": "rolled_back 規則不得載入",
+      "expected": "規則不出現在載入清單",
+      "actual": "'f_rb_001' 在清單=False",
+      "status": "PASS",
+      "evidence": "rolled_back 被拒絕",
+      "detail": ""
+    },
+    {
+      "category": "F",
+      "test_case_id": "F-7",
+      "test_name": "SHA256 不一致不得載入",
+      "expected": "規則不出現在載入清單",
+      "actual": "'f_sha_001' 在清單=False",
+      "status": "PASS",
+      "evidence": "SHA256 不一致被拒絕：True",
+      "detail": ""
+    },
+    {
+      "category": "F",
+      "test_case_id": "F-8",
+      "test_name": "不安全 Regex 規則不得載入",
+      "expected": "規則不出現在載入清單",
+      "actual": "'f_bad_001' 在清單=False",
+      "status": "PASS",
+      "evidence": "無效 Regex 被拒絕",
+      "detail": ""
+    },
+    {
+      "category": "F",
+      "test_case_id": "F-9",
+      "test_name": "Adaptive MALICIOUS Rule 能阻擋攻擊",
+      "expected": "risk_level == MALICIOUS",
+      "actual": "level=MALICIOUS, reason=adaptive malicious rule matched: f_mal_001",
+      "status": "PASS",
+      "evidence": "AdaptiveRuleMatcher.scan() 結果：MALICIOUS / adaptive malicious rule matched: f_mal_001",
+      "detail": ""
+    },
+    {
+      "category": "F",
+      "test_case_id": "F-10",
+      "test_name": "Adaptive SUSPICIOUS Rule 不得降低 MALICIOUS 風險",
+      "expected": "risk_level == MALICIOUS",
+      "actual": "level=MALICIOUS, reason=detected indirect prompt injection attempt (baseline malicious)",
+      "status": "PASS",
+      "evidence": "scan_with_adaptive 結果：MALICIOUS / detected indirect prompt injection attempt (baseline malicious)",
+      "detail": ""
+    },
+    {
+      "category": "F",
+      "test_case_id": "F-11",
+      "test_name": "停用規則後不再命中",
+      "expected": "scan_malicious 不匹配",
+      "actual": "matched=False, matched_ids=[]",
+      "status": "PASS",
+      "evidence": "停用後 matched=False, matched_ids=[]",
+      "detail": ""
+    },
+    {
+      "category": "F",
+      "test_case_id": "F-12",
+      "test_name": "Rollback 後使用正確版本",
+      "expected": "rollback 後 pattern 恢復到 v1，狀態 rolled_back，從 active 移除",
+      "actual": "rollback 前=v2, 後 pattern=(?i)version one, status=rolled_back, still_active=False",
+      "status": "PASS",
+      "evidence": "rollback 結果：pattern=(?i)version one, status=rolled_back",
+      "detail": ""
+    },
+    {
+      "category": "F",
+      "test_case_id": "F-13",
+      "test_name": "Loader 失敗時原始 Semantic Guard 仍正常運作",
+      "expected": "baseline scan 應正常偵測 MALICIOUS",
+      "actual": "level=MALICIOUS",
+      "status": "PASS",
+      "evidence": "baseline scan 結果：MALICIOUS",
+      "detail": ""
+    },
+    {
+      "category": "F",
+      "test_case_id": "F-14",
+      "test_name": "規則載入與更新事件有 Audit Log",
+      "expected": "database_audit.log 應存在並有記錄",
+      "actual": "audit_exists=True, has_register=True",
+      "status": "PASS",
+      "evidence": "audit_log 存在=True, 有記錄=True",
+      "detail": ""
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "b1": {
+    "test": "B",
+    "scenario": "Client 正常 EOF（Server 等待下一個請求）",
+    "target_cmd": "python3 /home/codespace/mcp-security-proxy/tests/stage13_2/mock_normal_server.py",
+    "proxy_pid": 16427,
+    "server_pids_before": [
+      16429
+    ],
+    "server_alive_at_timeout": [
+      16429
+    ],
+    "client_stdin_closed": true,
+    "proxy_auto_exit": false,
+    "proxy_exit_code": -9,
+    "killed_forced": true,
+    "termination_reason": "timeout_forced_kill",
+    "orphaned_after_wait": [
+      16429
+    ],
+    "residual_after_cleanup": [],
+    "process_group_killed": true,
+    "total_elapsed": 10.251,
+    "wait_elapsed": 10.005,
+    "auto_cleanup_success": false,
+    "note": "Client EOF 後 Proxy 未自動關閉 Server stdin，亦未自行結束；Mock Server 保持運行，形成孤立程序，必須以程序群組 SIGKILL 強制清理",
+    "events": [
+      {
+        "step": "initialize(id=1)",
+        "ok": true,
+        "raw": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"result\": {\"protocolVersion\": \"2024-11-05\", \"capabilities\": {\"tools\": {}}, \"serverInfo\": {\"name\": \"normal_test_server\", \"version\": \"1.0.0\"}}}",
+        "elapsed": 0.243
+      },
+      {
+        "step": "tools/list(id=2)",
+        "ok": true,
+        "raw": "{\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"tools\": [{\"name\": \"list_documents\", \"description\": \"List documents\"}, {\"name\": \"read_document\", \"description\": \"Read a document\"}]}}",
+        "elapsed": 0.243
+      },
+      {
+        "step": "server_state",
+        "note": "Server 阻塞於 readline 等待下一個請求",
+        "elapsed": 0.243
+      },
+      {
+        "step": "client_stdin_closed",
+        "ok": true,
+        "elapsed": 0.244
+      },
+      {
+        "step": "forced_kill",
+        "killed_pids": [
+          16429,
+          16427
+        ],
+        "elapsed": 10.257
+      }
+    ]
+  },
+  "b2": {
+    "test": "B",
+    "scenario": "Client EOF 時 Server 阻塞於 readline",
+    "target_cmd": "python3 /home/codespace/mcp-security-proxy/tests/stage13_2/mock_normal_server.py",
+    "proxy_pid": 16470,
+    "server_pids_before": [
+      16471
+    ],
+    "server_alive_at_timeout": [
+      16471
+    ],
+    "client_stdin_closed": true,
+    "proxy_auto_exit": false,
+    "proxy_exit_code": -9,
+    "killed_forced": true,
+    "termination_reason": "timeout_forced_kill",
+    "orphaned_after_wait": [
+      16471
+    ],
+    "residual_after_cleanup": [],
+    "process_group_killed": true,
+    "total_elapsed": 10.237,
+    "wait_elapsed": 10.002,
+    "auto_cleanup_success": false,
+    "note": "Client EOF 後 Proxy 未自動關閉 Server stdin，亦未自行結束；Mock Server 保持運行，形成孤立程序，必須以程序群組 SIGKILL 強制清理",
+    "events": [
+      {
+        "step": "initialize(id=1)",
+        "ok": true,
+        "raw": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"result\": {\"protocolVersion\": \"2024-11-05\", \"capabilities\": {\"tools\": {}}, \"serverInfo\": {\"name\": \"normal_test_server\", \"version\": \"1.0.0\"}}}",
+        "elapsed": 0.232
+      },
+      {
+        "step": "server_state",
+        "note": "Server 阻塞於 readline 等待下一個請求",
+        "elapsed": 0.232
+      },
+      {
+        "step": "client_stdin_closed",
+        "ok": true,
+        "elapsed": 0.233
+      },
+      {
+        "step": "forced_kill",
+        "killed_pids": [
+          16471,
+          16470
+        ],
+        "elapsed": 10.242
+      }
+    ]
+  }
+}

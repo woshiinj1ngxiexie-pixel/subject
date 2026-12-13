@@ -1,0 +1,50 @@
+{
+  "stage": "stage10_8_learning_audit_logger",
+  "created_at": "2026-12-07T07:27:03.023991+00:00",
+  "chain_verification": {
+    "valid": true,
+    "total_records": 2,
+    "first_event_id": "evt_9ce023b169fd92da0e0f8486",
+    "last_event_id": "evt_a6dd991ab6150cc45a049fc3",
+    "errors": [],
+    "reason": "Hash Chain 完整，未偵測到竄改"
+  },
+  "sample_events": [
+    {
+      "event_id": "evt_9ce023b169fd92da0e0f8486",
+      "timestamp": "2026-12-07T07:27:03.014097+00:00",
+      "event_type": "CASE_COLLECTED",
+      "actor": "admin",
+      "case_id": "case_ex",
+      "pattern_id": null,
+      "rule_id": null,
+      "rule_version": null,
+      "validation_report_id": null,
+      "approval_id": null,
+      "action": "collect",
+      "result": "ok",
+      "reason": "範例",
+      "previous_hash": "",
+      "content_hash": null,
+      "record_hash": "e7f7f9b72ff90d6faacb23ac505536362b2d8384bb33149ebdde096d1e052b25"
+    },
+    {
+      "event_id": "evt_a6dd991ab6150cc45a049fc3",
+      "timestamp": "2026-12-07T07:27:03.022569+00:00",
+      "event_type": "RULE_GENERATED",
+      "actor": "admin",
+      "case_id": null,
+      "pattern_id": null,
+      "rule_id": "rule_ex",
+      "rule_version": null,
+      "validation_report_id": null,
+      "approval_id": null,
+      "action": "gen",
+      "result": "ok",
+      "reason": "範例",
+      "previous_hash": "e7f7f9b72ff90d6faacb23ac505536362b2d8384bb33149ebdde096d1e052b25",
+      "content_hash": null,
+      "record_hash": "e8a931aade882a7a524c8d70fb8279a5b21addbdc89ac2a25f93720563c0bc84"
+    }
+  ]
+}

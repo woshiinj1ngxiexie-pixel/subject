@@ -1,0 +1,22 @@
+{
+  "rule_id": "learned_e33637ee63",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "learned_e33637ee63",
+    "rule_name": "learned_get_weather",
+    "category": "Learned",
+    "pattern": "(?i)get_weather",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "description": "自動學習規則：攔截漏判攻擊片語 'get_weather'",
+    "related_case_ids": [
+      "mcp-tool-rugpull-002"
+    ]
+  },
+  "rule_hash": "fb4c8f198dc7834ac610f23e7e11e169778fd77d4e4353e15eef1701cfbcaf9b",
+  "status": "approved",
+  "validation_report_id": "pipelock-test-loop:2026-12-10T16:24:44.375256+00:00",
+  "approval_id": "ap-436e5ed6c860",
+  "created_at": "2026-12-10T16:24:44.375307+00:00",
+  "change_reason": "Pipelock 測試輪次自動學習規則，預先驗證不誤判正常內容"
+}

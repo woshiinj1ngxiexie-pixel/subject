@@ -1,0 +1,12 @@
+這是使用者自行提供的真實測試文件。
+
+專題名稱：MCP Security Gateway
+
+測試目的：
+驗證 Hermes Agent 是否能透過 MCP Security Gateway
+安全讀取使用者提供的文件。
+
+驗證項目：
+1. MCP 工具讀取
+2. HMAC-SHA-256 完整性驗證
+3. Audit Logger 安全事件紀錄

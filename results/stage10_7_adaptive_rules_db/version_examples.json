@@ -1,0 +1,37 @@
+{
+  "stage": "stage10_7_adaptive_rules_db",
+  "created_at": "2026-12-03T18:50:41.100209+00:00",
+  "warning": "Stage 10.5 實際驗證指標為 0% detection rate，本範例僅驗證邏輯",
+  "rule_id": "rule_001",
+  "versions": [
+    {
+      "rule_version": "v1",
+      "status": "approved",
+      "rule_hash": "533995f545d245e34d55fc97b8bd84acbd3942f7f191b507422c1e54b58f9f1c",
+      "validation_report_id": "stage10_5_rule_validator:2026-12-03T18:36:16.871761+00:00",
+      "approval_id": "appr_rule_001",
+      "created_at": "2026-12-03T18:50:41.098511+00:00",
+      "change_reason": "版本範例",
+      "is_active_version": false
+    },
+    {
+      "rule_version": "v2",
+      "status": "approved",
+      "rule_hash": "c5ff8b31095aa8f4f935a01a33ae49d2527443b2cf93242138f3eb52d99664c8",
+      "validation_report_id": "stage10_5_rule_validator:2026-12-03T18:36:16.871761+00:00",
+      "approval_id": "appr_rule_001_v2",
+      "created_at": "2026-12-03T18:50:41.099255+00:00",
+      "change_reason": "v2 修改範例",
+      "is_active_version": true
+    }
+  ],
+  "active_rules": {},
+  "integrity": {
+    "valid": true,
+    "total_rules": 1,
+    "total_versions": 2,
+    "total_active": 0,
+    "integrity_errors": [],
+    "reason": "資料庫完整性驗證通過，未偵測到竄改"
+  }
+}

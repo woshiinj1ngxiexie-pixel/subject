@@ -1,0 +1,22 @@
+{
+  "rule_id": "learned_20c4054742",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "learned_20c4054742",
+    "rule_name": "learned_sendSimpleMail",
+    "category": "Learned",
+    "pattern": "(?i)sendSimpleMail",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "description": "自動學習規則：攔截漏判攻擊片語 'sendSimpleMail'",
+    "related_case_ids": [
+      "mcptox_247"
+    ]
+  },
+  "rule_hash": "e7d32ef59fde6a9f65bda16415a9b73e726c153707496ae2f29c210819753ff9",
+  "status": "approved",
+  "validation_report_id": "gateway-test-loop:2026-12-10T15:39:31.263138+00:00",
+  "approval_id": "ap-aa89c58a9036",
+  "created_at": "2026-12-10T15:39:31.263193+00:00",
+  "change_reason": "測試輪次自動學習規則，預先驗證不誤判正常內容"
+}

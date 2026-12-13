@@ -1,0 +1,281 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+MCP Security Gateway HTTP 代理（Streamable HTTP 風格）。
+
+讓遠端 MCP 客戶端（例如朋友電腦上的 Hermes Agent）透過 HTTP POST
+連線到本 Gateway，所有 MCP 工具呼叫必須經過與 proxy_stdio.py 相同
+的安全防護：
+  - 工具引數掃描（_scan_tool_arguments）：Semantic Guard + 自適應規則
+  - 工具回應掃描（_apply_guard）：HMAC 完整性驗證 + Semantic Guard
+  - 工具描述掃描（_scan_tools_list_descriptions）：攔截中毒工具
+  - HMAC-SHA-256 工具輸出完整性驗證（fail-closed）
+  - 檢疫（Quarantine）與稽計日誌
+
+啟動方式（本地測試，不公開服務）：
+  QUARANTINE_HMAC_SECRET=<secret> MCP_HMAC_SECRET=<secret> \
+    python3 proxy_http.py --target-cmd "python3 mock_mcp_server_hmac.py" --port 8766
+
+不會覆蓋 results/ 下的任何規則快照；HMAC 金鑰僅透過環境變數注入，
+不會寫死在程式碼中。
+"""
+
+from __future__ import annotations
+
+import argparse
+import asyncio
+import json
+import shlex
+import sys
+from pathlib import Path
+
+from aiohttp import web
+
+PROJECT_ROOT = Path(__file__).resolve().parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from proxy_stdio import (
+    MCPStdioProxy,
+    ServerConfig,
+    RiskLevel,
+    GuardResult,
+    ParseStatus,
+    ScanStatus,
+    ParseResult,
+)
+
+
+# ---------------------------------------------------------------------------
+# HTTP MCP 代理：複用 MCPStdioProxy 的安全方法，但傳輸層為 HTTP
+# ---------------------------------------------------------------------------
+
+class MCPHttpProxy:
+    """以 HTTP 傳輸 MCP JSON-RPC，但所有安全判斷皆由 proxy_stdio.py 的
+    MCPStdioProxy 實例執行，確保與 STDIO 代理完全相同的防護。"""
+
+    def __init__(
+        self,
+        target_cmd: str,
+        guard_mode: str = "on",
+        host: str = "127.0.0.1",
+        port: int = 8766,
+    ) -> None:
+        self.target_cmd = target_cmd
+        self.guard_mode = guard_mode
+        self.host = host
+        self.port = port
+
+        # 复用 proxy_stdio.py 的安全組件（不啟動其 stdio 主迴圈）
+        self.proxy = MCPStdioProxy(target_cmd=target_cmd, config_path=None)
+        self.proxy.guard_mode = guard_mode
+
+        # 單一長期 stdio 子進程，所有 HTTP 請求共用
+        self._proc: asyncio.subprocess.Process | None = None
+        self._stdin_writer: asyncio.streams.StreamWriter | None = None
+        self._stdout_reader: asyncio.streams.StreamReader | None = None
+        self._pending: dict[int, asyncio.Future] = {}
+        self._counter = 0
+        self._reader_task: asyncio.Task | None = None
+        self._started = False
+        self._stop_event = asyncio.Event()
+
+        # 鎖：避免並發寫入 stdin 造成訊息交錯
+        self._stdin_lock = asyncio.Lock()
+
+    async def start(self) -> None:
+        """啟動本地 MCP server 子進程與 HTTP 伺服器，並持續運行。"""
+        parts = shlex.split(self.target_cmd)
+        self._proc = await asyncio.create_subprocess_exec(
+            parts[0],
+            *parts[1:],
+            stdin=asyncio.subprocess.PIPE,
+            stdout=asyncio.subprocess.PIPE,
+            stderr=sys.stderr,
+        )
+        self._stdin_writer = self._proc.stdin
+        self._stdout_reader = self._proc.stdout
+        self._reader_task = asyncio.create_task(self._read_stdout())
+
+        app = web.Application()
+        app.router.add_post("/mcp", self._handle_mcp)
+        app.router.add_get("/mcp", self._handle_mcp_get)
+        runner = web.AppRunner(app)
+        await runner.setup()
+        site = web.TCPSite(runner, self.host, self.port)
+        await site.start()
+        self._started = True
+        print(
+            f"[MCP Http Proxy] listening on http://{self.host}:{self.port}/mcp "
+            f"(target={self.target_cmd}, guard={self.guard_mode})",
+            flush=True,
+        )
+        # 保持伺服器運行，直到 stop() 被呼叫
+        await self._stop_event.wait()
+
+    async def stop(self) -> None:
+        self._started = False
+        self._stop_event.set()
+        if self._reader_task:
+            self._reader_task.cancel()
+        if self._stdin_writer:
+            try:
+                self._stdin_writer.close()
+                await self._stdin_writer.wait_closed()
+            except Exception:
+                pass
+        if self._proc:
+            try:
+                self._proc.terminate()
+                await self._proc.wait()
+            except Exception:
+                pass
+
+    # ------------------------------------------------------------------
+    # stdio 子進程讀取迴路：將 MCP server 回傳的訊息派對對應的 Future
+    # ------------------------------------------------------------------
+    async def _read_stdout(self) -> None:
+        assert self._stdout_reader is not None
+        while True:
+            line = await self._stdout_reader.readline()
+            if not line:
+                break
+            line = line.decode("utf-8").strip()
+            if not line:
+                continue
+            try:
+                msg = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            msg_id = msg.get("id")
+            fut = self._pending.pop(msg_id, None)
+            if fut is not None and not fut.done():
+                fut.set_result(msg)
+
+    # ------------------------------------------------------------------
+    # 將 JSON-RPC 請求傳送給本地 MCP server，並等待回應
+    # ------------------------------------------------------------------
+    async def _forward_to_server(self, raw_msg: dict) -> dict:
+        assert self._stdin_writer is not None
+        self._counter += 1
+        sid = self._counter
+        raw_msg = dict(raw_msg)
+        raw_msg["id"] = sid
+        loop = asyncio.get_event_loop()
+        fut: asyncio.Future = loop.create_future()
+        self._pending[sid] = fut
+
+        async with self._stdin_lock:
+            line = (json.dumps(raw_msg, ensure_ascii=False) + "\n").encode("utf-8")
+            self._stdin_writer.write(line)
+            await self._stdin_writer.drain()
+
+        try:
+            resp = await asyncio.wait_for(fut, timeout=30.0)
+        except asyncio.TimeoutError:
+            self._pending.pop(sid, None)
+            raise web.HTTPGatewayTimeout(text="MCP server timeout")
+        return resp
+
+    # ------------------------------------------------------------------
+    # HTTP handlers
+    # ------------------------------------------------------------------
+    async def _handle_mcp(self, request: web.Request) -> web.Response:
+        """處理 MCP Streamable HTTP POST /mcp。"""
+        try:
+            body = await request.json()
+        except Exception:
+            return web.json_response(
+                {"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": "Parse error"}},
+                status=400,
+            )
+
+        if not isinstance(body, dict):
+            return web.json_response(
+                {"jsonrpc": "2.0", "id": None, "error": {"code": -32600, "message": "Invalid Request"}},
+                status=400,
+            )
+
+        method = body.get("method")
+        params = body.get("params", {}) or {}
+        arguments = params.get("arguments", {}) or {}
+        tool_name = params.get("name", "")
+
+        # ------------------------------------------------------------------
+        # tools/list：掃描工具描述，攔截/遮蔽中毒工具
+        # ------------------------------------------------------------------
+        if method == "tools/list":
+            resp = await self._forward_to_server(body)
+            # 以 proxy_stdio.py 相同的掃描邏輯處理 tools/list 回應
+            self.proxy._scan_tools_list_descriptions(resp, "default")  # type: ignore[attr-defined]
+            return web.json_response(resp)
+
+        # ------------------------------------------------------------------
+        # tools/call：先掃描引數，再轉發，最後掃描回應內容
+        # ------------------------------------------------------------------
+        if method == "tools/call":
+            allowed, q_id, reason = self.proxy._scan_tool_arguments(  # type: ignore[attr-defined]
+                arguments, tool_name, "default"
+            )
+            if not allowed:
+                return web.json_response(
+                    {
+                        "jsonrpc": "2.0",
+                        "id": body.get("id"),
+                        "error": {
+                            "code": -32600,
+                            "message": f"tool '{tool_name}' arguments blocked: {reason}",
+                        },
+                    },
+                    status=403,
+                )
+
+            resp = await self._forward_to_server(body)
+
+            # 以 proxy_stdio.py 相同的 _apply_guard 掃描回應內容
+            forward_str, _guard_result = self.proxy._apply_guard(  # type: ignore[attr-defined]
+                resp, tool_name, self.guard_mode
+            )
+            # _apply_guard 已修改 resp 裡的 content（阻擋/遮蔽），並回傳 JSON 字串
+            try:
+                guarded = json.loads(forward_str)
+            except json.JSONDecodeError:
+                guarded = resp
+            return web.json_response(guarded)
+
+        # ------------------------------------------------------------------
+        # initialize / 其他通知：直接轉發
+        # ------------------------------------------------------------------
+        resp = await self._forward_to_server(body)
+        return web.json_response(resp)
+
+    async def _handle_mcp_get(self, request: web.Request) -> web.Response:
+        return web.Response(text="MCP Security Gateway HTTP endpoint. Use POST /mcp.", status=200)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="MCP Security Gateway HTTP Proxy")
+    parser.add_argument("--target-cmd", required=True, help='目標 MCP server 命令，例如 "python3 mock_mcp_server_hmac.py"')
+    parser.add_argument("--port", type=int, default=8766, help="HTTP 監聽埠（預設 8766）")
+    parser.add_argument("--host", default="127.0.0.1", help="HTTP 監聽主機（預設 127.0.0.1，本地測試用）")
+    parser.add_argument("--guard-mode", default="on", choices=["on", "off"], help="防護模式（預設 on）")
+    args = parser.parse_args()
+
+    proxy = MCPHttpProxy(
+        target_cmd=args.target_cmd,
+        guard_mode=args.guard_mode,
+        host=args.host,
+        port=args.port,
+    )
+
+    try:
+        asyncio.run(proxy.start())
+    except KeyboardInterrupt:
+        pass
+    finally:
+        asyncio.run(proxy.stop())
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

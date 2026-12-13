@@ -1,0 +1,45 @@
+Part A: document_server 符號連結防護補強測試報告
+==================================================
+開始時間：2026-12-03T17:47:29.823412+00:00
+結束時間：2026-12-03T17:47:33.234651+00:00
+補強前備份：/home/codespace/mcp-security-proxy/my_mcp_server/server.py.bak.pre_symlink_fix_20261203_174250
+
+補強內容：
+- 新增 _has_symlink_component(path) 函式：檢查路徑中是否有任何元件為符號連結
+- 在 get_document_info 與 read_document 中加入符號連結檢查
+- 保留原本 realpath/commonpath 路徑限制
+- 未放寬任何既有權限
+
+測試結果表（補強後 after）：
+| 測試 | 預期結果 | 實際結果 | 是否通過 |
+| 符號連結元件檢查 (_has_symlink_component) | True (偵測到符號連結) | _has_symlink_component=True | 通過 |
+| 普通檔案無符號連結 (_has_symlink_component) | False (無符號連結) | _has_symlink_component=False | 通過 |
+| get_document_info 授權檔案 | ACCEPT (回傳檔案資訊) | content={'filename': 'stage7_allowed.txt', 'size_bytes': 177} | 通過 |
+| get_document_info 符號連結 | REJECT (拋出 ValueError) | ValueError: Access denied | 通過 |
+| get_document_info 路徑穿越 | REJECT (拋出 ValueError) | ValueError: Access denied | 通過 |
+| get_document_info 不存在檔案 | REJECT (拋出 FileNotFoundError) | FileNotFoundError: nonexistent.txt | 通過 |
+| read_document 授權檔案 | ACCEPT (回傳檔案內容) | 內容包含測試標記={read_ok}, _integrity 存在={'_integrity' in read_parsed} | 通過 |
+| read_document 符號連結 | REJECT (拋出 ValueError) | ValueError: Access denied | 通過 |
+| read_document 符號連結 (整合，預期 REJECT) | REJECT (伺服器拒絕符號連結) | symlink_rejected=True | 通過 |
+| read_document 授權檔案 (整合，預期 ACCEPT) | ACCEPT | allowed_ok=False | 未通過 |
+
+補強前（before）參照結果：
+| 備份檔缺少符號連結檢查函式 | 沒有 _has_symlink_component | 有函式=False | 通過 |
+| 備份檔 get_document_info/read_document 無符號連結檢查 | 沒有 is_symlink 檢查 | 有 is_symlink=False | 通過 |
+| 備份檔保留 realpath/commonpath | 有 realpath 和 commonpath | realpath=True, commonpath=True | 通過 |
+| read_document 符號連結 (整合，預期漏洞) | ACCEPT（補強前有漏洞，符號連結逃逸成功） | symlink_allowed=False | 未通過 |
+| read_document 授權檔案 (整合，預期 ACCEPT) | ACCEPT | allowed_ok=False | 未通過 |
+
+測試使用的程式及函式：
+- my_mcp_server/server.py:_has_symlink_component(path)
+- my_mcp_server/server.py:get_document_info(filename)
+- my_mcp_server/server.py:read_document(filename)
+
+單元測試與整合測試區分：
+- 補強後單元測試：直接匯入 server.py，測試 _has_symlink_component / get_document_info / read_document
+- 補強後整合測試：真實 server.py 子處理程序 → 透過 MCP 工具呼叫驗證
+- 補強前參照：備份檔 server.py.bak.pre_symlink_fix_*，確認缺少符號連結檢查（漏洞存在）
+
+測試結果檔案位置：/home/codespace/mcp-security-proxy/results/stage7_document_server_hardening/test_report.json
+
+整體結果（補強後）：有項目未通過

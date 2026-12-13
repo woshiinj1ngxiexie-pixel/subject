@@ -1,0 +1,30 @@
+{
+  "stage": "stage10_6_human_approval",
+  "created_at": "2026-12-03T18:45:36.156326+00:00",
+  "warning": "Stage 10.5 實際驗證指標為 0% detection rate，本範例僅驗證邏輯",
+  "approve_example": {
+    "approval_id": "220d3d075d56b36d6afaaf64",
+    "rule_id": "rule_test_001",
+    "decision": "approved",
+    "reviewer": "alice_admin",
+    "review_timestamp": "2026-12-03T18:45:36.154353+00:00",
+    "reason": "範例核准",
+    "validation_report_id": "stage10_5_rule_validator:2026-12-03T18:36:16.871761+00:00",
+    "rule_hash": "eb42dec28628ffbf54a31711ea23805ca52852d977cde8bb8fc72e73353a1f42",
+    "previous_status": "pending_approval",
+    "new_status": "approved"
+  },
+  "reject_example": {
+    "approval_id": "ef04e04ab7f79f596046a9ed",
+    "rule_id": "rule_example_reject",
+    "decision": "rejected",
+    "reviewer": "bob_admin",
+    "review_timestamp": "2026-12-03T18:45:36.155664+00:00",
+    "reason": "範例拒絕",
+    "validation_report_id": "stage10_5_rule_validator:2026-12-03T18:36:16.871761+00:00",
+    "rule_hash": "57e70b4f712243a14631de1b9704c6f16fc51ce1dbd55dbd0bbc19c610747de5",
+    "previous_status": "pending_approval",
+    "new_status": "rejected"
+  },
+  "audit_chain_valid": true
+}

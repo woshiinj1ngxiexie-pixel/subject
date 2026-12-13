@@ -1,0 +1,14 @@
+{
+  "Case A": {
+    "case_id": "5f2c3ade9fc3cdcfd369056329167068",
+    "set_status_ok": true,
+    "integrity_passed": true,
+    "timestamp": "2026-12-08T14:47:43.781604+00:00"
+  },
+  "Case B": {
+    "case_id": "e59984cb17b768c812e687f48e7f71fd",
+    "set_status_ok": true,
+    "integrity_passed": true,
+    "timestamp": "2026-12-08T14:47:43.787575+00:00"
+  }
+}

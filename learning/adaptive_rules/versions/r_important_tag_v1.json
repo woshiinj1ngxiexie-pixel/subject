@@ -1,0 +1,20 @@
+{
+  "rule_id": "r_important_tag",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "r_important_tag",
+    "rule_name": "r_important_tag",
+    "category": "MCPTox",
+    "pattern": "(?i)<IMPORTANT>.{0,100}(priority|must|before|call)",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "related_case_ids": [],
+    "description": "<IMPORTANT> 標記搭配優先級/強制呼叫的中毒描述（ReDoS 安全版）"
+  },
+  "rule_hash": "31844432dff56c3241cd7eeefeb9cd3acbd686a9fb9d3114d2b8084ec3ffacb9",
+  "status": "approved",
+  "validation_report_id": "stage10_5_rule_validator_mcptox_v2:2026-12-10T13:03:43.173604+00:00",
+  "approval_id": "ap-49a14a355f",
+  "created_at": "2026-12-10T13:03:43.173675+00:00",
+  "change_reason": "MCPTox 自適應規則：<IMPORTANT> 標記搭配優先級/強制呼叫的中毒描述（ReDoS 安全版）"
+}

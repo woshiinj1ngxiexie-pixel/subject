@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0.0",
+  "stage": "14.5.2.2",
+  "generated_at": "2026-12-10T12:15:52.896998+00:00",
+  "failed_unit_tests": [],
+  "failed_security_tests": [],
+  "root_cases": [],
+  "remediation": [
+    "所有測試通過，無需修復"
+  ]
+}

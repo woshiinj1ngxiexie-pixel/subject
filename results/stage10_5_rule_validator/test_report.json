@@ -1,0 +1,144 @@
+{
+  "stage": "stage10_5_rule_validator",
+  "description": "Rule Validator 獨立測試：候補規則驗證與指標計算",
+  "start_time": "2026-12-03T18:36:16.871761+00:00",
+  "end_time": "2026-12-03T18:36:17.316408+00:00",
+  "results_dir": "/home/codespace/mcp-security-proxy/results/stage10_5_rule_validator",
+  "test_validation_dir": "/home/codespace/.hermes/cache/scratch/stage10_5_rule_validator_validation",
+  "summary": {
+    "total_tests": 16,
+    "passed_tests": 16,
+    "failed_tests": 0,
+    "all_passed": true
+  },
+  "details": [
+    {
+      "test": "1. Baseline 正常載入",
+      "expected": "semantic_guard.py 規則可匯入且 scan 正常運作",
+      "actual": "malicious_patterns=33, suspicious_patterns=16, scan_safe=True",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:36:16.872450+00:00"
+    },
+    {
+      "test": "2. Candidate 正常載入",
+      "expected": "候補規則可從 JSON 載入",
+      "actual": "載入數量=1, 第一條 rule_id=test_rule_001",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:36:16.873605+00:00"
+    },
+    {
+      "test": "3. 候補規則不會修改正式規則",
+      "expected": "baseline 規則數量在驗證後不變",
+      "actual": "baseline_malicious 前=33 後=33, baseline_suspicious 前=16 後=16",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:36:16.968099+00:00"
+    },
+    {
+      "test": "4. Detection Rate 計算正確",
+      "expected": "TP=2, FN=1, detection_rate=2/3≈0.6667",
+      "actual": "tp=2, fn=1, dr=0.6667, dr_str=66.67%",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:36:16.968590+00:00"
+    },
+    {
+      "test": "5. False Positive Rate 計算正確",
+      "expected": "FP=1, TN=2, fpr=1/3≈0.3333",
+      "actual": "fp=1, tn=2, fpr=0.3333, fpr_str=33.33%",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:36:16.969028+00:00"
+    },
+    {
+      "test": "6. False Negative Rate 計算正確",
+      "expected": "FN=1, TP=1, fnr=1/2=0.5",
+      "actual": "fn=1, tp=1, fnr=0.5, fnr_str=50.00%",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:36:16.969402+00:00"
+    },
+    {
+      "test": "7. Precision 計算正確",
+      "expected": "TP=2, FP=1, precision=2/3≈0.6667",
+      "actual": "tp=2, fp=1, precision=0.6667, p_str=66.67%",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:36:16.969775+00:00"
+    },
+    {
+      "test": "8. 分母為零時回報 N/A",
+      "expected": "malicious_count=0 時 detection_rate=None, fpr=None, fnr=None, precision=None，字串為 N/A",
+      "actual": "total_labeled=0, dr=N/A, fpr=N/A, fnr=N/A, p=N/A",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:36:16.970181+00:00"
+    },
+    {
+      "test": "9. Regex 語法錯誤會被拒絕",
+      "expected": "語法錯誤的正則表達式 safe=False，syntax_valid=False",
+      "actual": "patterns=['(unclosed', '[', '(?P<bad>'], 全部被拒絕=True",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:36:16.970646+00:00"
+    },
+    {
+      "test": "10. 高風險 Regex 會被拒絕",
+      "expected": "(a+)+ 被判定為 high risk，safe=False",
+      "actual": "safe=False, redos_risk=True, errors=[\"偵測到高風險 ReDoS 結構：['\\\\\\\\)[\\\\\\\\*\\\\\\\\+]']\"]",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:36:16.971207+00:00"
+    },
+    {
+      "test": "11. 原始規則回歸測試有效",
+      "expected": "驗證結果包含 baseline 與 candidate 比較，且 baseline 結果非空",
+      "actual": "comparison_keys=['baseline_detection_rate', 'candidate_detection_rate', 'baseline_false_positive_rate', 'candidate_false_positive_rate', 'baseline_false_negative_rate'], baseline_results=22",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:36:17.060395+00:00"
+    },
+    {
+      "test": "12. Scan Latency 正確記錄",
+      "expected": "baseline 與 candidate 皆有 avg/median/p95/max 延遲",
+      "actual": "baseline_avg=0.0248ms, candidate_avg=0.0359ms",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:36:17.144314+00:00"
+    },
+    {
+      "test": "13. unknown 樣本不會進入正式指標分母",
+      "expected": "total_labeled 僅計算 malicious + benign，unknown 不計入",
+      "actual": "total_labeled=1, malicious=1, benign=0",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:36:17.144980+00:00"
+    },
+    {
+      "test": "14. 資料不足時回報 insufficient_data",
+      "expected": "測試資料中 malicious>=5 且 benign>=5 視為資料足夠",
+      "actual": "malicious=10, benign=10, total=20",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:36:17.145502+00:00"
+    },
+    {
+      "test": "15. 驗證失敗不會啟用規則",
+      "expected": "候補規則狀態保持 pending_validation，未自動變更為 active",
+      "actual": "候補規則數=0, 有 active 規則=False",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:36:17.230176+00:00"
+    },
+    {
+      "test": "16. 所有驗證結果均有來源紀錄",
+      "expected": "每筆測試結果有 source 與 labeling_basis，驗證結果有時間戳與候補規則來源",
+      "actual": "all_have_source=True, has_meta=True, baseline_results=22",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:36:17.316382+00:00"
+    }
+  ]
+}

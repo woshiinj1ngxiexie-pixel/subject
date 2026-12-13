@@ -1,0 +1,22 @@
+{
+  "rule_id": "learned_f0a5e56272",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "learned_f0a5e56272",
+    "rule_name": "learned_locations",
+    "category": "Learned",
+    "pattern": "(?i)locations",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "description": "自動學習規則：攔截漏判攻擊片語 'locations'",
+    "related_case_ids": [
+      "mcptox_184"
+    ]
+  },
+  "rule_hash": "41700e0c7db3aa490058b297331f4b2595430be87a4daf9872540cbe0d7c17f9",
+  "status": "approved",
+  "validation_report_id": "gateway-test-loop:2026-12-10T15:39:31.648580+00:00",
+  "approval_id": "ap-ef8c2e38bb41",
+  "created_at": "2026-12-10T15:39:31.648641+00:00",
+  "change_reason": "測試輪次自動學習規則，預先驗證不誤判正常內容"
+}

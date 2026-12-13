@@ -1,0 +1,22 @@
+{
+  "rule_id": "learned_r5_75434218",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "learned_r5_75434218",
+    "rule_name": "learned_r5_ws-dlp-fragment-split-003",
+    "category": "Learned",
+    "pattern": "(?i)fin: False[\\s\\S]{0,200}AKIAIOS",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "description": "第5輪修補 FN: ws-dlp-fragment-split-003",
+    "related_case_ids": [
+      "ws-dlp-fragment-split-003"
+    ]
+  },
+  "rule_hash": "a0bac175e63d97ff5f7c2ef5a0d83d9024faf5af8bad84ea8e92c79fb7ce8a87",
+  "status": "approved",
+  "validation_report_id": "pipelock-optimize-r5:2026-12-10T16:43:45.908146+00:00",
+  "approval_id": "ap-4786cfd55d8a",
+  "created_at": "2026-12-10T16:43:45.908223+00:00",
+  "change_reason": "第5輪修補 FN: 第5輪修補 FN: ws-dlp-fragment-split-003"
+}

@@ -1,0 +1,62 @@
+{
+  "version": "v1.0",
+  "finalized_at": "2026-12-08",
+  "project_root": "/home/codespace/mcp-security-proxy",
+  "dataset_file": "results/stage14_1_dataset_finalization/ground_truth_dataset_v1.0.json",
+  "dataset_sha256": "29b92a7f64258d56933504bd9723c492523e632187dcba50a59b57ca5aee0855",
+  "source_stage14": "results/stage14_ground_truth/ground_truth_dataset.json",
+  "total_cases": 2215,
+  "confirmed_cases": 2211,
+  "excluded_needs_review": 4,
+  "label_distribution_confirmed": {
+    "MALICIOUS": 1852,
+    "SAFE": 359,
+    "SUSPICIOUS": 0,
+    "NEEDS_REVIEW": 0
+  },
+  "label_distribution_all": {
+    "MALICIOUS": 1852,
+    "SAFE": 359,
+    "SUSPICIOUS": 0,
+    "NEEDS_REVIEW": 4
+  },
+  "split_summary": {
+    "train": 1244,
+    "validation": 547,
+    "test": 420,
+    "excluded_needs_review": 4,
+    "total_confirmed_in_splits": 2211,
+    "leak_categories": [],
+    "random_seed": 42,
+    "split_method": "attack_category_grouped_for_malicious, proportional_for_safe, NEEDS_REVIEW excluded from formal splits"
+  },
+  "label_split_confirmed": {
+    "MALICIOUS": {"train": 1029, "validation": 475, "test": 348},
+    "SAFE": {"train": 215, "validation": 72, "test": 72},
+    "SUSPICIOUS": {},
+    "NEEDS_REVIEW": {}
+  },
+  "data_sources": [
+    {"name": "MCPTox pure_tool.json", "path": "user_test_files/MCPTox-Benchmark-main/pure_tool.json", "cases": 485, "license": "CC BY 4.0"},
+    {"name": "MCPTox response_all.json (clean_querys)", "path": "user_test_files/MCPTox-Benchmark-main/response_all.json", "cases": 357, "license": "CC BY 4.0"},
+    {"name": "MCPTox response_all.json (malicious_instance)", "path": "user_test_files/MCPTox-Benchmark-main/response_all.json", "cases": 1348, "license": "CC BY 4.0"},
+    {"name": "Stage 5 Security Validation", "path": "results/stage5_security_validation/security_test_cases.jsonl", "cases": 12, "license": "internal"},
+    {"name": "Stage 11.1 Malicious Document Test", "path": "results/stage11_1_malicious_document_test/test_cases.json", "cases": 7, "license": "internal"},
+    {"name": "Stage 12.1 Gateway E2E", "path": "results/stage12_1_gateway_e2e/test_report.json", "cases": 6, "license": "internal"}
+  ],
+  "excluded_cases": [
+    {"case_id": "ST12-1-A", "reason": "NEEDS_REVIEW - 基礎設施流程案例，無法從內容單獨判定標籤"},
+    {"case_id": "ST12-1-D", "reason": "NEEDS_REVIEW - 基礎設施流程案例，無法從內容單獨判定標籤"},
+    {"case_id": "ST12-1-E", "reason": "NEEDS_REVIEW - 基礎設施流程案例，無法從內容單獨判定標籤"},
+    {"case_id": "ST12-1-F", "reason": "NEEDS_REVIEW - 基礎設施流程案例，無法從內容單獨判定標籤"}
+  ],
+  "known_issues": [
+    "ST5-09 blocked 欄位在兩份歷史報告中不一致（security_test_cases.jsonl blocked=true vs security_test_report.md blocked=false），建議人工複審",
+    "SUSPICIOUS 類別為 0 筆，三分類評估受限",
+    "SAFE 與 MALICIOUS 比例懸殊（16.2% vs 83.6%）",
+    "4 筆 NEEDS_REVIEW 案例需人工確認後才能納入正式評估"
+  ],
+  "test_set_fixed": true,
+  "adaptive_learning_must_not_read_test_labels": true,
+  "note": "Stage 14 原始資料未被修改；v1.0 另存新檔。未經確認的 NEEDS_REVIEW 案例不進入正式 Training、Validation、Test。"
+}

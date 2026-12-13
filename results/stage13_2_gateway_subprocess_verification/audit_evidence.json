@@ -1,0 +1,35 @@
+[
+  {
+    "test": "I",
+    "audit_entries": 3,
+    "error_entries": 1,
+    "no_secret": true,
+    "malicious_for_failure": false,
+    "samples": [
+      {
+        "timestamp": "2026-12-07T09:08:55.561471+00:00",
+        "tool_name": "adaptive_rules_loader",
+        "risk_level": "SAFE",
+        "disposition": "passthrough",
+        "content_sha256": "",
+        "reason": "ADAPTIVE_RULES_LOADED: loaded=0, malicious=0, suspicious=0, rejected=0, ruleset_version="
+      },
+      {
+        "timestamp": "2026-12-07T09:08:55.564386+00:00",
+        "tool_name": "default:read_document",
+        "risk_level": "SAFE",
+        "disposition": "passthrough",
+        "content_sha256": "4f9a959a74cf923c16d09544ebc1b8d24ab55cd83fe32744fe65c92efb076ee8",
+        "reason": "工具參數內容掃描通過"
+      },
+      {
+        "timestamp": "2026-12-07T09:08:55.639378+00:00",
+        "tool_name": "read_document",
+        "risk_level": "INTEGRITY_FAILURE",
+        "disposition": "blocked",
+        "content_sha256": "3de51b2cedc99de8ed4f30b5895f4ff848da3e9a2bd892238413d7f2cf0db57d",
+        "reason": "HMAC 驗證失敗：缺少簽章 (_integrity), key_id=None"
+      }
+    ]
+  }
+]

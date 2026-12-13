@@ -1,0 +1,52 @@
+{
+  "generated_at": "2026-12-07T06:27:13.237748+00:00",
+  "audit_log_paths": [
+    "/home/codespace/mcp-security-proxy/audit.log (Gateway audit)",
+    "/home/codespace/mcp-security-proxy/learning/adaptive_rules/database_audit.log (DB audit)"
+  ],
+  "audit_events": [
+    {
+      "event": "ADAPTIVE_RULES_LOADED",
+      "source": "Gateway audit log (proxy_stdio.py _load_adaptive_rules)",
+      "detail": "載入 active 規則，記錄 loaded_count, malicious_count, suspicious_count, rejected_count, ruleset_version"
+    },
+    {
+      "event": "ADAPTIVE_RULES_LOAD_FAILED",
+      "source": "Gateway audit log",
+      "detail": "載入失敗時記錄錯誤，adaptive_rules_loaded = False"
+    },
+    {
+      "event": "ADAPTIVE_RULE_MATCHED",
+      "source": "Gateway audit log (_apply_guard quarantine)",
+      "detail": "適應性規則命中時，quarantine_create 記錄 risk_level=malicious/suspicious"
+    },
+    {
+      "event": "ADAPTIVE_RULE_DISABLED",
+      "source": "DB audit log (adaptive_rules_db.disable_rule)",
+      "detail": "hash chain 記錄"
+    },
+    {
+      "event": "ADAPTIVE_RULES_RELOADED",
+      "source": "Gateway audit log + DB audit log",
+      "detail": "loader.reload() 記錄"
+    },
+    {
+      "event": "ADAPTIVE_RULES_ROLLED_BACK",
+      "source": "DB audit log (adaptive_rules_db.rollback_rule)",
+      "detail": "hash chain 記錄 rolled_back_from, rolled_back_to"
+    }
+  ],
+  "no_secret_logged": true,
+  "fields_recorded": [
+    "timestamp",
+    "rule_id",
+    "rule_version",
+    "rule_category",
+    "risk_level",
+    "action",
+    "result",
+    "reason",
+    "gateway_session",
+    "ruleset_version"
+  ]
+}

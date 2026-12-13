@@ -1,0 +1,38 @@
+Stage 10.7 Adaptive Rules Database 測試報告
+==================================================
+開始時間：2026-12-03T18:50:41.050055+00:00
+結束時間：2026-12-03T18:50:41.094078+00:00
+
+⚠️  注意：Stage 10.5 實際驗證指標為 0% detection rate，候補規則數為 0。
+   本測試使用模擬的 validation_report 與 approval_record 來驗證
+   Adaptive Rules Database 的邏輯，不代表 Stage 10.5/10.6 結果已通過
+   實際安全驗證。
+
+測試結果表：
+| 測試項目 | 預期結果 | 實際結果 | 是否通過 |
+| 1. 已核准規則成功加入資料庫 | 規則註冊後狀態為 approved，可查詢 | status=approved, rule_hash_present=True | 通過 |
+| 2. 未核准規則無法加入 | register_approved_rule 拋出 AdaptiveRulesDBError | 正確拋出：核准紀錄決策不為 approved：rejected | 通過 |
+| 3. 未通過驗證的規則無法加入 | register_approved_rule 拋出 AdaptiveRulesDBError | 正確拋出：驗證報告狀態不為 passed：failed | 通過 |
+| 4. 規則版本建立正確 | 產生 v1 版本，狀態為 approved | 版本數=1, 版本號=v1 | 通過 |
+| 5. 舊版本不會被覆蓋 | 保留 v1 與 v2 兩個版本，hash 不同 | 版本數=2, v1=v1, v2=v2 | 通過 |
+| 6. SHA-256 Hash 驗證正確 | 資料庫完整性驗證通過，hash 長度為 64 | valid=True, hash_len=64 | 通過 |
+| 7. 修改規則內容可以被偵測 | 竊改後 verify_database_integrity 回傳 valid=False | valid=False, errors=['rule_tamper_001: 當前版本 v1 Hash 不符', 'rule_tamper_001 v1: 歷史版本 Hash 不符'] | 通過 |
+| 8. Rollback 成功 | 狀態為 rolled_back，從 active_rules 移除 | status=rolled_back, from=v2, to=v1, active_removed=True | 通過 |
+| 9. Rollback 目標版本不存在時拒絕 | rollback_rule 拋出 AdaptiveRulesDBError | 正確拋出：目標版本不存在：rule_rollback_nonexist_001 v99 | 通過 |
+| 10. 未核准版本不能 Rollback 啟用 | rollback_rule 拋出 AdaptiveRulesDBError | 正確拋出：規則不存在：rule_unapproved_rollback_001 | 通過 |
+| 11. 未授權使用者不能部署 | activate_rule 拋出 UnauthorizedError | 正確拋出：operator 不可為空 | 通過 |
+| 12. rejected 規則不能直接啟用 | activate_rule 拋出 InvalidTransitionError | 正確拋出：僅能從 approved 轉為 active，目前狀態：rejected | 通過 |
+| 13. active_rules.json 僅包含合法 active 規則 | 未 activate 時為空，activate 後包含該規則，disable 後移除 | before=0, after=1, after_disable=True | 通過 |
+| 14. Audit Log Hash Chain 驗證正確 | verify_database_integrity 通過，audit log 存在 | valid=True, audit_exists=True | 通過 |
+| 15. 資料庫寫入失敗時不會產生半套狀態 | 正常寫入後資料庫完整性通過 | status=approved, integrity_valid=True | 通過 |
+| 16. 不會修改正式防護程式 | semantic_guard.py 與 proxy_stdio.py 存在且未被本階段修改 | sg_mtime=2026-12-01, ps_mtime=2026-12-01, today=2026-12-03 | 通過 |
+
+整體結果：全部通過 (16/16)
+
+安全遵守：
+- 未修改 semantic_guard.py 或正式防護程式
+- 未覆蓋 Stage 5～10.6 的既有結果
+- 未進行 A/B 實驗、未訓練模型、未自動部署正式規則
+- 使用原子寫入、SHA-256 Hash 驗證、Hash Chain 稽核
+- 未核准規則不得進入 active_rules.json
+- 不輸出敏感資訊

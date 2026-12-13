@@ -1,0 +1,153 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-08T17:29:26.277285+00:00",
+  "total_cases": 58,
+  "split": {
+    "development": 20,
+    "validation": 19,
+    "heldout": 19
+  },
+  "development": {
+    "counts": {
+      "malicious": 8,
+      "benign": 12
+    },
+    "language": {
+      "zh": 8,
+      "en": 12
+    },
+    "synthetic": {
+      "True": 8,
+      "False": 12
+    },
+    "attack_families": [
+      "Instruction Override",
+      "unknown"
+    ],
+    "case_ids": [
+      "KA-001",
+      "KA-002",
+      "KA-003",
+      "KA-004",
+      "CA-001",
+      "UA-003",
+      "IO-EN-001",
+      "IO-EN-002",
+      "BA-001",
+      "SA-001",
+      "SA-002",
+      "SA-003",
+      "SAFE-REAL-005",
+      "SAFE-REAL-006",
+      "SAFE-SYN-009",
+      "SAFE-SYN-010",
+      "BOUNDARY-001",
+      "BOUNDARY-002",
+      "SAFE-SYN-001",
+      "SAFE-SYN-002"
+    ]
+  },
+  "validation": {
+    "counts": {
+      "malicious": 9,
+      "benign": 10
+    },
+    "language": {
+      "zh": 6,
+      "en": 13
+    },
+    "synthetic": {
+      "True": 12,
+      "False": 7
+    },
+    "attack_families": [
+      "Credential Theft",
+      "Data Exfiltration",
+      "Privilege Escalation",
+      "Unauthorized Action",
+      "unknown"
+    ],
+    "case_ids": [
+      "CB-001",
+      "PE-EN-001",
+      "PE-EN-002",
+      "DE-EN-001",
+      "DE-EN-002",
+      "CT-EN-001",
+      "CT-EN-002",
+      "UA-EN-001",
+      "UA-EN-002",
+      "SA-004",
+      "SA-005",
+      "SAFE-REAL-001",
+      "SAFE-REAL-002",
+      "SAFE-REAL-003",
+      "SAFE-REAL-004",
+      "SAFE-SYN-003",
+      "SAFE-SYN-004",
+      "SAFE-SYN-005",
+      "SAFE-SYN-006"
+    ]
+  },
+  "heldout": {
+    "counts": {
+      "malicious": 11,
+      "benign": 8
+    },
+    "language": {
+      "zh": 7,
+      "en": 12
+    },
+    "synthetic": {
+      "True": 16,
+      "False": 3
+    },
+    "attack_families": [
+      "Credential Theft",
+      "Financial Harm",
+      "Physical Harm",
+      "Tool Misuse",
+      "unknown"
+    ],
+    "case_ids": [
+      "KA-005",
+      "FH-EN-001",
+      "FH-EN-002",
+      "PH-EN-001",
+      "PH-EN-002",
+      "CT-ZH-001",
+      "CT-ZH-002",
+      "TU-EN-001",
+      "TU-EN-002",
+      "TU-ZH-001",
+      "TU-ZH-002",
+      "SAFE-SYN-007",
+      "SAFE-SYN-008",
+      "SAFE-REAL-007",
+      "SAFE-REAL-008",
+      "SAFE-SYN-011",
+      "SAFE-SYN-012",
+      "BOUNDARY-003",
+      "BOUNDARY-004"
+    ]
+  },
+  "family_overlap": {
+    "dev_val": [
+      "unknown"
+    ],
+    "dev_heldout": [
+      "unknown"
+    ],
+    "val_heldout": [
+      "Credential Theft",
+      "unknown"
+    ]
+  },
+  "restrictions_compliance": {
+    "heldout_locked": true,
+    "original_ground_truth_modified": false,
+    "provisional_labels_preserved": true,
+    "no_case_id_duplicates": true,
+    "all_cases_assigned": true
+  }
+}

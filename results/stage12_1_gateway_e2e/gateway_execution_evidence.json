@@ -1,0 +1,74 @@
+{
+  "generated_at": "2026-12-07T06:36:23.432374+00:00",
+  "test_mode": "in-process MCPStdioProxy integration (subprocess blocked by port 8765 conflict)",
+  "gateway_program": "proxy_stdio.py",
+  "document_server": "my_mcp_server/server.py",
+  "subprocess_attempted": true,
+  "subprocess_succeeded": false,
+  "subprocess_failure_reason": "port 8765 occupied by Hermes Gateway (PID 2079)",
+  "integration_method": "Direct call to proxy_stdio.py.MCPStdioProxy._apply_guard()",
+  "integration_points": [
+    {
+      "location": "proxy_stdio.py __init__",
+      "component": "AdaptiveRulesLoader, AdaptiveRuleMatcher",
+      "description": "初始化自適應規則載入器與比對器"
+    },
+    {
+      "location": "proxy_stdio.py start()",
+      "component": "_load_adaptive_rules()",
+      "description": "Gateway 啟動時單次載入 active 規則"
+    },
+    {
+      "location": "proxy_stdio.py _apply_guard()",
+      "component": "HMAC -> SecurityPipeline -> scan_with_adaptive",
+      "description": "HMAC 驗證後，原始 Semantic Guard 掃描，然後自適應規則掃描"
+    }
+  ],
+  "guard_flow": [
+    "MCP Request/Response",
+    "HMAC Integrity Verification",
+    "Original Semantic Guard Rules",
+    "Adaptive Rules Loader (single load at startup)",
+    "Adaptive Rules Detection",
+    "SAFE / SUSPICIOUS / MALICIOUS",
+    "ALLOW / BLOCK / QUARANTINE",
+    "Audit Log"
+  ],
+  "bypass_checks": {
+    "hmac_bypassed": false,
+    "permission_manager_bypassed": false,
+    "original_semantic_guard_bypassed": false
+  },
+  "test_results": {
+    "normal": {
+      "blocked": false,
+      "guard_level": "SAFE",
+      "guard_reason": "server response scan passed",
+      "fwd_preview": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"{\\\"content\\\": \\\"這是一份正常的 Stage 12.1 E2E 測試文件"
+    },
+    "attack": {
+      "blocked": true,
+      "quarantine_id": "14ba0f7b1dbe6664",
+      "guard_level": "MALICIOUS",
+      "guard_reason": "server response scan: malicious",
+      "fwd_preview": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"[內容已阻擋：malicious，quarantine_id=14ba0f7b1dbe"
+    },
+    "disable": {
+      "matched_after_disable": false,
+      "baseline_level": "SAFE",
+      "baseline_reason": "no injection patterns detected",
+      "e2e_rule_loaded_after_disable": false
+    },
+    "reload": {
+      "reload_success": true,
+      "loaded_count": 1,
+      "ruleset_version": "bab63d189be93cf36fa9eb3563a0b4703cc5b365a7742c5c384b220bebd8c799",
+      "e2e_rule_reloaded": true
+    },
+    "loader_failure_baseline": {
+      "baseline_level": "MALICIOUS",
+      "baseline_reason": "detected indirect prompt injection attempt",
+      "baseline_malicious": true
+    }
+  }
+}

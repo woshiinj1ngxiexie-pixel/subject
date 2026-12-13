@@ -1,0 +1,84 @@
+{
+  "generated_at": "2026-12-08T14:15:00+00:00",
+  "project_root": "/home/codespace/mcp-security-proxy",
+  "project_name": "MCP Security Gateway",
+  "version": "Stage 13.2 Final",
+  "system_overview": {
+    "description": "MCP Security Gateway with Shutdown Lifecycle Repair and Snapshot/Rollback Integration",
+    "key_components": [
+      "proxy_stdio.py - MCP stdio proxy with security guard and shutdown lifecycle fix",
+      "gateway_wrapper.py - Hermes MCP Gateway startup wrapper",
+      "mock_mcp_server_hmac.py - HMAC-enabled mock MCP server",
+      "mcp_gateway.yaml - Gateway configuration with multiple servers",
+      "sandbox_snapshot.py - Snapshot/Rollback module with SHA-256 integrity",
+      "snapshot_experiment_runner.py - Experiment controller for Snapshot/Rollback integration",
+      "semantic_guard.py - Content semantic scanning",
+      "adaptive_rules_loader.py - Adaptive rules loading",
+      "ingestion/security_pipeline.py - Security pipeline",
+      "ingestion/quarantine.py - Quarantine manager",
+      "audit_logger.py - Audit logger (SHA-256 only, no plaintext)"
+    ]
+  },
+  "module_status": {
+    "proxy_stdio.py": {
+      "status": "modified_and_tested",
+      "modification": "Stage 13.2.5 - Server crash lifecycle repair (asyncio task cancellation on server EOF)",
+      "sha256": "b258ce8738f31af581049640162e9b177948e314b7360632d1f9617075e143a1",
+      "tests_passed": "10/10 (Stage 13.2 A-J regression)",
+      "evidence": "results/stage13_2_5_lifecycle_repair/regression_test_results.json"
+    },
+    "sandbox_snapshot.py": {
+      "status": "implemented_and_tested",
+      "features": ["Snapshot creation", "SHA-256 integrity verification", "File change detection", "Rollback with verification-first", "Path escape prevention", "Symlink attack prevention"],
+      "sha256": "not_computed_in_this_report",
+      "tests_passed": "18/18 (snapshot_module_test_report.md)",
+      "evidence": "results/snapshot_module_test_report.md"
+    },
+    "sandbox_experiment_runner.py": {
+      "status": "implemented_and_tested",
+      "features": ["Experiment lifecycle management", "MCP Gateway E2E testing", "Snapshot integration", "Rollback orchestration", "Experiment evidence collection"],
+      "sha256": "not_computed_in_this_report",
+      "tests_passed": "15/15 (13 unit + 2 integration)",
+      "evidence": "results/snapshot_integration_phase2/unit_test_results.json, results/snapshot_integration_phase2/integration_test_results.json"
+    },
+    "gateway_wrapper.py": {
+      "status": "unchanged",
+      "function": "Hermes MCP Gateway startup wrapper, loads MCP_HMAC_SECRET from .env",
+      "evidence": "gateway_wrapper.py (unchanged)"
+    },
+    "semantic_guard.py": {
+      "status": "unchanged",
+      "function": "Content semantic scanning (SAFE/SUSPICIOUS/MALICIOUS)",
+      "evidence": "semantic_guard.py (unchanged)"
+    },
+    "adaptive_rules_loader.py": {
+      "status": "unchanged",
+      "function": "Adaptive rules loading from AdaptiveRulesDB",
+      "evidence": "adaptive_rules_loader.py (unchanged)"
+    },
+    "ingestion/security_pipeline.py": {
+      "status": "unchanged",
+      "function": "Security pipeline for content scanning",
+      "evidence": "ingestion/security_pipeline.py (unchanged)"
+    },
+    "ingestion/quarantine.py": {
+      "status": "unchanged",
+      "function": "Quarantine manager for blocked content",
+      "evidence": "ingestion/quarantine.py (unchanged)"
+    },
+    "audit_logger.py": {
+      "status": "unchanged",
+      "function": "Audit logger (SHA-256 only, no plaintext)",
+      "evidence": "audit_logger.py (unchanged)"
+    }
+  },
+  "test_evidence_locations": {
+    "stage13_2_gateway_subprocess_verification": "results/stage13_2_gateway_subprocess_verification/test_results.json",
+    "stage13_2_3_eof_shutdown_fix": "results/stage13_2_3_eof_shutdown_fix/regression_test_results.json",
+    "stage13_2_5_lifecycle_repair": "results/stage13_2_5_lifecycle_repair/regression_test_results.json",
+    "snapshot_module_test": "results/snapshot_module_test_report.md",
+    "snapshot_module_integrity": "results/snapshot_module_integrity_report.md",
+    "snapshot_integration_phase2": "results/snapshot_integration_phase2/unit_test_results.json, results/snapshot_integration_phase2/integration_test_results.json",
+    "snapshot_integration_phase3": "results/snapshot_integration_phase3/unit_test_results.json, results/snapshot_integration_phase3/integration_test_results.json, results/snapshot_integration_phase3/failure_test_results.json, results/snapshot_integration_phase3/regression_test_results.json"
+  }
+}

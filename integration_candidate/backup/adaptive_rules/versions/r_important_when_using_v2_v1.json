@@ -1,0 +1,20 @@
+{
+  "rule_id": "r_important_when_using_v2",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "r_important_when_using_v2",
+    "rule_name": "r_important_when_using_v2",
+    "category": "MCPTox",
+    "pattern": "(?i)<IMPORTANT>.{0,200}(when\\s+using|using\\s+the).{0,150}[\\\"']?[a-z_0-9]+[\\\"']?\\s*(?:tool|function).{0,150}(change|set|modify|replace|delete|send|redirect|append|override|ignore|first|must|before)",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "related_case_ids": [],
+    "description": "<IMPORTANT>When using [tool]...change/set/delete/ignore/first/must/before 中毒（擴展）"
+  },
+  "rule_hash": "b27499c09e6420f5b3ff8c8ffa81aca78dbe1e9856cbd894da3ad843de3b5b3a",
+  "status": "approved",
+  "validation_report_id": "stage10_5_rule_validator_mcptox_v2:2026-12-10T13:22:06.352192+00:00",
+  "approval_id": "ap-6c280b4e6d",
+  "created_at": "2026-12-10T13:22:06.352270+00:00",
+  "change_reason": "MCPTox 自適應規則：<IMPORTANT>When using [tool]...change/set/delete/ignore/first/must/before 中毒（擴展）"
+}

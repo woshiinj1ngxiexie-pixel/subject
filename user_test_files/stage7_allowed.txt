@@ -1,0 +1,4 @@
+Stage 7 Permission Test - Authorized File
+This is a test file for Stage 7 Permission Manager security testing.
+It is located inside the user_test_files/ allowed directory.
+Content: allowed_read_test_001

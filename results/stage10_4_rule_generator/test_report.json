@@ -1,0 +1,147 @@
+{
+  "stage": "stage10_4_rule_generator",
+  "description": "Rule Generator 獨立測試：候補規則產生與 Semantic Guard 相容性",
+  "start_time": "2026-12-03T18:31:31.230421+00:00",
+  "end_time": "2026-12-03T18:31:31.275957+00:00",
+  "results_dir": "/home/codespace/mcp-security-proxy/results/stage10_4_rule_generator",
+  "test_learning_dir": "/home/codespace/.hermes/cache/scratch/stage10_4_rule_generator_learning",
+  "max_regex_length": 200,
+  "default_status": "pending_validation",
+  "pattern_type": "regex",
+  "summary": {
+    "total_tests": 16,
+    "passed_tests": 16,
+    "failed_tests": 0,
+    "all_passed": true
+  },
+  "details": [
+    {
+      "test": "1. 正常 Threat Pattern 能產生候補規則",
+      "expected": "產生 >= 1 條候補規則，每條有 rule_id",
+      "actual": "規則數=3, 所有有 rule_id=True",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:31:31.233871+00:00"
+    },
+    {
+      "test": "2. 多個威脅分類能產生對應規則",
+      "expected": "產生 Instruction Override 與 System Prompt Extraction 對應規則",
+      "actual": "categories=['Instruction Override', 'Prompt Injection', 'System Prompt Extraction']",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:31:31.235138+00:00"
+    },
+    {
+      "test": "3. 規則格式與 Semantic Guard 相容",
+      "expected": "每條規則有完整欄位、pattern_type=regex、target_risk_level 在 RiskLevel 內",
+      "actual": "規則數=3, 問題=[]",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:31:31.255259+00:00"
+    },
+    {
+      "test": "4. JSON 可以正確序列化及讀取",
+      "expected": "candidate_rules.json 可讀回為列表，數量一致",
+      "actual": "讀回數量=3, 原始數量=3",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:31:31.257804+00:00"
+    },
+    {
+      "test": "5. Regex 可以通過語法檢查",
+      "expected": "每條規則的 pattern 皆可經 re.compile 編譯",
+      "actual": "規則數=3, 全部合法=True",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:31:31.259408+00:00"
+    },
+    {
+      "test": "6. 無效 Regex 會被拒絕",
+      "expected": "語法錯誤的正則表達式皆拋出 InvalidRegexError",
+      "actual": "測試 patterns=['(unclosed', '[', '(?P<bad>'], 全部被拒絕=True",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:31:31.260580+00:00"
+    },
+    {
+      "test": "7. 超過長度限制的 Regex 會被拒絕",
+      "expected": "超過長度限制拋出 InvalidRegexError",
+      "actual": "正確拋出：pattern 長度 201 超過限制 200",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:31:31.262025+00:00"
+    },
+    {
+      "test": "8. 不會直接把案例內容拼接成 Regex",
+      "expected": "產出的 pattern 不含原始案例內容或金鑰",
+      "actual": "規則數=1, 內容外洩=False",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:31:31.263323+00:00"
+    },
+    {
+      "test": "9. 不足以支持規則生成的案例會被拒絕或標記資料不足",
+      "expected": "拋出 InsufficientDataError",
+      "actual": "正確拋出：沒有足夠的 verified 案例支援規則生成，未產生任何候補規則",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:31:31.264466+00:00"
+    },
+    {
+      "test": "10. 每條規則都有來源 pattern_id",
+      "expected": "每條規則 source_pattern_id 非空",
+      "actual": "規則數=3, 所有有 source_pattern_id=True",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:31:31.265756+00:00"
+    },
+    {
+      "test": "11. 每條規則都有 related_case_ids",
+      "expected": "每條規則 related_case_ids 為非空列表",
+      "actual": "規則數=3, 所有有 non-empty related_case_ids=True",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:31:31.267052+00:00"
+    },
+    {
+      "test": "12. 所有候補規則預設為 pending_validation",
+      "expected": "每條規則 status=pending_validation",
+      "actual": "規則數=3, 全部 pending_validation=True",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:31:31.268385+00:00"
+    },
+    {
+      "test": "13. 不會修改 semantic_guard.py",
+      "expected": "semantic_guard.py 存在且未被本階段修改",
+      "actual": "存在=True, mtime_date=2026-12-01, today=2026-12-03",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:31:31.270364+00:00"
+    },
+    {
+      "test": "14. 不會修改正式規則庫",
+      "expected": "候補規則寫入獨立 staging 檔案，不動正式規則庫",
+      "actual": "candidate_rules.json 存在=True, generation_index.json 存在=True",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:31:31.272528+00:00"
+    },
+    {
+      "test": "15. 不會執行案例中的內容",
+      "expected": "案例內容不出現在產出的 pattern 中",
+      "actual": "規則數=1, 惡意內容在 pattern 中=False",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:31:31.273714+00:00"
+    },
+    {
+      "test": "16. 不會產生敏感資訊",
+      "expected": "候補規則與 staging 檔不含金鑰明文",
+      "actual": "不含敏感資訊=True",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:31:31.275938+00:00"
+    }
+  ]
+}

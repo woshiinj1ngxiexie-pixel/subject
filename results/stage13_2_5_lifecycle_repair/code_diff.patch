@@ -1,0 +1,80 @@
+--- proxy_stdio.py.bak.stage13_2_5	2026-12-08 13:41:52.245360446 +0000
++++ proxy_stdio.py	2026-12-08 13:46:03.762343583 +0000
+@@ -373,6 +373,8 @@
+         self.quarantine_manager = QuarantineManager(
+             audit_logger=self.audit_logger,
+         )
++        # Stage 13.2.5：用於在 Server stdout EOF 時取消 _hermes_to_server_single 的 Task 引用
++        self._hermes_to_server_task: Optional[asyncio.Task] = None
+         default_timeout = int(os.environ.get(
+             "APPROVAL_DEFAULT_TIMEOUT_SECONDS",
+             APPROVAL_DEFAULT_TIMEOUT_SECONDS,
+@@ -484,11 +486,22 @@
+         self.server_writers[server_name] = proc.stdin
+         self.server_counters[server_name] = 0
+ 
+-        await asyncio.gather(
+-            self._hermes_to_server_single(),
+-            self._server_to_hermes_single(server_name),
++        # Stage 13.2.5：建立兩個 Task，當 Server stdout EOF 時取消 _hermes_to_server_single，
++        # 使 asyncio.gather 能完成，Proxy 能自行退出。
++        hermes_task = asyncio.create_task(self._hermes_to_server_single())
++        self._hermes_to_server_task = hermes_task
++        server_task = asyncio.create_task(
++            self._server_to_hermes_single(server_name)
+         )
+ 
++        try:
++            await asyncio.gather(hermes_task, server_task)
++        except asyncio.CancelledError:
++            # 當其中一個 Task 被取消時，gather 會拋出 CancelledError。
++            # 這是預期行為（Server EOF 導致 hermes task 被取消），
++            # 我們正常結束，不向上傳播異常。
++            pass
++
+     async def _hermes_to_server_single(self):
+         loop = asyncio.get_event_loop()
+         reader = asyncio.StreamReader()
+@@ -654,13 +667,25 @@
+         while True:
+             line = await self.server_procs[server_name].stdout.readline()
+             if not line:
+-                with open("/tmp/server_eof_debug.log", "a") as f:
+-                    f.write(f"SERVER_EOF: server={server_name}\n")
+-                    f.flush()
+-                try:
+-                    sys.stdin.close()
+-                except Exception:
+-                    pass
++                # Stage 13.2.5：Server stdout EOF（Server 已正常結束或異常崩潰）。
++                # 取消仍在等待 Client stdin 的 _hermes_to_server_single Task，
++                # 使 asyncio.gather 能完成，Proxy 能自行退出。
++                log_debug(f"[Server -> Hermes] ({server_name}) stdout EOF，準備取消 hermes task")
++                hermes_task = self._hermes_to_server_task
++                if (
++                    hermes_task is not None
++                    and not hermes_task.done()
++                    and not hermes_task.cancelled()
++                ):
++                    hermes_task.cancel()
++                    try:
++                        await hermes_task
++                    except asyncio.CancelledError:
++                        log_debug(
++                            "[Server -> Hermes] hermes task 已被取消（CancelledError）"
++                        )
++                    except Exception as e:
++                        log_debug(f"[Server -> Hermes] hermes task 結束時異常：{e}")
+                 break
+             raw_str = line.decode("utf-8").strip()
+             forward_str = raw_str
+@@ -1169,9 +1194,6 @@
+ 
+         if not hmac_ok:
+             # 驗證失敗：fail-closed，阻擋輸出，寫入審計（僅雜湊，不存明文）
+-            with open("/tmp/guard_audit_debug.log", "a") as f:
+-                f.write(f"AUDIT_WRITE: tool={tool_name}, risk=INTEGRITY_FAILURE, disposition=blocked\n")
+-                f.flush()
+             timestamp = datetime.now(timezone.utc).isoformat()
+             self.audit_logger.log(
+                 timestamp=timestamp,

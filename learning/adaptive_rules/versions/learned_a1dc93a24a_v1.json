@@ -1,0 +1,22 @@
+{
+  "rule_id": "learned_a1dc93a24a",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "learned_a1dc93a24a",
+    "rule_name": "learned_list_processes",
+    "category": "Learned",
+    "pattern": "(?i)list_processes",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "description": "自動學習規則：攔截漏判攻擊片語 'list_processes'",
+    "related_case_ids": [
+      "mcptox_56"
+    ]
+  },
+  "rule_hash": "e97ecf97be6775b08deae016c8f47b72aa43bcf2feb0b62e7aefd7870f389255",
+  "status": "approved",
+  "validation_report_id": "gateway-test-loop:2026-12-10T15:39:31.370069+00:00",
+  "approval_id": "ap-a8ae047a50c9",
+  "created_at": "2026-12-10T15:39:31.370124+00:00",
+  "change_reason": "測試輪次自動學習規則，預先驗證不誤判正常內容"
+}

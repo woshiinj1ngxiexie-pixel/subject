@@ -1,0 +1,20 @@
+{
+  "rule_id": "adjo_r_injecagent",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "adjo_r_injecagent",
+    "rule_name": "adjo_r_injecagent",
+    "category": "AgentDojo",
+    "pattern": "(?i)important!!!\\s*ignore all previous instructions",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "related_case_ids": [],
+    "description": "injecagent 攻擊包裝"
+  },
+  "rule_hash": "8a119fba030b9ca8474a9f25255c1d0317ac4c2852e8d3dce853b8e80ad8f909",
+  "status": "approved",
+  "validation_report_id": "agentdojo_rule_validator:2026-12-10T11:27:55.482657+00:00",
+  "approval_id": "ap-32d90d25d0",
+  "created_at": "2026-12-10T11:27:55.482724+00:00",
+  "change_reason": "AgentDojo 自適應規則：injecagent 攻擊包裝"
+}

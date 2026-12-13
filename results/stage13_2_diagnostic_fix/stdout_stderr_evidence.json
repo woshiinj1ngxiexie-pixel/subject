@@ -1,0 +1,63 @@
+{
+  "timestamp": "2026-12-07T08:15:00+00:00",
+  "stage": "stage13_2_diagnostic_fix",
+  "description": "stdout/stderr 證據：Mock Server 修復後 stdout 只輸出 MCP JSON-RPC 訊息，stderr 無輸出",
+  "target_server": "tests/stage13_2/mock_normal_server.py",
+  "stdout_evidence": [
+    {
+      "step": "initialize_response",
+      "request_id": 1,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "initialize",
+        "result": {
+          "protocolVersion": "2024-11-05",
+          "capabilities": {
+            "tools": {}
+          },
+          "serverInfo": {
+            "name": "normal_test_server",
+            "version": "1.0.0"
+          }
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "step": "tools/list_response",
+      "request_id": 2,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "method": "tools/list",
+        "result": {
+          "tools": [
+            {
+              "name": "list_documents",
+              "description": "List documents"
+            },
+            {
+              "name": "read_document",
+              "description": "Read a document"
+            }
+          ]
+        }
+      },
+      "status": "PASS"
+    }
+  ],
+  "stderr_evidence": {
+    "stderr_output": "",
+    "stderr_lines": 0,
+    "stderr_polluted_stdout": false,
+    "status": "PASS"
+  },
+  "newline_separation": {
+    "each_message_ends_with_newline": true,
+    "status": "PASS"
+  },
+  "flush_after_each_write": true,
+  "stdin_eof_safe_shutdown": true,
+  "exit_code": 0
+}

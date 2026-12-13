@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0.0",
+  "stage": "14.5.2.3",
+  "generated_at": "2026-12-09T05:10:15.317923+00:00",
+  "prototype_dir": "/home/codespace/mcp-security-proxy/prototypes/stage14_5_2_3_offline_integration",
+  "results_dir": "/home/codespace/mcp-security-proxy/results/stage14_5_2_3_offline_integration",
+  "dev_cases_tested": 20,
+  "adaptive_ruleset_version": "218fbce45066f167",
+  "baseline_available": true,
+  "report": "/home/codespace/mcp-security-proxy/results/stage14_5_2_3_offline_integration/integration_test_report.json",
+  "completion_report": "/home/codespace/mcp-security-proxy/results/stage14_5_2_3_offline_integration/completion_report.json",
+  "test_report": "/home/codespace/mcp-security-proxy/results/stage14_5_2_3_offline_integration/test_report.json"
+}

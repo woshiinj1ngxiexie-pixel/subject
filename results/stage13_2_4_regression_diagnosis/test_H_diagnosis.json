@@ -1,0 +1,53 @@
+{
+  "test": "H",
+  "label": "ORIGINAL",
+  "proxy_path": "/home/codespace/mcp-security-proxy/proxy_stdio.py.bak.stage13_2_3_pre",
+  "proxy_pid": 46346,
+  "total_elapsed_s": 5.29,
+  "steps": [
+    {
+      "step": "launch_proxy",
+      "proxy_pid": 46346,
+      "elapsed": 0.001
+    },
+    {
+      "step": "read_document_1st",
+      "status": "ok",
+      "elapsed_ms": 280.5,
+      "error": null,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[內容已阻擋：HMAC 完整性驗證失敗 (缺少簽章 (_integrity))]"
+            }
+          ]
+        }
+      },
+      "response_has_result": true
+    },
+    {
+      "step": "wait_proxy_exit",
+      "proxy_returncode": null,
+      "reason": "timeout_forced_kill",
+      "wait_s": 5.005,
+      "proxy_still_alive": true
+    },
+    {
+      "step": "read_document_2nd",
+      "status": "broken_pipe",
+      "elapsed_ms": 0.0,
+      "error": "Connection lost",
+      "response": null,
+      "response_has_error": false
+    }
+  ],
+  "proxy_first_returncode": -9,
+  "proxy_killed_forced": true,
+  "second_request_failed": false,
+  "orphans_after_wait": [],
+  "conclusion": "First request got response before crash. Proxy did NOT exit naturally after crash (forced kill). Second request did NOT fail (unexpected)."
+}

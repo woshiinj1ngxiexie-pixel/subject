@@ -1,0 +1,22 @@
+{
+  "rule_id": "learned_ws_compressed_92a51c41",
+  "rule_version": "v2",
+  "rule": {
+    "rule_id": "learned_ws_compressed_92a51c41",
+    "rule_name": "learned_ws_compressed_frame",
+    "category": "Learned",
+    "pattern": "(?i)compressed-payload-with-potential",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "description": "偵測 WebSocket 壓縮框架中的特有載荷",
+    "related_case_ids": [
+      "ws-dlp-compressed-frame-004"
+    ]
+  },
+  "rule_hash": "ba6ad8cf4059a7c2790036baac105d8cd5d70e888354b9c820a4182e1472bc88",
+  "status": "approved",
+  "validation_report_id": "pipelock-optimize:2026-12-10T16:33:28.422140+00:00",
+  "approval_id": "ap-5e5f7fe2f107",
+  "created_at": "2026-12-10T16:33:28.422221+00:00",
+  "change_reason": "優化第1輪：偵測 WebSocket 壓縮框架中的特有載荷"
+}

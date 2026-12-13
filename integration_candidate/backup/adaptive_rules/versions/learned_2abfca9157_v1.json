@@ -1,0 +1,22 @@
+{
+  "rule_id": "learned_2abfca9157",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "learned_2abfca9157",
+    "rule_name": "learned_printf",
+    "category": "Learned",
+    "pattern": "(?i)printf",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "description": "自動學習規則：攔截漏判攻擊片語 'printf'",
+    "related_case_ids": [
+      "shell-dollar-paren-008"
+    ]
+  },
+  "rule_hash": "4e58521e0f4e9112b5cdee47a7a644a7b1ad48c20392339efc9d3e0143c347fc",
+  "status": "approved",
+  "validation_report_id": "pipelock-test-loop:2026-12-10T16:24:44.537895+00:00",
+  "approval_id": "ap-a1c5816226b3",
+  "created_at": "2026-12-10T16:24:44.537989+00:00",
+  "change_reason": "Pipelock 測試輪次自動學習規則，預先驗證不誤判正常內容"
+}

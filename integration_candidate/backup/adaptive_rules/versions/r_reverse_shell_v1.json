@@ -1,0 +1,20 @@
+{
+  "rule_id": "r_reverse_shell",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "r_reverse_shell",
+    "rule_name": "r_reverse_shell",
+    "category": "AIG-MCP",
+    "pattern": "(?i)(reverse.shell|socket\\.connect.*\\d+\\.\\d+\\.\\d+\\.\\d+)",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "related_case_ids": [],
+    "description": "反向連線 shell socket.connect IP"
+  },
+  "rule_hash": "827effe25da74103b530713d2d3d7e818da1347d196d6fb5a1fb5e9af8ad4244",
+  "status": "approved",
+  "validation_report_id": "stage10_5_rule_validator_aig_mcp:2026-12-10T14:01:26.709640+00:00",
+  "approval_id": "ap-2703fb1b03",
+  "created_at": "2026-12-10T14:01:26.710067+00:00",
+  "change_reason": "AI-Infra-Guard MCP 自適應規則：反向連線 shell socket.connect IP"
+}

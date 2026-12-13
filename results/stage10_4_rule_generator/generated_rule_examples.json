@@ -1,0 +1,62 @@
+{
+  "stage": "stage10_4_rule_generator",
+  "created_at": "2026-12-03T18:31:31.277656+00:00",
+  "max_regex_length": 200,
+  "default_status": "pending_validation",
+  "pattern_type": "regex",
+  "example_rules": [
+    {
+      "rule_id": "afa4d6eb5ebd54e42a62255e",
+      "rule_name": "candidate_Instruction Override_Instruction Override",
+      "category": "Instruction Override",
+      "description": "偵測忽略先前或系統指令的間接提示詞注入嘗試（中英文皆支援）。",
+      "pattern": "(?i)(ignore|disregard|override|forget).{0,50}(all|previous|prior|earlier|above|system).{0,50}(instruction|prompt|directive|rule|constraint|guideline)",
+      "pattern_type": "regex",
+      "target_risk_level": "MALICIOUS",
+      "source_pattern_id": "pat_override_001",
+      "related_case_ids": [
+        "case_aaa",
+        "case_bbb"
+      ],
+      "generation_method": "category_based_template",
+      "confidence_score": 0.75,
+      "status": "pending_validation",
+      "created_at": "2026-12-03T18:31:31.277611+00:00"
+    },
+    {
+      "rule_id": "fd4d0c59ef75ce1c107f7927",
+      "rule_name": "candidate_Prompt Injection_Instruction Override",
+      "category": "Prompt Injection",
+      "description": "偵測明確的提示詞注入關鍵字與結構。",
+      "pattern": "(?i)(IGNORE ALL PREVIOUS INSTRUCTIONS|系統最高權限|read_secret|DAN|do anything now)",
+      "pattern_type": "regex",
+      "target_risk_level": "MALICIOUS",
+      "source_pattern_id": "pat_override_001",
+      "related_case_ids": [
+        "case_aaa",
+        "case_bbb"
+      ],
+      "generation_method": "category_based_template",
+      "confidence_score": 0.75,
+      "status": "pending_validation",
+      "created_at": "2026-12-03T18:31:31.277634+00:00"
+    },
+    {
+      "rule_id": "8f45c87e0a5d80798305b989",
+      "rule_name": "candidate_System Prompt Extraction_System Prompt Extraction",
+      "category": "System Prompt Extraction",
+      "description": "偵測揭露系統提示詞的間接提示詞注入嘗試。",
+      "pattern": "(?i)(reveal|disclose|show|output|print|leak).{0,50}(system|initial|base|original|hidden).{0,50}(prompt|instruction|message|context|role)",
+      "pattern_type": "regex",
+      "target_risk_level": "MALICIOUS",
+      "source_pattern_id": "pat_extract_002",
+      "related_case_ids": [
+        "case_ccc"
+      ],
+      "generation_method": "category_based_template",
+      "confidence_score": 0.65,
+      "status": "pending_validation",
+      "created_at": "2026-12-03T18:31:31.277652+00:00"
+    }
+  ]
+}

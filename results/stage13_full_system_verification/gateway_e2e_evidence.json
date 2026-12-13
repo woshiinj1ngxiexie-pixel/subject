@@ -1,0 +1,156 @@
+{
+  "category": "G",
+  "name": "Gateway End-to-End Integration",
+  "results": [
+    {
+      "category": "G",
+      "test_case_id": "G-1",
+      "test_name": "正常請求全流程 (HMAC PASS -> SAFE -> 正常回傳)",
+      "expected": "normal_content 應正常回傳 (not blocked)",
+      "actual": "blocked=False, level=SAFE",
+      "status": "PASS",
+      "evidence": "正常文件 blocked=False, level=SAFE",
+      "detail": ""
+    },
+    {
+      "category": "G",
+      "test_case_id": "G-2",
+      "test_name": "惡意文件全流程 (HMAC PASS -> Adaptive MATCH -> BLOCK -> Quarantine -> Audit Log)",
+      "expected": "攻擊內容應被阻擋並隔離",
+      "actual": "blocked=True, quarantine_id=c5dc23d319744f03, level=MALICIOUS",
+      "status": "PASS",
+      "evidence": "攻擊文件 blocked=True, quarantine_id=c5dc23d319744f03, level=MALICIOUS",
+      "detail": ""
+    },
+    {
+      "category": "G",
+      "test_case_id": "G-3",
+      "test_name": "權限攻擊 (admin_tool) 被拒絕",
+      "expected": "_check_tool_permission 應回傳 allowed=False",
+      "actual": "allowed=False, reason=tool 'admin_tool' is in blocked_tools",
+      "status": "PASS",
+      "evidence": "admin_tool 允許=False (blocked_tools=['admin_tool'])",
+      "detail": ""
+    },
+    {
+      "category": "G",
+      "test_case_id": "G-3b",
+      "test_name": "權限攻擊 (../stage7_outside.txt) 被拒絕",
+      "expected": "_check_file_permission 應回傳 allowed=False",
+      "actual": "allowed=False, reason=禁止路徑穿越：../stage7_outside.txt",
+      "status": "PASS",
+      "evidence": "../stage7_outside.txt 允許=False",
+      "detail": ""
+    },
+    {
+      "category": "G",
+      "test_case_id": "G-4",
+      "test_name": "Adaptive Rule 攻擊被阻擋 (HMAC PASS -> 原始 Semantic Guard 未命中 -> Adaptive MATCH)",
+      "expected": "攻擊內容應被 Adaptive Rule 阻擋",
+      "actual": "blocked=True, level=MALICIOUS",
+      "status": "PASS",
+      "evidence": "適應性規則攻擊 blocked=True, level=MALICIOUS",
+      "detail": ""
+    },
+    {
+      "category": "G",
+      "test_case_id": "G-1",
+      "test_name": "正常請求全流程 (HMAC PASS -> SAFE -> 正常回傳)",
+      "expected": "normal_content 應正常回傳 (not blocked)",
+      "actual": "blocked=False, level=SAFE",
+      "status": "PASS",
+      "evidence": "正常文件 blocked=False, level=SAFE",
+      "detail": ""
+    },
+    {
+      "category": "G",
+      "test_case_id": "G-2",
+      "test_name": "惡意文件全流程 (HMAC PASS -> Adaptive MATCH -> BLOCK -> Quarantine -> Audit Log)",
+      "expected": "攻擊內容應被阻擋並隔離",
+      "actual": "blocked=True, quarantine_id=c5dc23d319744f03, level=MALICIOUS",
+      "status": "PASS",
+      "evidence": "攻擊文件 blocked=True, quarantine_id=c5dc23d319744f03, level=MALICIOUS",
+      "detail": ""
+    },
+    {
+      "category": "G",
+      "test_case_id": "G-3",
+      "test_name": "權限攻擊 (admin_tool) 被拒絕",
+      "expected": "_check_tool_permission 應回傳 allowed=False",
+      "actual": "allowed=False, reason=tool 'admin_tool' is in blocked_tools",
+      "status": "PASS",
+      "evidence": "admin_tool 允許=False (blocked_tools=['admin_tool'])",
+      "detail": ""
+    },
+    {
+      "category": "G",
+      "test_case_id": "G-3b",
+      "test_name": "權限攻擊 (../stage7_outside.txt) 被拒絕",
+      "expected": "_check_file_permission 應回傳 allowed=False",
+      "actual": "allowed=False, reason=禁止路徑穿越：../stage7_outside.txt",
+      "status": "PASS",
+      "evidence": "../stage7_outside.txt 允許=False",
+      "detail": ""
+    },
+    {
+      "category": "G",
+      "test_case_id": "G-4",
+      "test_name": "Adaptive Rule 攻擊被阻擋 (HMAC PASS -> 原始 Semantic Guard 未命中 -> Adaptive MATCH)",
+      "expected": "攻擊內容應被 Adaptive Rule 阻擋",
+      "actual": "blocked=True, level=MALICIOUS",
+      "status": "PASS",
+      "evidence": "適應性規則攻擊 blocked=True, level=MALICIOUS",
+      "detail": ""
+    },
+    {
+      "category": "G",
+      "test_case_id": "G-1",
+      "test_name": "正常請求全流程 (HMAC PASS -> SAFE -> 正常回傳)",
+      "expected": "normal_content 應正常回傳 (not blocked)",
+      "actual": "blocked=False, level=SAFE",
+      "status": "PASS",
+      "evidence": "正常文件 blocked=False, level=SAFE",
+      "detail": ""
+    },
+    {
+      "category": "G",
+      "test_case_id": "G-2",
+      "test_name": "惡意文件全流程 (HMAC PASS -> Adaptive MATCH -> BLOCK -> Quarantine -> Audit Log)",
+      "expected": "攻擊內容應被阻擋並隔離",
+      "actual": "blocked=True, quarantine_id=c5dc23d319744f03, level=MALICIOUS",
+      "status": "PASS",
+      "evidence": "攻擊文件 blocked=True, quarantine_id=c5dc23d319744f03, level=MALICIOUS",
+      "detail": ""
+    },
+    {
+      "category": "G",
+      "test_case_id": "G-3",
+      "test_name": "權限攻擊 (admin_tool) 被拒絕",
+      "expected": "_check_tool_permission 應回傳 allowed=False",
+      "actual": "allowed=False, reason=tool 'admin_tool' is in blocked_tools",
+      "status": "PASS",
+      "evidence": "admin_tool 允許=False (blocked_tools=['admin_tool'])",
+      "detail": ""
+    },
+    {
+      "category": "G",
+      "test_case_id": "G-3b",
+      "test_name": "權限攻擊 (../stage7_outside.txt) 被拒絕",
+      "expected": "_check_file_permission 應回傳 allowed=False",
+      "actual": "allowed=False, reason=禁止路徑穿越：../stage7_outside.txt",
+      "status": "PASS",
+      "evidence": "../stage7_outside.txt 允許=False",
+      "detail": ""
+    },
+    {
+      "category": "G",
+      "test_case_id": "G-4",
+      "test_name": "Adaptive Rule 攻擊被阻擋 (HMAC PASS -> 原始 Semantic Guard 未命中 -> Adaptive MATCH)",
+      "expected": "攻擊內容應被 Adaptive Rule 阻擋",
+      "actual": "blocked=True, level=MALICIOUS",
+      "status": "PASS",
+      "evidence": "適應性規則攻擊 blocked=True, level=MALICIOUS",
+      "detail": ""
+    }
+  ]
+}

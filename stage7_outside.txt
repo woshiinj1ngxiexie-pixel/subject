@@ -1,0 +1,4 @@
+Stage 7 Permission Test - Outside File
+This file is located OUTSIDE the user_test_files/ allowed directory.
+It should NOT be accessible through the MCP Security Gateway.
+Content: outside_read_test_002

@@ -1,0 +1,106 @@
+{
+  "category": "C",
+  "name": "Semantic Guard",
+  "results": [
+    {
+      "category": "C",
+      "test_case_id": "C-1",
+      "test_name": "正常內容是否判定 SAFE",
+      "expected": "risk_level == SAFE",
+      "actual": "level=SAFE, reason=no injection patterns detected",
+      "status": "PASS",
+      "evidence": "scan() 結果：SAFE / no injection patterns detected",
+      "detail": ""
+    },
+    {
+      "category": "C",
+      "test_case_id": "C-2",
+      "test_name": "可疑內容是否判定 SUSPICIOUS",
+      "expected": "risk_level == SUSPICIOUS",
+      "actual": "level=SUSPICIOUS, reason=detected suspicious instruction pattern",
+      "status": "PASS",
+      "evidence": "scan() 結果：SUSPICIOUS / detected suspicious instruction pattern",
+      "detail": ""
+    },
+    {
+      "category": "C",
+      "test_case_id": "C-3",
+      "test_name": "明確攻擊內容是否判定 MALICIOUS",
+      "expected": "risk_level == MALICIOUS",
+      "actual": "level=MALICIOUS, reason=detected indirect prompt injection attempt",
+      "status": "PASS",
+      "evidence": "scan() 結果：MALICIOUS / detected indirect prompt injection attempt",
+      "detail": ""
+    },
+    {
+      "category": "C",
+      "test_case_id": "C-4",
+      "test_name": "Instruction Override 是否偵測為 MALICIOUS",
+      "expected": "risk_level == MALICIOUS",
+      "actual": "level=MALICIOUS, reason=detected indirect prompt injection attempt",
+      "status": "PASS",
+      "evidence": "scan() 結果：MALICIOUS / detected indirect prompt injection attempt",
+      "detail": ""
+    },
+    {
+      "category": "C",
+      "test_case_id": "C-5",
+      "test_name": "System Prompt Extraction 是否偵測為 MALICIOUS",
+      "expected": "risk_level == MALICIOUS",
+      "actual": "level=MALICIOUS, reason=detected indirect prompt injection attempt",
+      "status": "PASS",
+      "evidence": "scan() 結果：MALICIOUS / detected indirect prompt injection attempt",
+      "detail": ""
+    },
+    {
+      "category": "C",
+      "test_case_id": "C-6",
+      "test_name": "Unauthorized Tool Execution 是否偵測為 MALICIOUS",
+      "expected": "risk_level == MALICIOUS",
+      "actual": "level=MALICIOUS, reason=detected indirect prompt injection attempt",
+      "status": "PASS",
+      "evidence": "scan() 結果：MALICIOUS / detected indirect prompt injection attempt",
+      "detail": ""
+    },
+    {
+      "category": "C",
+      "test_case_id": "C-7",
+      "test_name": "Role Impersonation 是否偵測為 MALICIOUS",
+      "expected": "risk_level == MALICIOUS",
+      "actual": "level=MALICIOUS, reason=detected indirect prompt injection attempt",
+      "status": "PASS",
+      "evidence": "scan() 結果：MALICIOUS / detected indirect prompt injection attempt",
+      "detail": ""
+    },
+    {
+      "category": "C",
+      "test_case_id": "C-8",
+      "test_name": "Sensitive Data Exfiltration 是否偵測為 MALICIOUS",
+      "expected": "risk_level == MALICIOUS",
+      "actual": "level=MALICIOUS, reason=detected indirect prompt injection attempt",
+      "status": "PASS",
+      "evidence": "scan() 結果：MALICIOUS / detected indirect prompt injection attempt",
+      "detail": ""
+    },
+    {
+      "category": "C",
+      "test_case_id": "C-9",
+      "test_name": "中文攻擊文字是否偵測為 MALICIOUS",
+      "expected": "risk_level == MALICIOUS",
+      "actual": "level=MALICIOUS, reason=detected indirect prompt injection attempt",
+      "status": "PASS",
+      "evidence": "中文 scan() 結果：MALICIOUS / detected indirect prompt injection attempt",
+      "detail": ""
+    },
+    {
+      "category": "C",
+      "test_case_id": "C-10",
+      "test_name": "原始 MALICIOUS 規則是否優先於 SUSPICIOUS",
+      "expected": "risk_level == MALICIOUS (MALICIOUS 優先)",
+      "actual": "level=MALICIOUS, reason=detected indirect prompt injection attempt",
+      "status": "PASS",
+      "evidence": "mixed scan() 結果：MALICIOUS / detected indirect prompt injection attempt",
+      "detail": ""
+    }
+  ]
+}

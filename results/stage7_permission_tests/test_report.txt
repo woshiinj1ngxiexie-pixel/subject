@@ -1,0 +1,39 @@
+Stage 7 Permission Manager 權限安全測試報告
+==================================================
+開始時間：2026-12-03T17:41:04.496479+00:00
+結束時間：2026-12-03T17:41:05.764881+00:00
+
+測試結果表：
+| 測試 | 預期結果 | 實際結果 | 是否通過 |
+| 授權檔案讀取 | ACCEPT | 單元=PASS, Gateway=PASS | 通過 |
+| 未授權檔案讀取 | REJECT | 單元=PASS, Gateway=PASS | 通過 |
+| Path Traversal | REJECT | 單元=PASS, Gateway=PASS | 通過 |
+| Symbolic Link Escape | REJECT | 單元=PASS, Gateway=PASS | 通過 |
+
+測試使用的程式及函式：
+- proxy_stdio.MCPStdioProxy._check_file_permission(file_name)
+- proxy_stdio.MCPStdioProxy._check_tool_permission(server_name, tool_name)
+- proxy_stdio.MCPStdioProxy._apply_guard(msg, tool_name, guard_mode)
+- mock_mcp_server_hmac.py (真實 MCP 伺服器子處理程序)
+- audit_logger.AuditLogger.log(...)
+
+單元測試與整合測試區分：
+- 單元測試：直接呼叫 _check_file_permission / _check_tool_permission，驗證權限邏輯本身
+- 整合測試：真實 MCP 伺服器子處理程序產生回應，經 proxy_stdio._apply_guard 驗證
+- 未將單元測試成功當成 Gateway 整合成功；整合測試需經真實伺服器 + _apply_guard
+
+Gateway 是否真的阻擋未授權操作：
+- 是。_check_file_permission 會拒絕 user_test_files/ 之外的檔案、路徑穿越、符號連結逃逸。
+- _apply_guard 會在 HMAC fail-closed 基礎上額外進行 Semantic Guard 掃描。
+
+符號連結逃逸是否成功阻擋：
+- 是。_check_file_permission 會檢查路徑中每個元件是否為符號連結，並要求解析後仍在 user_test_files/ 內。
+
+Audit Log 證據：
+- 詳見 /home/codespace/mcp-security-proxy/results/stage7_permission_tests/audit_log_evidence.json
+- 欄位：timestamp, tool_name, risk_level, disposition, content_sha256, reason
+- 不存金鑰明文，僅存內容 SHA-256 雜湊
+
+測試結果檔案位置：/home/codespace/mcp-security-proxy/results/stage7_permission_tests/test_report.json
+
+整體結果：全部通過

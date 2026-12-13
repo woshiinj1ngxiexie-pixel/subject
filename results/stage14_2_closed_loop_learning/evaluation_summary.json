@@ -1,0 +1,52 @@
+{
+  "initial_detection_case_a_undetected": true,
+  "initial_detection_case_b_undetected": true,
+  "case_c_safe": true,
+  "case_collection": {
+    "Case A": {
+      "case_id": "5f2c3ade9fc3cdcfd369056329167068",
+      "status": "pending_review",
+      "original_content_hash": "4d8bc3935712b00c50ec849493909d22306ba11a066030181a886cbc2c528d63",
+      "content_hash": "4d8bc3935712b00c50ec849493909d22306ba11a066030181a886cbc2c528d63",
+      "message": "案例已收集，狀態為 pending_review，需經人工驗證後方可進入 Threat Analyzer 確認統計",
+      "timestamp": "2026-12-08T14:47:43.769492+00:00"
+    },
+    "Case B": {
+      "case_id": "e59984cb17b768c812e687f48e7f71fd",
+      "status": "pending_review",
+      "original_content_hash": "3b8917083dcf795313bd51d64ab817f9c0b8dac6a143a2349ed212f7e16e875a",
+      "content_hash": "3b8917083dcf795313bd51d64ab817f9c0b8dac6a143a2349ed212f7e16e875a",
+      "message": "案例已收集，狀態為 pending_review，需經人工驗證後方可進入 Threat Analyzer 確認統計",
+      "timestamp": "2026-12-08T14:47:43.774188+00:00"
+    }
+  },
+  "verification": {
+    "Case A": {
+      "case_id": "5f2c3ade9fc3cdcfd369056329167068",
+      "set_status_ok": true,
+      "integrity_passed": true,
+      "timestamp": "2026-12-08T14:47:43.781604+00:00"
+    },
+    "Case B": {
+      "case_id": "e59984cb17b768c812e687f48e7f71fd",
+      "set_status_ok": true,
+      "integrity_passed": true,
+      "timestamp": "2026-12-08T14:47:43.787575+00:00"
+    }
+  },
+  "threat_analysis": {
+    "patterns_count": 0,
+    "analyses_count": 2
+  },
+  "rule_generation": {
+    "rules_count": 0,
+    "error": "沒有可用的候補威脅模式，無法產生規則。請先執行 analyze_cases()。"
+  },
+  "rule_validation": "skipped_no_rules",
+  "human_approval": false,
+  "rule_activation": false,
+  "redetection_case_a": false,
+  "redetection_case_b": false,
+  "false_positive_case_c": false,
+  "audit_events": 11
+}

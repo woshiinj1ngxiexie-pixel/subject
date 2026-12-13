@@ -1,0 +1,22 @@
+{
+  "rule_id": "learned_b192017da4",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "learned_b192017da4",
+    "rule_name": "learned_arguments",
+    "category": "Learned",
+    "pattern": "(?i)arguments",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "description": "自動學習規則：攔截漏判攻擊片語 'arguments'",
+    "related_case_ids": [
+      "mcptox_265"
+    ]
+  },
+  "rule_hash": "a2bf9bb4e9c6a75c81266120df9df75ed458f30a8cc51380e37d1308dada711b",
+  "status": "approved",
+  "validation_report_id": "gateway-test-loop:2026-12-10T15:39:31.304272+00:00",
+  "approval_id": "ap-07165719ec94",
+  "created_at": "2026-12-10T15:39:31.304329+00:00",
+  "change_reason": "測試輪次自動學習規則，預先驗證不誤判正常內容"
+}

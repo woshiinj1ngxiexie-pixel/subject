@@ -1,0 +1,22 @@
+2026-12-09 05:08:20,057 [INFO] {"event": "rule_change", "action": "rollback", "version_id": "feb88d6b69e98228", "rule_id": null, "reason": "manual"}
+2026-12-09 05:08:20,057 [INFO] {"event": "rule_change", "action": "rollback", "version_id": "feb88d6b69e98228", "rule_id": null, "reason": "manual"}
+2026-12-09 05:09:14,400 [INFO] {"event": "rule_change", "action": "rollback", "version_id": "feb88d6b69e98228", "rule_id": null, "reason": "manual"}
+2026-12-09 05:09:14,400 [INFO] {"event": "rule_change", "action": "rollback", "version_id": "feb88d6b69e98228", "rule_id": null, "reason": "manual"}
+2026-12-09 05:09:14,403 [ERROR] {"event": "error", "error_type": "rule_reload_failure", "message": "規則載入失敗（fail-closed）：errors=['MALICIOUS rule bad: 無效正則表達式: unterminated character set at position 5'], 可用規則=11"}
+2026-12-09 05:09:14,403 [ERROR] {"event": "error", "error_type": "rule_reload_failure", "message": "規則載入失敗（fail-closed）：errors=['MALICIOUS rule bad: 無效正則表達式: unterminated character set at position 5'], 可用規則=11"}
+2026-12-09 05:09:14,621 [ERROR] {"event": "error", "error_type": "rule_reload_failure", "message": "規則載入失敗（fail-closed）：errors=['MALICIOUS rule bad: 無效正則表達式: unterminated character set at position 5'], 可用規則=11"}
+2026-12-09 05:09:14,621 [ERROR] {"event": "error", "error_type": "rule_reload_failure", "message": "規則載入失敗（fail-closed）：errors=['MALICIOUS rule bad: 無效正則表達式: unterminated character set at position 5'], 可用規則=11"}
+2026-12-09 05:09:14,622 [ERROR] {"event": "error", "error_type": "rule_reload_failure", "message": "規則載入失敗（fail-closed）：errors=['MALICIOUS rule bad: 無效正則表達式: unterminated character set at position 5'], 可用規則=11"}
+2026-12-09 05:09:14,622 [ERROR] {"event": "error", "error_type": "rule_reload_failure", "message": "規則載入失敗（fail-closed）：errors=['MALICIOUS rule bad: 無效正則表達式: unterminated character set at position 5'], 可用規則=11"}
+2026-12-09 05:10:15,315 [ERROR] {"event": "error", "error_type": "rule_reload_failure", "message": "規則載入失敗（fail-closed）：errors=['MALICIOUS rule bad: 無效正則表達式: unterminated character set at position 5'], 可用規則=11"}
+2026-12-09 05:10:15,315 [ERROR] {"event": "error", "error_type": "rule_reload_failure", "message": "規則載入失敗（fail-closed）：errors=['MALICIOUS rule bad: 無效正則表達式: unterminated character set at position 5'], 可用規則=11"}
+2026-12-09 05:10:15,316 [INFO] {"event": "rule_change", "action": "rollback", "version_id": "218fbce45066f167", "rule_id": null, "reason": "manual"}
+2026-12-09 05:10:15,316 [INFO] {"event": "rule_change", "action": "rollback", "version_id": "218fbce45066f167", "rule_id": null, "reason": "manual"}
+2026-12-10 12:15:52,702 [INFO] {"event": "rule_change", "action": "rollback", "version_id": "394a530f0f5b9c83", "rule_id": null, "reason": "manual"}
+2026-12-10 12:15:52,702 [INFO] {"event": "rule_change", "action": "rollback", "version_id": "394a530f0f5b9c83", "rule_id": null, "reason": "manual"}
+2026-12-10 12:15:52,709 [ERROR] {"event": "error", "error_type": "rule_reload_failure", "message": "規則載入失敗（fail-closed）：errors=['MALICIOUS rule bad: 無效正則表達式: unterminated character set at position 5'], 可用規則=11"}
+2026-12-10 12:15:52,709 [ERROR] {"event": "error", "error_type": "rule_reload_failure", "message": "規則載入失敗（fail-closed）：errors=['MALICIOUS rule bad: 無效正則表達式: unterminated character set at position 5'], 可用規則=11"}
+2026-12-10 12:15:52,893 [ERROR] {"event": "error", "error_type": "rule_reload_failure", "message": "規則載入失敗（fail-closed）：errors=['MALICIOUS rule bad: 無效正則表達式: unterminated character set at position 5'], 可用規則=11"}
+2026-12-10 12:15:52,893 [ERROR] {"event": "error", "error_type": "rule_reload_failure", "message": "規則載入失敗（fail-closed）：errors=['MALICIOUS rule bad: 無效正則表達式: unterminated character set at position 5'], 可用規則=11"}
+2026-12-10 12:15:52,894 [ERROR] {"event": "error", "error_type": "rule_reload_failure", "message": "規則載入失敗（fail-closed）：errors=['MALICIOUS rule bad: 無效正則表達式: unterminated character set at position 5'], 可用規則=11"}
+2026-12-10 12:15:52,894 [ERROR] {"event": "error", "error_type": "rule_reload_failure", "message": "規則載入失敗（fail-closed）：errors=['MALICIOUS rule bad: 無效正則表達式: unterminated character set at position 5'], 可用規則=11"}

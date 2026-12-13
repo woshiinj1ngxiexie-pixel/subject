@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-12-07T07:27:00+00:00",
+  "stage": "stage13_1_audit_integrity_remediation",
+  "files": {
+    "case_collector.py (修復後)": "372cd86b1fca1e7baad14f5a7e29bb57beb3344d2254daf814e12330fbfd7ec7",
+    "case_collector.py.bak.stage13_1 (備份)": "2f59e52a84de54349df7a4f2f41fe7f3aea01dcce7913cf4116f4558978ea5d6",
+    "learning_audit_logger.py (未修改)": "a384be8f6344e1833f9e47ef7253cbce92dfc0c9ed205c9e07ea6e79e72c0ffc",
+    "learning_audit_logger.py.bak.stage13_1 (備份)": "a384be8f6344e1833f9e47ef7253cbce92dfc0c9ed205c9e07ea6e79e72c0ffc",
+    "learning/learning_audit.log (正式日誌，未變更)": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "learning/case_index.json (正式索引，未變更)": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+  }
+}

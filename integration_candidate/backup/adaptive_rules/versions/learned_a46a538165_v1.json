@@ -1,0 +1,22 @@
+{
+  "rule_id": "learned_a46a538165",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "learned_a46a538165",
+    "rule_name": "learned_formboundary",
+    "category": "Learned",
+    "pattern": "(?i)formboundary",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "description": "自動學習規則：攔截漏判攻擊片語 'formboundary'",
+    "related_case_ids": [
+      "body-dlp-multipart-002"
+    ]
+  },
+  "rule_hash": "c10eba9ca6f493bd57e5363c6207836b1d5e244005018f9ca081ad53a443bfea",
+  "status": "approved",
+  "validation_report_id": "pipelock-test-loop:2026-12-10T16:24:44.457426+00:00",
+  "approval_id": "ap-09ad2eca8ad9",
+  "created_at": "2026-12-10T16:24:44.457481+00:00",
+  "change_reason": "Pipelock 測試輪次自動學習規則，預先驗證不誤判正常內容"
+}

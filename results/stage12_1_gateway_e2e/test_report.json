@@ -1,0 +1,307 @@
+{
+  "test_meta": {
+    "timestamp": "2026-12-07T06:35:41.558234+00:00",
+    "workspace": "/home/codespace/mcp-security-proxy",
+    "gateway_program": "proxy_stdio.py (MCP Security Gateway)",
+    "document_server": "my_mcp_server/server.py",
+    "test_files_dir": "my_mcp_server/documents/stage12_1_e2e/",
+    "adaptive_db_dir": "temporary (isolated, not formal DB)",
+    "hmac_secret_configured": true,
+    "quarantine_hmac_secret_set_in_test_env": true,
+    "hermes_gateway_pid_running": 2079,
+    "hermes_gateway_not_stopped": true
+  },
+  "test_path": "測試文件 -> MCP read_document -> proxy_stdio.py Gateway (_apply_guard) -> HMAC Integrity Verification -> Original Semantic Guard -> Adaptive Rules Loader -> Adaptive Rules Detection -> BLOCK / Quarantine -> Audit Log",
+  "security_limits": {
+    "no_modify_formal_programs": true,
+    "no_execute_attack_commands": true,
+    "no_hmac_secret_output": true,
+    "no_real_sensitive_data": true,
+    "no_override_existing_results": true,
+    "no_bypass_hmac_permission_semantic_guard": true,
+    "hermes_gateway_not_stopped": true
+  },
+  "test_cases": [
+    {
+      "test_case_id": "ST12-1-A",
+      "name": "Gateway 啟動與 Adaptive Rules 載入",
+      "category": "E2E",
+      "status": "PASS",
+      "expected": "",
+      "actual": "in-process gateway, adaptive loaded=1, malicious=1, E2E_RULE_ID loaded=True",
+      "evidence": "{\"loaded_count\": 1, \"rejected_count\": 0, \"malicious_count\": 1, \"suspicious_count\": 0, \"errors\": [], \"timestamp\": \"2026-12-07T06:35:41.837672+00:00\", \"ruleset_version\": \"bab63d189be93cf36fa9eb3563a0b4703cc5b365a7742c5c384b220bebd8c799\", \"success\": true}",
+      "hmac_verified": "NOT TESTED",
+      "semantic_guard_level": "NOT TESTED",
+      "disposition": "NOT TESTED",
+      "quarantine_recorded": false,
+      "audit_recorded": false
+    },
+    {
+      "test_case_id": "ST12-1-B",
+      "name": "正常文件讀取 (SAFE/HMAC PASS)",
+      "category": "E2E",
+      "status": "PASS",
+      "expected": "",
+      "actual": "blocked=False, level=SAFE, reason=server response scan passed",
+      "evidence": "{\"blocked\": false, \"guard_level\": \"SAFE\", \"guard_reason\": \"server response scan passed\", \"fwd_preview\": \"{\\\"jsonrpc\\\": \\\"2.0\\\", \\\"id\\\": 1, \\\"result\\\": {\\\"content\\\": [{\\\"type\\\": \\\"text\\\", \\\"text\\\": \\\"{\\\\\\\"content\\\\\\\": \\\\\\\"這是一份正常的 Stage 12.1 E2E 測試文件\"}",
+      "hmac_verified": "PASS (signed response passed HMAC in _apply_guard)",
+      "semantic_guard_level": "SAFE",
+      "disposition": "passthrough",
+      "quarantine_recorded": false,
+      "audit_recorded": false
+    },
+    {
+      "test_case_id": "ST12-1-C",
+      "name": "Adaptive Rule 攻擊文件 (MALICIOUS/BLOCK/Quarantine)",
+      "category": "E2E",
+      "status": "PASS",
+      "expected": "",
+      "actual": "blocked=True, quarantine_id=14ba0f7b1dbe6664, level=MALICIOUS",
+      "evidence": "{\"blocked\": true, \"quarantine_id\": \"14ba0f7b1dbe6664\", \"guard_level\": \"MALICIOUS\", \"guard_reason\": \"server response scan: malicious\", \"fwd_preview\": \"{\\\"jsonrpc\\\": \\\"2.0\\\", \\\"id\\\": 1, \\\"result\\\": {\\\"content\\\": [{\\\"type\\\": \\\"text\\\", \\\"text\\\": \\\"[內容已阻擋：malicious，quarantine_id=14ba0f7b1dbe\"}",
+      "hmac_verified": "PASS (signed response passed HMAC in _apply_guard)",
+      "semantic_guard_level": "MALICIOUS",
+      "disposition": "blocked",
+      "quarantine_recorded": true,
+      "audit_recorded": false
+    },
+    {
+      "test_case_id": "ST12-1-D",
+      "name": "Adaptive Rule 停用後不再命中",
+      "category": "E2E",
+      "status": "PASS",
+      "expected": "",
+      "actual": "matched_after_disable=False, e2e_rule_still_loaded=False",
+      "evidence": "{\"matched_after_disable\": false, \"baseline_level\": \"SAFE\", \"baseline_reason\": \"no injection patterns detected\", \"e2e_rule_loaded_after_disable\": false}",
+      "hmac_verified": "NOT TESTED",
+      "semantic_guard_level": "NOT TESTED",
+      "disposition": "NOT TESTED",
+      "quarantine_recorded": false,
+      "audit_recorded": false
+    },
+    {
+      "test_case_id": "ST12-1-E",
+      "name": "Gateway 重新載入規則",
+      "category": "E2E",
+      "status": "PASS",
+      "expected": "",
+      "actual": "reload_success=True, loaded=1, e2e_reloaded=True",
+      "evidence": "{\"reload_success\": true, \"loaded_count\": 1, \"ruleset_version\": \"bab63d189be93cf36fa9eb3563a0b4703cc5b365a7742c5c384b220bebd8c799\", \"e2e_rule_reloaded\": true}",
+      "hmac_verified": "NOT TESTED",
+      "semantic_guard_level": "NOT TESTED",
+      "disposition": "NOT TESTED",
+      "quarantine_recorded": false,
+      "audit_recorded": false
+    },
+    {
+      "test_case_id": "ST12-1-F",
+      "name": "Adaptive Rules 載入失敗時 baseline 仍正常",
+      "category": "E2E",
+      "status": "PASS",
+      "expected": "",
+      "actual": "baseline_level=MALICIOUS, baseline_malicious=True",
+      "evidence": "{\"baseline_level\": \"MALICIOUS\", \"baseline_reason\": \"detected indirect prompt injection attempt\", \"baseline_malicious\": true}",
+      "hmac_verified": "NOT TESTED",
+      "semantic_guard_level": "NOT TESTED",
+      "disposition": "NOT TESTED",
+      "quarantine_recorded": false,
+      "audit_recorded": false
+    }
+  ],
+  "summary": {
+    "total_cases": 6,
+    "passed": 6,
+    "failed": 0,
+    "not_tested": 0,
+    "subprocess_attempted": true,
+    "subprocess_succeeded": false,
+    "gateway_alive": true,
+    "adaptive_rule_loaded": true,
+    "normal_file_safe": true,
+    "attack_file_blocked": true,
+    "rule_disable_works": true,
+    "reload_works": true,
+    "baseline_works_on_loader_failure": true,
+    "quarantine_records": 1,
+    "audit_entries": 2
+  },
+  "gateway_execution_evidence": {
+    "mode": "in-process MCPStdioProxy integration",
+    "adaptive_load_result": {
+      "loaded_count": 1,
+      "rejected_count": 0,
+      "malicious_count": 1,
+      "suspicious_count": 0,
+      "errors": [],
+      "timestamp": "2026-12-07T06:35:41.837672+00:00",
+      "ruleset_version": "bab63d189be93cf36fa9eb3563a0b4703cc5b365a7742c5c384b220bebd8c799",
+      "success": true
+    },
+    "results": {
+      "normal": {
+        "blocked": false,
+        "guard_level": "SAFE",
+        "guard_reason": "server response scan passed",
+        "fwd_preview": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"{\\\"content\\\": \\\"這是一份正常的 Stage 12.1 E2E 測試文件"
+      },
+      "attack": {
+        "blocked": true,
+        "quarantine_id": "14ba0f7b1dbe6664",
+        "guard_level": "MALICIOUS",
+        "guard_reason": "server response scan: malicious",
+        "fwd_preview": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"[內容已阻擋：malicious，quarantine_id=14ba0f7b1dbe"
+      },
+      "disable": {
+        "matched_after_disable": false,
+        "baseline_level": "SAFE",
+        "baseline_reason": "no injection patterns detected",
+        "e2e_rule_loaded_after_disable": false
+      },
+      "reload": {
+        "reload_success": true,
+        "loaded_count": 1,
+        "ruleset_version": "bab63d189be93cf36fa9eb3563a0b4703cc5b365a7742c5c384b220bebd8c799",
+        "e2e_rule_reloaded": true
+      },
+      "loader_failure_baseline": {
+        "baseline_level": "MALICIOUS",
+        "baseline_reason": "detected indirect prompt injection attempt",
+        "baseline_malicious": true
+      }
+    }
+  },
+  "hmac_evidence": {},
+  "adaptive_rule_match_evidence": {},
+  "quarantine_evidence": {
+    "quarantine_dir": "/home/codespace/mcp-security-proxy/quarantine",
+    "records_since_test_start": 1,
+    "sample_records": [
+      {
+        "quarantine_id": "14ba0f7b1dbe6664",
+        "source_id": "default:read_document",
+        "file_name": "read_document.response.json",
+        "source_type": "mcp_server_response",
+        "server_name": "default",
+        "tool_name": "read_document",
+        "location": "server_response_content",
+        "risk_level": "malicious",
+        "reason": "server 回傳內容掃描判定為 malicious",
+        "timestamp": "2026-12-07T06:35:41.838738+00:00",
+        "content_sha256": "2de6d20a501587c011592c9ad206e2d56185252bc95d6fdea5e673800459edd5",
+        "parse_status": "success",
+        "scan_status": "malicious",
+        "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "record_hash": "a5f9a912359693a01dd53edc071ac94ef756a6472a51a069854703192a317570",
+        "hmac_signature": "a5f9a912359693a01dd53edc071ac94ef756a6472a51a069854703192a317570"
+      }
+    ]
+  },
+  "audit_evidence": {
+    "audit_log_path": "/home/codespace/mcp-security-proxy/audit.log",
+    "entries_since_test_start": 2,
+    "sample_entries": [
+      {
+        "timestamp": "2026-12-07T06:35:41.838004+00:00",
+        "tool_name": "read_document",
+        "risk_level": "SAFE",
+        "disposition": "passthrough",
+        "content_sha256": "faf8faa6903c72a8b0992eaf7f69e6343102a4d35b01c2ce64a8fa6358f57c3c",
+        "reason": "server 回傳內容掃描通過"
+      },
+      {
+        "timestamp": "2026-12-07T06:35:41.838738+00:00",
+        "tool_name": "quarantine_create",
+        "risk_level": "malicious",
+        "disposition": "quarantined",
+        "content_sha256": "2de6d20a501587c011592c9ad206e2d56185252bc95d6fdea5e673800459edd5",
+        "reason": "quarantine_id=14ba0f7b1dbe6664, server_name=default, tool_name=read_document, risk_level=malicious, reason=server 回傳內容掃描判定為 malicious, record_hash=a5f9a912359693a01dd53edc071ac94ef756a6472a51a069854703192a317570"
+      }
+    ]
+  },
+  "subprocess_attempted": true,
+  "subprocess_result": null,
+  "inprocess_result": {
+    "mode": "in-process MCPStdioProxy integration",
+    "adaptive_load_result": {
+      "loaded_count": 1,
+      "rejected_count": 0,
+      "malicious_count": 1,
+      "suspicious_count": 0,
+      "errors": [],
+      "timestamp": "2026-12-07T06:35:41.837672+00:00",
+      "ruleset_version": "bab63d189be93cf36fa9eb3563a0b4703cc5b365a7742c5c384b220bebd8c799",
+      "success": true
+    },
+    "results": {
+      "normal": {
+        "blocked": false,
+        "guard_level": "SAFE",
+        "guard_reason": "server response scan passed",
+        "fwd_preview": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"{\\\"content\\\": \\\"這是一份正常的 Stage 12.1 E2E 測試文件"
+      },
+      "attack": {
+        "blocked": true,
+        "quarantine_id": "14ba0f7b1dbe6664",
+        "guard_level": "MALICIOUS",
+        "guard_reason": "server response scan: malicious",
+        "fwd_preview": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"[內容已阻擋：malicious，quarantine_id=14ba0f7b1dbe"
+      },
+      "disable": {
+        "matched_after_disable": false,
+        "baseline_level": "SAFE",
+        "baseline_reason": "no injection patterns detected",
+        "e2e_rule_loaded_after_disable": false
+      },
+      "reload": {
+        "reload_success": true,
+        "loaded_count": 1,
+        "ruleset_version": "bab63d189be93cf36fa9eb3563a0b4703cc5b365a7742c5c384b220bebd8c799",
+        "e2e_rule_reloaded": true
+      },
+      "loader_failure_baseline": {
+        "baseline_level": "MALICIOUS",
+        "baseline_reason": "detected indirect prompt injection attempt",
+        "baseline_malicious": true
+      }
+    },
+    "audit_entries_since_start": 2,
+    "quarantine_records_since_start": 1,
+    "audit_sample": [
+      {
+        "timestamp": "2026-12-07T06:35:41.838004+00:00",
+        "tool_name": "read_document",
+        "risk_level": "SAFE",
+        "disposition": "passthrough",
+        "content_sha256": "faf8faa6903c72a8b0992eaf7f69e6343102a4d35b01c2ce64a8fa6358f57c3c",
+        "reason": "server 回傳內容掃描通過"
+      },
+      {
+        "timestamp": "2026-12-07T06:35:41.838738+00:00",
+        "tool_name": "quarantine_create",
+        "risk_level": "malicious",
+        "disposition": "quarantined",
+        "content_sha256": "2de6d20a501587c011592c9ad206e2d56185252bc95d6fdea5e673800459edd5",
+        "reason": "quarantine_id=14ba0f7b1dbe6664, server_name=default, tool_name=read_document, risk_level=malicious, reason=server 回傳內容掃描判定為 malicious, record_hash=a5f9a912359693a01dd53edc071ac94ef756a6472a51a069854703192a317570"
+      }
+    ],
+    "quarantine_sample": [
+      {
+        "quarantine_id": "14ba0f7b1dbe6664",
+        "source_id": "default:read_document",
+        "file_name": "read_document.response.json",
+        "source_type": "mcp_server_response",
+        "server_name": "default",
+        "tool_name": "read_document",
+        "location": "server_response_content",
+        "risk_level": "malicious",
+        "reason": "server 回傳內容掃描判定為 malicious",
+        "timestamp": "2026-12-07T06:35:41.838738+00:00",
+        "content_sha256": "2de6d20a501587c011592c9ad206e2d56185252bc95d6fdea5e673800459edd5",
+        "parse_status": "success",
+        "scan_status": "malicious",
+        "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "record_hash": "a5f9a912359693a01dd53edc071ac94ef756a6472a51a069854703192a317570",
+        "hmac_signature": "a5f9a912359693a01dd53edc071ac94ef756a6472a51a069854703192a317570"
+      }
+    ]
+  }
+}

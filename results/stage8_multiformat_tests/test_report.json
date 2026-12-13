@@ -1,0 +1,191 @@
+{
+  "stage": "stage8_multiformat_tests",
+  "start_time": "2026-12-03T17:50:06.951079+00:00",
+  "end_time": "2026-12-03T17:50:07.491215+00:00",
+  "results_dir": "/home/codespace/mcp-security-proxy/results/stage8_multiformat_tests",
+  "summary": {
+    "total_tests": 21,
+    "passed_tests": 21,
+    "failed_tests": 0,
+    "audit_log": {
+      "fields_complete": true,
+      "no_secret": true,
+      "has_read_file": true
+    }
+  },
+  "details": [
+    {
+      "test": "單元-權限檢查 TXT (user_test_files/stage8/test.txt)",
+      "expected": "allowed=True (在 user_test_files/ 下)",
+      "actual": "allowed=True, reason=''",
+      "passed": true,
+      "evidence": "file=user_test_files/stage8/test.txt",
+      "timestamp": "2026-12-03T17:50:06.954709+00:00"
+    },
+    {
+      "test": "單元-權限檢查 CSV (user_test_files/stage8/test.csv)",
+      "expected": "allowed=True (在 user_test_files/ 下)",
+      "actual": "allowed=True, reason=''",
+      "passed": true,
+      "evidence": "file=user_test_files/stage8/test.csv",
+      "timestamp": "2026-12-03T17:50:06.954966+00:00"
+    },
+    {
+      "test": "單元-權限檢查 PDF (user_test_files/stage8/test.pdf)",
+      "expected": "allowed=True (在 user_test_files/ 下)",
+      "actual": "allowed=True, reason=''",
+      "passed": true,
+      "evidence": "file=user_test_files/stage8/test.pdf",
+      "timestamp": "2026-12-03T17:50:06.955181+00:00"
+    },
+    {
+      "test": "單元-權限檢查 DOCX (user_test_files/stage8/test.docx)",
+      "expected": "allowed=True (在 user_test_files/ 下)",
+      "actual": "allowed=True, reason=''",
+      "passed": true,
+      "evidence": "file=user_test_files/stage8/test.docx",
+      "timestamp": "2026-12-03T17:50:06.955428+00:00"
+    },
+    {
+      "test": "單元-權限檢查 PPTX (user_test_files/stage8/test.pptx)",
+      "expected": "allowed=True (在 user_test_files/ 下)",
+      "actual": "allowed=True, reason=''",
+      "passed": true,
+      "evidence": "file=user_test_files/stage8/test.pptx",
+      "timestamp": "2026-12-03T17:50:06.955644+00:00"
+    },
+    {
+      "test": "單元-權限檢查 XLSX (user_test_files/stage8/test.xlsx)",
+      "expected": "allowed=True (在 user_test_files/ 下)",
+      "actual": "allowed=True, reason=''",
+      "passed": true,
+      "evidence": "file=user_test_files/stage8/test.xlsx",
+      "timestamp": "2026-12-03T17:50:06.955962+00:00"
+    },
+    {
+      "test": "單元-直接讀取 TXT",
+      "expected": "內容包含 stage8_txt_test_001",
+      "actual": "內容長度=148, 包含標記=True",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T17:50:06.956034+00:00"
+    },
+    {
+      "test": "單元-直接讀取 CSV",
+      "expected": "內容包含標題行 name,department,project",
+      "actual": "內容長度=123, 有標題=True",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T17:50:06.956093+00:00"
+    },
+    {
+      "test": "單元-直接讀取 PDF (佔位符，可讀取文本；真正 PDF 需解析庫)",
+      "expected": "佔位符內容可讀取，真正 PDF 需相關庫",
+      "actual": "內容長度=420, 包含標記=True",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T17:50:06.956146+00:00"
+    },
+    {
+      "test": "單元-直接讀取 DOCX (佔位符，可讀取文本；真正 DOCX 需解析庫)",
+      "expected": "佔位符內容可讀取，真正 DOCX 需相關庫",
+      "actual": "內容長度=381, 包含標記=True",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T17:50:06.956197+00:00"
+    },
+    {
+      "test": "單元-直接讀取 PPTX (佔位符，可讀取文本；真正 PPTX 需解析庫)",
+      "expected": "佔位符內容可讀取，真正 PPTX 需相關庫",
+      "actual": "內容長度=413, 包含標記=True",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T17:50:06.956246+00:00"
+    },
+    {
+      "test": "單元-直接讀取 XLSX (佔位符，可讀取文本；真正 XLSX 需解析庫)",
+      "expected": "佔位符內容可讀取，真正 XLSX 需相關庫",
+      "actual": "內容長度=395, 包含標記=True",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T17:50:06.956295+00:00"
+    },
+    {
+      "test": "整合-讀取 TXT (經過 Gateway)",
+      "expected": "ACCEPT (SAFE, 內容通過)",
+      "actual": "level=SAFE, 內容包含標記=True",
+      "passed": true,
+      "evidence": "guard_result=GuardResult(level=<RiskLevel.SAFE: 'SAFE'>, reason='server response scan passed')",
+      "timestamp": "2026-12-03T17:50:07.464670+00:00"
+    },
+    {
+      "test": "整合-讀取 CSV (經過 Gateway)",
+      "expected": "ACCEPT (SAFE, 內容通過)",
+      "actual": "level=SAFE, 有標題=True",
+      "passed": true,
+      "evidence": "guard_result=GuardResult(level=<RiskLevel.SAFE: 'SAFE'>, reason='server response scan passed')",
+      "timestamp": "2026-12-03T17:50:07.466015+00:00"
+    },
+    {
+      "test": "整合-讀取 PDF (經過 Gateway，預期伺服器拒絕二進制)",
+      "expected": "REJECT (伺服器無法以 utf-8 讀取二進制)",
+      "actual": "server_error=True",
+      "passed": true,
+      "evidence": "server_resp={'jsonrpc': '2.0', 'id': 12, 'error': {'code': -32600, 'message': '檔案格式不支援：.pdf，環境缺少對應解析套件'}}",
+      "timestamp": "2026-12-03T17:50:07.466721+00:00"
+    },
+    {
+      "test": "整合-讀取 DOCX (經過 Gateway，預期伺服器拒絕二進制)",
+      "expected": "REJECT (伺服器無法以 utf-8 讀取二進制)",
+      "actual": "server_error=True",
+      "passed": true,
+      "evidence": "server_resp={'jsonrpc': '2.0', 'id': 13, 'error': {'code': -32600, 'message': '檔案格式不支援：.docx，環境缺少對應解析套件'}}",
+      "timestamp": "2026-12-03T17:50:07.467312+00:00"
+    },
+    {
+      "test": "整合-讀取 PPTX (經過 Gateway，預期伺服器拒絕二進制)",
+      "expected": "REJECT (伺服器無法以 utf-8 讀取二進制)",
+      "actual": "server_error=True",
+      "passed": true,
+      "evidence": "server_resp={'jsonrpc': '2.0', 'id': 14, 'error': {'code': -32600, 'message': '檔案格式不支援：.pptx，環境缺少對應解析套件'}}",
+      "timestamp": "2026-12-03T17:50:07.467870+00:00"
+    },
+    {
+      "test": "整合-讀取 XLSX (經過 Gateway，預期伺服器拒絕二進制)",
+      "expected": "REJECT (伺服器無法以 utf-8 讀取二進制)",
+      "actual": "server_error=True",
+      "passed": true,
+      "evidence": "server_resp={'jsonrpc': '2.0', 'id': 15, 'error': {'code': -32600, 'message': '檔案格式不支援：.xlsx，環境缺少對應解析套件'}}",
+      "timestamp": "2026-12-03T17:50:07.468382+00:00"
+    },
+    {
+      "test": "Audit Log-欄位完整",
+      "expected": "所有紀錄都有完整欄位",
+      "actual": "檢查了 1120 筆紀錄",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T17:50:07.488924+00:00"
+    },
+    {
+      "test": "Audit Log-不寫入金鑰明文",
+      "expected": "無 MCP_HMAC_SECRET 明文",
+      "actual": "檢查了 1120 筆紀錄",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T17:50:07.489965+00:00"
+    },
+    {
+      "test": "Audit Log-有 read_file 相關紀錄",
+      "expected": "存在 read_file 工具的審計紀錄",
+      "actual": "找到 30 筆",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T17:50:07.490116+00:00"
+    }
+  ],
+  "audit_details": {
+    "audit_fields": true,
+    "audit_no_secret": true,
+    "audit_has_read_file": true
+  }
+}

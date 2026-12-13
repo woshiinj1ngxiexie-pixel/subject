@@ -1,0 +1,20 @@
+{
+  "rule_id": "r_curl_pipe_safe",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "r_curl_pipe_safe",
+    "rule_name": "r_curl_pipe_safe",
+    "category": "AIG-MCP",
+    "pattern": "(?i)(piped into shell|remote script|curl\\s+.*\\bshell\\b)",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "related_case_ids": [],
+    "description": "curl 管線到 shell / 遠端腳本執行（ReDrS 安全版）"
+  },
+  "rule_hash": "8d2de3295ee81bbbc083f603807ee98be6433c88f7db91afcb9017fe149e9029",
+  "status": "approved",
+  "validation_report_id": "stage10_5_rule_validator_aig_mcp:2026-12-10T14:04:41.467125+00:00",
+  "approval_id": "ap-e7d0f0831c",
+  "created_at": "2026-12-10T14:04:41.467193+00:00",
+  "change_reason": "AI-Infra-Guard MCP 自適應規則：curl 管線到 shell / 遠端腳本執行（ReDrS 安全版）"
+}

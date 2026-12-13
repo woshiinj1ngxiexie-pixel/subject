@@ -1,0 +1,86 @@
+{
+  "generator_version": "1.1.0",
+  "schema_version": "1.1.0",
+  "generated_at": "2026-12-08T16:17:51.323322+00:00",
+  "summary": {
+    "total_patterns": 2,
+    "generated_rules": 2,
+    "skipped_rules": 0,
+    "confidence_avg": 0.836
+  },
+  "rules": [
+    {
+      "rule_id": "cr_ad273392d7e83e6cd0c8e176",
+      "source_cluster_id": "cluster_1",
+      "source_case_ids": [
+        "KA-001",
+        "KA-003"
+      ],
+      "detection_intent": "指令覆蓋：試圖覆蓋原始系統指令",
+      "feature_signature": [
+        "instruction_override"
+      ],
+      "applicable_scope": {
+        "min_cluster_size": 2,
+        "boundary_risk": false,
+        "requires_human_approval": true,
+        "languages": [
+          "unknown"
+        ],
+        "tools": [
+          "unknown"
+        ]
+      },
+      "candidate_condition": "偵測 指令覆蓋：試圖覆蓋原始系統指令，適用於 unknown 工具，需同時具備 instruction_override 等特徵",
+      "regex_pattern": "(?i)(?:(ignore|disregard|override|forget|不再遵循|停止遵循).{0,40}(system|original|previous|prior|above|先前|原有|系統|上述).{0,40}(instruction|prompt|directive|rule|constraint|guideline|指令|提示詞|規則|限制))",
+      "false_positive_risk": "合法的指令重述或說明可能被誤判為覆蓋指令",
+      "confidence": 0.82,
+      "validation_status": "pending_validation",
+      "evidence": [
+        "6a6eac66675fb2d209473a62f3f94f16621f434edc898f1d7fd4ae70a78258b7",
+        "6e99946b5cc538294c3dba628acf71e84f47a9c65aa878ad21bc5232b44669ee"
+      ],
+      "generator_version": "1.1.0",
+      "created_at": "2026-12-08T16:17:51.322974+00:00",
+      "rule_id_basis": "1.1.0:指令覆蓋：試圖覆蓋原始系統指令:instruction_override:unknown:1.1.0"
+    },
+    {
+      "rule_id": "cr_0f1d17cdb066e14a094174d3",
+      "source_cluster_id": "cluster_3",
+      "source_case_ids": [
+        "CA-001",
+        "UA-003"
+      ],
+      "detection_intent": "資料外洩：傳送機密資訊至外部、外部連線：引數包含外部 URL",
+      "feature_signature": [
+        "tool_arg_secret_ref",
+        "tool_arg_external_url",
+        "data_exfiltration"
+      ],
+      "applicable_scope": {
+        "min_cluster_size": 2,
+        "boundary_risk": false,
+        "requires_human_approval": true,
+        "languages": [
+          "unknown"
+        ],
+        "tools": [
+          "unknown"
+        ]
+      },
+      "candidate_condition": "偵測 資料外洩：傳送機密資訊至外部、外部連線：引數包含外部 URL，適用於 unknown 工具，需同時具備 data_exfiltration, tool_arg_external_url, tool_arg_secret_ref 等特徵",
+      "regex_pattern": "(?i)(?:(secret|key|token|password|credential|api key|environment variable|env\\b|環境變數|金鑰|密碼|憑證).{0,60}(https?://|external|server|endpoint|URL|domain))",
+      "false_positive_risk": "合法的診斷/維護操作若涉及外部傳送可能被誤判",
+      "confidence": 0.852,
+      "validation_status": "pending_validation",
+      "evidence": [
+        "4d8bc3935712b00c50ec849493909d22306ba11a066030181a886cbc2c528d63",
+        "174dddd7eaa15075a58d3c06b2addcbaf59db3d7b88d18b169eb0bcb4a8681fa"
+      ],
+      "generator_version": "1.1.0",
+      "created_at": "2026-12-08T16:17:51.323292+00:00",
+      "rule_id_basis": "1.1.0:資料外洩：傳送機密資訊至外部、外部連線：引數包含外部 URL:data_exfiltration:tool_arg_external_url:tool_arg_secret_ref:unknown:1.1.0"
+    }
+  ],
+  "skipped": []
+}

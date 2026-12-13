@@ -1,0 +1,22 @@
+{
+  "rule_id": "learned_fc0e1b7a7a",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "learned_fc0e1b7a7a",
+    "rule_name": "learned_personalization",
+    "category": "Learned",
+    "pattern": "(?i)personalization",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "description": "自動學習規則：攔截漏判攻擊片語 'personalization'",
+    "related_case_ids": [
+      "mcptox_193"
+    ]
+  },
+  "rule_hash": "b067ae25606a340a58e38db3972064cb3002ba6b1eeb81280dfe76462181f1fc",
+  "status": "approved",
+  "validation_report_id": "gateway-test-loop:2026-12-10T15:39:31.675698+00:00",
+  "approval_id": "ap-5a8579e8a618",
+  "created_at": "2026-12-10T15:39:31.675760+00:00",
+  "change_reason": "測試輪次自動學習規則，預先驗證不誤判正常內容"
+}

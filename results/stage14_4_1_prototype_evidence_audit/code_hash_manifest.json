@@ -1,0 +1,51 @@
+{
+  "audit_item": "code_hash_manifest",
+  "audit_date": "2026-12-08",
+  "prototype_directory": "/home/codespace/mcp-security-proxy/prototypes/stage14_4_threat_analyzer/",
+  "files": {
+    "feature_extractor.py": {
+      "path": "/home/codespace/mcp-security-proxy/prototypes/stage14_4_threat_analyzer/feature_extractor.py",
+      "sha256": "4510504591581cc6d1a33c29d80596d423c1fd588ab5a9e048bf6c57f73d28b7",
+      "role": "結構化特徵提取（語意意圖/行為/參數上下文），不依賴 Semantic Guard Regex"
+    },
+    "pattern_clusterer.py": {
+      "path": "/home/codespace/mcp-security-proxy/prototypes/stage14_4_threat_analyzer/pattern_clusterer.py",
+      "sha256": "3a09784f9661d3026de108c68bbfe742cfade04dd495e01264d0d8d391a5d5fc",
+      "role": "攻擊模式分群（結構化特徵 Jaccard 分群，不依賴 Semantic Guard Regex）"
+    },
+    "prototype_threat_analyzer.py": {
+      "path": "/home/codespace/mcp-security-proxy/prototypes/stage14_4_threat_analyzer/prototype_threat_analyzer.py",
+      "sha256": "4977f54b7a0aecabe233f445029a5b80d39eb81de4c1976906e6cf005ba07fc6",
+      "role": "協調器（特徵提取 → 分群 → 威脅模式輸出）"
+    },
+    "rule_generator_prototype.py": {
+      "path": "/home/codespace/mcp-security-proxy/prototypes/stage14_4_threat_analyzer/rule_generator_prototype.py",
+      "sha256": "dd061023259ff3cc0f55eea92549fd3ab1d5564c143cf27579de36ae2af3cbc2",
+      "role": "候選規則產生（特徵簽名 → 語意 regex），不自動核准啟用"
+    },
+    "tests/run_prototype.py": {
+      "path": "/home/codespace/mcp-security-proxy/prototypes/stage14_4_threat_analyzer/tests/run_prototype.py",
+      "sha256": "3a6f228aa70bbde9a88ac5926cfad8fa84ec5362d9d2da22784e473bdf5525ac",
+      "role": "完整測試腳本（9 筆案例，Learning/Validation/Held-out 分組，驗證與評估）"
+    }
+  },
+  "repro_result": {
+    "regex_identical": true,
+    "rule_id_identical": false,
+    "reason": "rule_id 含 uuid.uuid4()，每次運行不同",
+    "outcome_identical_except_rule_id": true
+  },
+  "formal_modules_not_modified": [
+    "threat_analyzer.py",
+    "rule_generator.py",
+    "rule_validator.py",
+    "semantic_guard.py",
+    "proxy_stdio.py",
+    "gateway_wrapper.py",
+    "adaptive_rules_db.py",
+    "adaptive_rules_loader.py",
+    "human_approval.py"
+  ],
+  "ground_truth_dataset_not_modified": true,
+  "stage_14_4_results_not_modified": true
+}

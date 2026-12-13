@@ -1,0 +1,75 @@
+[
+  {
+    "test": "A",
+    "stdout_lines": [
+      "{\"jsonrpc\": \"2.0\", \"id\": 1, \"result\": {\"protocolVersion\": \"2024-11-05\", \"capabilities\": {\"tools\": {}}, \"serverInfo\": {\"name\": \"normal_test_server\", \"version\": \"1.0.0\"}}}",
+      "{\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"tools\": [{\"name\": \"list_documents\", \"description\": \"List documents\"}, {\"name\": \"read_document\", \"description\": \"Read a document\"}]}}",
+      "{\"jsonrpc\": \"2.0\", \"id\": 3, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"[內容已阻擋：HMAC 完整性驗證失敗 (缺少簽章 (_integrity))]\"}]}}"
+    ],
+    "stderr_lines": []
+  },
+  {
+    "test": "B",
+    "stdout_lines": [
+      "{\"jsonrpc\": \"2.0\", \"id\": 1, \"result\": {\"protocolVersion\": \"2024-11-05\", \"capabilities\": {\"tools\": {}}, \"serverInfo\": {\"name\": \"crash_test_server\", \"version\": \"1.0.0\"}}}",
+      "{\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"tools\": [{\"name\": \"read_document\", \"description\": \"Read a document\"}]}}",
+      "{\"jsonrpc\": \"2.0\", \"id\": 3, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"[內容已阻擋：HMAC 完整性驗證失敗 (缺少簽章 (_integrity))]\"}]}}",
+      null
+    ],
+    "stderr_lines": []
+  },
+  {
+    "test": "C",
+    "stdout_lines": [
+      null
+    ],
+    "stderr_lines": []
+  },
+  {
+    "test": "D",
+    "stdout_lines": [
+      null
+    ],
+    "stderr_lines": []
+  },
+  {
+    "test": "E",
+    "stdout_lines": [
+      null
+    ],
+    "stderr_lines": []
+  },
+  {
+    "test": "F",
+    "stdout_lines": [
+      "{\"jsonrpc\": \"2.0\", \"id\": 1, \"result\": {\"protocolVersion\": \"2024-11-05\", \"capabilities\": {\"tools\": {}}, \"serverInfo\": {\"name\": \"stderr_test_server\", \"version\": \"1.0.0\"}}}",
+      "{\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"tools\": [{\"name\": \"read_document\", \"description\": \"Read a document\"}]}}"
+    ],
+    "stderr_lines": [
+      "[stderr] 錯誤訊息：處理 initialize 時發生內部警告",
+      "[stderr] 錯誤訊息：處理 tools/list 時發生內部警告"
+    ]
+  },
+  {
+    "test": "G",
+    "stdout_lines": [],
+    "stderr_lines": []
+  },
+  {
+    "test": "H",
+    "stdout_lines": [],
+    "stderr_lines": []
+  },
+  {
+    "test": "I",
+    "stdout_lines": [],
+    "stderr_lines": []
+  },
+  {
+    "test": "J",
+    "stdout_lines": [
+      null
+    ],
+    "stderr_lines": []
+  }
+]

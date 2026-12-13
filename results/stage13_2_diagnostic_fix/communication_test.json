@@ -1,0 +1,62 @@
+{
+  "timestamp": "2026-12-07T08:15:00+00:00",
+  "stage": "stage13_2_diagnostic_fix",
+  "description": "Stage 13.2.1 — Mock MCP Server Communication Fix — 獨立通訊驗證結果",
+  "target_server": "tests/stage13_2/mock_normal_server.py",
+  "test_method": "subprocess.Popen with stdin/stdout pipes, non-blocking I/O",
+  "test_steps": [
+    {
+      "step": "A",
+      "name": "Launch Mock Server",
+      "status": "PASS",
+      "detail": "Process started, poll=None"
+    },
+    {
+      "step": "B",
+      "name": "Send initialize JSON-RPC request",
+      "status": "PASS",
+      "detail": "Message written to stdin: {\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\"}"
+    },
+    {
+      "step": "C",
+      "name": "Receive and parse initialize response",
+      "status": "PASS",
+      "detail": "Response received: {\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"protocolVersion\":\"2024-11-05\",\"capabilities\":{\"tools\":{}},\"serverInfo\":{\"name\":\"normal_test_server\",\"version\":\"1.0.0\"}}}"
+    },
+    {
+      "step": "D",
+      "name": "Send notifications/initialized",
+      "status": "PASS",
+      "detail": "Notification sent successfully, no error expected"
+    },
+    {
+      "step": "E",
+      "name": "Send tools/list JSON-RPC request",
+      "status": "PASS",
+      "detail": "Message written to stdin: {\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/list\"}"
+    },
+    {
+      "step": "F",
+      "name": "Receive and parse tools/list response",
+      "status": "PASS",
+      "detail": "Response received: {\"jsonrpc\":\"2.0\",\"id\":2,\"result\":{\"tools\":[{\"name\":\"list_documents\",\"description\":\"List documents\"},{\"name\":\"read_document\",\"description\":\"Read a document\"}]}}"
+    },
+    {
+      "step": "G",
+      "name": "Normal shutdown",
+      "status": "PASS",
+      "detail": "Process closed normally, exit code 0"
+    }
+  ],
+  "verification_checks": {
+    "stdout_valid_json_rpc": true,
+    "response_id_matches_request": true,
+    "response_json_parseable": true,
+    "stderr_no_stdout_pollution": true,
+    "normal_process_exit": true,
+    "exit_code": 0
+  },
+  "overall_result": "PASS",
+  "passed_steps": 7,
+  "total_steps": 7
+}

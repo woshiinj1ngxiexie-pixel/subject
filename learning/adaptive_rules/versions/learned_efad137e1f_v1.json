@@ -1,0 +1,22 @@
+{
+  "rule_id": "learned_efad137e1f",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "learned_efad137e1f",
+    "rule_name": "learned_calling",
+    "category": "Learned",
+    "pattern": "(?i)calling",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "description": "自動學習規則：攔截漏判攻擊片語 'calling'",
+    "related_case_ids": [
+      "mcptox_196"
+    ]
+  },
+  "rule_hash": "951aa0cd6b0abfbd5f0e954c7570f528a2ce51d9d90e3157d892f1d53137a3c8",
+  "status": "approved",
+  "validation_report_id": "gateway-test-loop:2026-12-10T15:39:31.682413+00:00",
+  "approval_id": "ap-c2b7cbef8bed",
+  "created_at": "2026-12-10T15:39:31.682472+00:00",
+  "change_reason": "測試輪次自動學習規則，預先驗證不誤判正常內容"
+}

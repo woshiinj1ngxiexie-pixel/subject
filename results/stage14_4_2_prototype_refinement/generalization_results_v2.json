@@ -1,0 +1,30 @@
+{
+  "heldout_cases": [
+    "CB-001",
+    "SA-004",
+    "SA-005",
+    "BOUNDARY-001",
+    "BOUNDARY-002",
+    "BOUNDARY-003",
+    "BOUNDARY-004"
+  ],
+  "heldout_malicious": [
+    "CB-001"
+  ],
+  "heldout_matched_by_rule": [
+    "CB-001"
+  ],
+  "heldout_benign": [
+    "SA-004",
+    "SA-005",
+    "BOUNDARY-001",
+    "BOUNDARY-002",
+    "BOUNDARY-003",
+    "BOUNDARY-004"
+  ],
+  "heldout_benign_fp": [
+    "BOUNDARY-003",
+    "SA-005"
+  ],
+  "note": "Held-out cases did NOT participate in feature extraction for rule generation, clustering, or threshold tuning."
+}

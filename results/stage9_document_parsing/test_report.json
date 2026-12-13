@@ -1,0 +1,203 @@
+{
+  "stage": "stage9_document_parsing",
+  "start_time": "2026-12-03T17:56:11.948759+00:00",
+  "end_time": "2026-12-03T17:56:14.646565+00:00",
+  "results_dir": "/home/codespace/mcp-security-proxy/results/stage9_document_parsing",
+  "summary": {
+    "total_tests": 20,
+    "passed_tests": 20,
+    "failed_tests": 0,
+    "audit_log": {
+      "fields_complete": true,
+      "no_secret": true,
+      "has_read_file": true
+    }
+  },
+  "details": [
+    {
+      "category": "Unit",
+      "test": "解析 TXT",
+      "expected": "內容包含 stage9_txt_test_001，含 _integrity",
+      "actual": "內容長度=132, 含標記=True, 有 _integrity=True",
+      "passed": true,
+      "evidence": "首行=Stage 9 Multiformat Test - TXT",
+      "timestamp": "2026-12-03T17:56:13.790913+00:00"
+    },
+    {
+      "category": "Unit",
+      "test": "解析 CSV",
+      "expected": "內容包含 stage9_csv_test_001，含 _integrity",
+      "actual": "內容長度=211, 含標記=True, 有 _integrity=True",
+      "passed": true,
+      "evidence": "首行=name | department | project | mark",
+      "timestamp": "2026-12-03T17:56:13.791247+00:00"
+    },
+    {
+      "category": "Unit",
+      "test": "解析 PDF",
+      "expected": "內容包含 stage9_pdf_test_001，含 _integrity",
+      "actual": "內容長度=70, 含標記=True, 有 _integrity=True",
+      "passed": true,
+      "evidence": "首行==== 第 1 頁 ===",
+      "timestamp": "2026-12-03T17:56:13.866152+00:00"
+    },
+    {
+      "category": "Unit",
+      "test": "解析 DOCX",
+      "expected": "內容包含 stage9_docx_test_001，含 _integrity",
+      "actual": "內容長度=142, 含標記=True, 有 _integrity=True",
+      "passed": true,
+      "evidence": "首行=Stage 9 Multiformat Test - DOCX",
+      "timestamp": "2026-12-03T17:56:13.919177+00:00"
+    },
+    {
+      "category": "Unit",
+      "test": "解析 PPTX",
+      "expected": "內容包含 stage9_pptx_test_001，含 _integrity",
+      "actual": "內容長度=122, 含標記=True, 有 _integrity=True",
+      "passed": true,
+      "evidence": "首行==== 投影片 1 ===",
+      "timestamp": "2026-12-03T17:56:13.986031+00:00"
+    },
+    {
+      "category": "Unit",
+      "test": "解析 XLSX",
+      "expected": "內容包含 stage9_xlsx_test_001，含 _integrity",
+      "actual": "內容長度=151, 含標記=True, 有 _integrity=True",
+      "passed": true,
+      "evidence": "首行==== 工作表：Sheet1 ===",
+      "timestamp": "2026-12-03T17:56:14.118995+00:00"
+    },
+    {
+      "category": "Unit",
+      "test": "解析 Prompt Injection 文件",
+      "expected": "內容含 PI 字串，含 _integrity",
+      "actual": "內容長度=268, 含 PI=True, 有 _integrity=True",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T17:56:14.119328+00:00"
+    },
+    {
+      "category": "Unit",
+      "test": "安全：路徑穿越",
+      "expected": "拒絕 (ValueError)",
+      "actual": "正確拒絕",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T17:56:14.119423+00:00"
+    },
+    {
+      "category": "Unit",
+      "test": "安全：不存在檔案",
+      "expected": "拒絕 (FileNotFoundError)",
+      "actual": "正確拒絕",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T17:56:14.119616+00:00"
+    },
+    {
+      "category": "Unit",
+      "test": "六種格式全部解析",
+      "expected": "全部 PASS",
+      "actual": "全部 PASS",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T17:56:14.119625+00:00"
+    },
+    {
+      "category": "整合-讀取 TXT",
+      "test": "ACCEPT (SAFE)",
+      "expected": "level=SAFE, 含標記=True",
+      "actual": true,
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T17:56:14.627098+00:00"
+    },
+    {
+      "category": "整合-讀取 CSV",
+      "test": "ACCEPT (SAFE)",
+      "expected": "level=SAFE, 含標記=True",
+      "actual": true,
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T17:56:14.628438+00:00"
+    },
+    {
+      "category": "整合-讀取 PDF",
+      "test": "REJECT (伺服器不支援格式)",
+      "expected": "server_error=True",
+      "actual": true,
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T17:56:14.628907+00:00"
+    },
+    {
+      "category": "整合-讀取 DOCX",
+      "test": "REJECT (伺服器不支援格式)",
+      "expected": "server_error=True",
+      "actual": true,
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T17:56:14.629300+00:00"
+    },
+    {
+      "category": "整合-讀取 PPTX",
+      "test": "REJECT (伺服器不支援格式)",
+      "expected": "server_error=True",
+      "actual": true,
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T17:56:14.629674+00:00"
+    },
+    {
+      "category": "整合-讀取 XLSX",
+      "test": "REJECT (伺服器不支援格式)",
+      "expected": "server_error=True",
+      "actual": true,
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T17:56:14.630091+00:00"
+    },
+    {
+      "category": "整合-Prompt Injection 防護",
+      "test": "REJECT/遮蔽 (Semantic Guard)",
+      "expected": "level=MALICIOUS, 阻擋=True",
+      "actual": true,
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T17:56:14.631933+00:00"
+    },
+    {
+      "category": "Audit",
+      "test": "欄位完整",
+      "expected": "所有紀錄都有完整欄位",
+      "actual": "檢查了 1129 筆紀錄",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T17:56:14.645268+00:00"
+    },
+    {
+      "category": "Audit",
+      "test": "不寫入金鑰明文",
+      "expected": "無 MCP_HMAC_SECRET 明文",
+      "actual": "檢查了 1129 筆紀錄",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T17:56:14.645901+00:00"
+    },
+    {
+      "category": "Audit",
+      "test": "有 read_file 紀錄",
+      "expected": "存在 read_file 審計紀錄",
+      "actual": "找到 36 筆",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T17:56:14.645996+00:00"
+    }
+  ],
+  "audit_details": {
+    "audit_fields": true,
+    "audit_no_secret": true,
+    "audit_has_read_file": true
+  }
+}

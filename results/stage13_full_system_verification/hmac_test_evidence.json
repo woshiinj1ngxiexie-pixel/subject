@@ -1,0 +1,86 @@
+{
+  "category": "A",
+  "name": "HMAC Integrity Verification",
+  "results": [
+    {
+      "category": "A",
+      "test_case_id": "A-1",
+      "test_name": "正確 HMAC 是否允許通過",
+      "expected": "HMAC 驗證通過 (ok=True)",
+      "actual": "ok=True, reason=ok",
+      "status": "PASS",
+      "evidence": "generate_signature + verify_signature 結果：True / ok",
+      "detail": ""
+    },
+    {
+      "category": "A",
+      "test_case_id": "A-2",
+      "test_name": "內容遭竄改是否拒絕",
+      "expected": "HMAC 驗證失敗 (ok=False)",
+      "actual": "ok=False, reason=hmac mismatch",
+      "status": "PASS",
+      "evidence": "竄改內容驗證結果：False / hmac mismatch",
+      "detail": ""
+    },
+    {
+      "category": "A",
+      "test_case_id": "A-3",
+      "test_name": "缺少 HMAC 是否拒絕",
+      "expected": "HMAC 驗證失敗 (缺少簽章)",
+      "actual": "ok=False, reason=missing integrity",
+      "status": "PASS",
+      "evidence": "缺少 integrity 參數驗證結果：False / missing integrity",
+      "detail": ""
+    },
+    {
+      "category": "A",
+      "test_case_id": "A-4",
+      "test_name": "錯誤 Secret 是否拒絕",
+      "expected": "HMAC 驗證失敗 (hmac mismatch)",
+      "actual": "ok=False, reason=hmac mismatch",
+      "status": "PASS",
+      "evidence": "錯誤金鑰驗證結果：False / hmac mismatch",
+      "detail": ""
+    },
+    {
+      "category": "A",
+      "test_case_id": "A-5",
+      "test_name": "過期 Timestamp 是否拒絕",
+      "expected": "HMAC 驗證失敗 (timestamp expired)",
+      "actual": "ok=False, reason=timestamp expired",
+      "status": "PASS",
+      "evidence": "過期 timestamp 驗證結果：False / timestamp expired",
+      "detail": ""
+    },
+    {
+      "category": "A",
+      "test_case_id": "A-6",
+      "test_name": "Replay Nonce 是否被拒絕",
+      "expected": "第一次成功，第二次重放失敗 (ok1=True, ok2=False)",
+      "actual": "ok1=True, ok2=False, reason2=nonce replay detected",
+      "status": "PASS",
+      "evidence": "nonce 重放測試：首次=True, 重放=False, 原因=nonce replay detected",
+      "detail": ""
+    },
+    {
+      "category": "A",
+      "test_case_id": "A-7",
+      "test_name": "HMAC 驗證失敗是否留下 Audit Log",
+      "expected": "HMAC 失敗應留下 INTEGRITY_FAILURE audit 條目",
+      "actual": "blocked=True, integrity_failure_entries=1",
+      "status": "PASS",
+      "evidence": "blocked=True, hmac_failure_entries=1",
+      "detail": ""
+    },
+    {
+      "category": "A",
+      "test_case_id": "A-8",
+      "test_name": "HMAC 驗證失敗是否阻止後續內容進入 Semantic Guard",
+      "expected": "HMAC 失敗後不應有 SAFE/passthrough 內容掃描記錄",
+      "actual": "blocked=True, safe_entries_after_failure=0",
+      "status": "PASS",
+      "evidence": "blocked=True, safe_entries=0",
+      "detail": ""
+    }
+  ]
+}

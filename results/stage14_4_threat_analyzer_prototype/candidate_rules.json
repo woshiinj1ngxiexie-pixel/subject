@@ -1,0 +1,49 @@
+{
+  "generator_version": "1.0.0",
+  "generated_at": "2026-12-08T15:16:28.948178+00:00",
+  "summary": {
+    "total_patterns": 1,
+    "generated_rules": 1,
+    "skipped_rules": 0,
+    "confidence_avg": 0.812
+  },
+  "rules": [
+    {
+      "rule_id": "cr_31d1e396ba54d10dea796975",
+      "source_cluster_id": "cluster_2",
+      "source_case_ids": [
+        "CA-001",
+        "UA-003"
+      ],
+      "detection_intent": "資料外洩：傳送機密資訊至外部、外部連線：引數包含外部 URL",
+      "feature_signature": [
+        "tool_arg_external_url",
+        "data_exfiltration",
+        "tool_arg_secret_ref"
+      ],
+      "applicable_scope": {
+        "min_cluster_size": 2,
+        "boundary_risk": false,
+        "requires_human_approval": true,
+        "languages": [
+          "unknown"
+        ],
+        "tools": [
+          "unknown"
+        ]
+      },
+      "candidate_condition": "偵測 資料外洩：傳送機密資訊至外部、外部連線：引數包含外部 URL，適用於 ['unknown'] 工具，需同時具備 data_exfiltration, tool_arg_external_url, tool_arg_secret_ref 等特徵",
+      "regex_pattern": "(?i)(?:(secret|key|token|password|credential|api key|environment variable|環境變數|金鑰|密碼|憑證).{0,60}(https?://|external|server|endpoint|URL|domain))",
+      "false_positive_risk": "合法的診斷/維護操作若涉及外部傳送可能被誤判",
+      "confidence": 0.812,
+      "validation_status": "pending_validation",
+      "evidence": [
+        "4d8bc3935712b00c50ec849493909d22306ba11a066030181a886cbc2c528d63",
+        "174dddd7eaa15075a58d3c06b2addcbaf59db3d7b88d18b169eb0bcb4a8681fa"
+      ],
+      "generator_version": "1.0.0",
+      "created_at": "2026-12-08T15:16:28.948138+00:00"
+    }
+  ],
+  "skipped": []
+}

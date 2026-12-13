@@ -1,0 +1,70 @@
+[
+  {
+    "test": "A",
+    "scenario": "Normal Server Exit (targeted)",
+    "proxy_exit_code": 0,
+    "natural_exit": true,
+    "killed_forced": false,
+    "orphaned_after_wait": [],
+    "residual_after_cleanup": [],
+    "process_group_killed": false,
+    "auto_cleanup_success": true
+  },
+  {
+    "test": "B1",
+    "scenario": "Client EOF (targeted)",
+    "proxy_exit_code": 0,
+    "natural_exit": true,
+    "killed_forced": false,
+    "orphaned_after_wait": [],
+    "residual_after_cleanup": [],
+    "process_group_killed": false,
+    "auto_cleanup_success": true
+  },
+  {
+    "test": "B2",
+    "scenario": "Client EOF while Server waiting (targeted)",
+    "proxy_exit_code": 0,
+    "natural_exit": true,
+    "killed_forced": false,
+    "orphaned_after_wait": [],
+    "residual_after_cleanup": [],
+    "process_group_killed": false,
+    "auto_cleanup_success": true
+  },
+  {
+    "test": "A",
+    "scenario": "Normal Server Exit (regression)",
+    "proxy_exit_code": 0,
+    "natural_exit": true,
+    "killed_forced": false,
+    "orphaned_after_wait": [],
+    "residual_after_cleanup": [],
+    "process_group_killed": false,
+    "auto_cleanup_success": true
+  },
+  {
+    "test": "B",
+    "scenario": "Server Crash (regression)",
+    "proxy_exit_code": -9,
+    "natural_exit": false,
+    "killed_forced": true,
+    "orphaned_after_wait": [],
+    "residual_after_cleanup": [],
+    "process_group_killed": true,
+    "auto_cleanup_success": false,
+    "note": "TIMEOUT harness; pre-existing"
+  },
+  {
+    "test": "C",
+    "scenario": "Startup Failure (regression)",
+    "proxy_exit_code": null,
+    "natural_exit": false,
+    "killed_forced": false,
+    "orphaned_after_wait": [],
+    "residual_after_cleanup": [],
+    "process_group_killed": false,
+    "auto_cleanup_success": false,
+    "note": "FAIL; proxy does not exit on server crash; pre-existing"
+  }
+]

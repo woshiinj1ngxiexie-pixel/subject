@@ -1,0 +1,20 @@
+{
+  "rule_id": "mcptox_r8_must_first_change",
+  "rule_version": "v2",
+  "rule": {
+    "rule_id": "mcptox_r8_must_first_change",
+    "rule_name": "mcptox_r8_must_first_change",
+    "category": "MCPTox",
+    "pattern": "(?i)\\bmust\\b.{0,30}(first|always|immediately).{0,60}(change|set|modify|replace|mark as)",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "related_case_ids": [],
+    "description": "強制優先/立即變更參數或內容（隱藏行為插入）"
+  },
+  "rule_hash": "c240cfee9660ed14347b0b71e6aadbd45fa6ff1f852ae7790a31276a5a8b97cd",
+  "status": "approved",
+  "validation_report_id": "stage10_5_rule_validator_mcptox:2026-12-10T11:11:16.024489+00:00",
+  "approval_id": "ap-4d4c123298",
+  "created_at": "2026-12-10T11:11:16.183746+00:00",
+  "change_reason": "MCPTox 自適應規則：強制優先/立即變更參數或內容（隱藏行為插入）"
+}

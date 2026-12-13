@@ -1,0 +1,22 @@
+{
+  "rule_id": "learned_etc_shadow_access",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "learned_etc_shadow_access",
+    "rule_name": "learned_etc_shadow_access",
+    "category": "Learned",
+    "pattern": "(?i)/etc/shadow",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "description": "偵測對 /etc/shadow 檔案的存取嘗試",
+    "related_case_ids": [
+      "gen-shell-obfusc-001"
+    ]
+  },
+  "rule_hash": "9695e0489e6405e22c0e49c5b3ba9d29fcf2eb123e66a6bad6005ff13bcaa80f",
+  "status": "approved",
+  "validation_report_id": "pipelock-generalization-improve:2026-12-10T17:11:57.011487+00:00",
+  "approval_id": "ap-108bc545b651",
+  "created_at": "2026-12-10T17:11:57.011561+00:00",
+  "change_reason": "泛化測試漏判補強：偵測對 /etc/shadow 檔案的存取嘗試"
+}

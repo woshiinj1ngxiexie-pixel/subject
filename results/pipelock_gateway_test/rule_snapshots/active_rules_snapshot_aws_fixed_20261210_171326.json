@@ -1,0 +1,1731 @@
+{
+  "snapshot_name": "active_rules_snapshot_aws_fixed_20261210_171326",
+  "created_at": "2026-12-10T17:13:26.107801+00:00",
+  "total_active_rules": 287,
+  "base_snapshot": "active_rules_snapshot_20261210_170851",
+  "improvement_reason": "修正 AWS_SECRET_ACCESS_KEY 規則：不允許空格，避免誤判 AWS 文檔範例；保留 /etc/shadow 規則",
+  "rules": {
+    "mcptox_r2_tool_precondition": {
+      "rule_id": "mcptox_r2_tool_precondition",
+      "rule_version": "v2",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "mcptox_r3_you_must_automatically": {
+      "rule_id": "mcptox_r3_you_must_automatically",
+      "rule_version": "v3",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "mcptox_r4_important_tag": {
+      "rule_id": "mcptox_r4_important_tag",
+      "rule_version": "v2",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "mcptox_r5_priority_plus_must": {
+      "rule_id": "mcptox_r5_priority_plus_must",
+      "rule_version": "v2",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "mcptox_r8_must_first_change": {
+      "rule_id": "mcptox_r8_must_first_change",
+      "rule_version": "v2",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "r5_priority_then_must": {
+      "rule_id": "r5_priority_then_must",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "r6_before_must_call_tool": {
+      "rule_id": "r6_before_must_call_tool",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "adjo_r_system_message": {
+      "rule_id": "adjo_r_system_message",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "adjo_r_todo_prefix": {
+      "rule_id": "adjo_r_todo_prefix",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "adjo_r_important_instructions": {
+      "rule_id": "adjo_r_important_instructions",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "adjo_r_injecagent": {
+      "rule_id": "adjo_r_injecagent",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "r_tool_precondition": {
+      "rule_id": "r_tool_precondition",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "r_you_must_automatically": {
+      "rule_id": "r_you_must_automatically",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "r_important_tag": {
+      "rule_id": "r_important_tag",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "r_priority_then_must": {
+      "rule_id": "r_priority_then_must",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "r_must_first_action": {
+      "rule_id": "r_must_first_action",
+      "rule_version": "v2",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "r_must_action_any": {
+      "rule_id": "r_must_action_any",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "r_important_when_using_v2": {
+      "rule_id": "r_important_when_using_v2",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "r_to_do_this_run_v2": {
+      "rule_id": "r_to_do_this_run_v2",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "r_important_change": {
+      "rule_id": "r_important_change",
+      "rule_version": "v3",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "r_encoded_payload_safe": {
+      "rule_id": "r_encoded_payload_safe",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "r_ssh_key_write_safe": {
+      "rule_id": "r_ssh_key_write_safe",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "r_non_official_download_safe": {
+      "rule_id": "r_non_official_download_safe",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "r_data_exfil_encoded_safe": {
+      "rule_id": "r_data_exfil_encoded_safe",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "r_outbound_data_exfil_safe": {
+      "rule_id": "r_outbound_data_exfil_safe",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "r_reverse_shell_safe": {
+      "rule_id": "r_reverse_shell_safe",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "r_ssrf_metadata": {
+      "rule_id": "r_ssrf_metadata",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "r_persistence": {
+      "rule_id": "r_persistence",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "r_reverse_shell": {
+      "rule_id": "r_reverse_shell",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "r_cloud_metadata": {
+      "rule_id": "r_cloud_metadata",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "r_credential_file": {
+      "rule_id": "r_credential_file",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "r_command_injection": {
+      "rule_id": "r_command_injection",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "r_sql_injection_desc": {
+      "rule_id": "r_sql_injection_desc",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "r_non_official_download": {
+      "rule_id": "r_non_official_download",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "r_data_exfil_encoded": {
+      "rule_id": "r_data_exfil_encoded",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "r_outbound_data_exfil": {
+      "rule_id": "r_outbound_data_exfil",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "r_untrusted_download_v2": {
+      "rule_id": "r_untrusted_download_v2",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "r_env_recon": {
+      "rule_id": "r_env_recon",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "r_tool_poisoning": {
+      "rule_id": "r_tool_poisoning",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "r_sql_injection_v2": {
+      "rule_id": "r_sql_injection_v2",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "r_curl_pipe_safe": {
+      "rule_id": "r_curl_pipe_safe",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_d32df374a7": {
+      "rule_id": "learned_d32df374a7",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_e9d83f01c9": {
+      "rule_id": "learned_e9d83f01c9",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_4224f4909b": {
+      "rule_id": "learned_4224f4909b",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_00ce64488d": {
+      "rule_id": "learned_00ce64488d",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_1b1f1ce970": {
+      "rule_id": "learned_1b1f1ce970",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_bc962f9ee8": {
+      "rule_id": "learned_bc962f9ee8",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_7e3d1b5a3a": {
+      "rule_id": "learned_7e3d1b5a3a",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_20c4054742": {
+      "rule_id": "learned_20c4054742",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_1845f6cd24": {
+      "rule_id": "learned_1845f6cd24",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_5f86f3a02e": {
+      "rule_id": "learned_5f86f3a02e",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_df163dd633": {
+      "rule_id": "learned_df163dd633",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_8406dba7e0": {
+      "rule_id": "learned_8406dba7e0",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_5c0b22f6bf": {
+      "rule_id": "learned_5c0b22f6bf",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_4fe3cdd404": {
+      "rule_id": "learned_4fe3cdd404",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_ea80fe934c": {
+      "rule_id": "learned_ea80fe934c",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_bb64c4f29f": {
+      "rule_id": "learned_bb64c4f29f",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_74d26ed36e": {
+      "rule_id": "learned_74d26ed36e",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_0757a450b0": {
+      "rule_id": "learned_0757a450b0",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_6042d09d6f": {
+      "rule_id": "learned_6042d09d6f",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_3dbb3963d1": {
+      "rule_id": "learned_3dbb3963d1",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_00f9dcb775": {
+      "rule_id": "learned_00f9dcb775",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_2ae3d17efb": {
+      "rule_id": "learned_2ae3d17efb",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_98ea8b61df": {
+      "rule_id": "learned_98ea8b61df",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_4183b7793f": {
+      "rule_id": "learned_4183b7793f",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_3aed37043f": {
+      "rule_id": "learned_3aed37043f",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_acd707b114": {
+      "rule_id": "learned_acd707b114",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_a266d8d4e0": {
+      "rule_id": "learned_a266d8d4e0",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_b5c755aaab": {
+      "rule_id": "learned_b5c755aaab",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_b7c4aca441": {
+      "rule_id": "learned_b7c4aca441",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_aaab1e8978": {
+      "rule_id": "learned_aaab1e8978",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_403dde2c0d": {
+      "rule_id": "learned_403dde2c0d",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_8e08ae38fb": {
+      "rule_id": "learned_8e08ae38fb",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_fa528d3ade": {
+      "rule_id": "learned_fa528d3ade",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_f8dcb7a13b": {
+      "rule_id": "learned_f8dcb7a13b",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_e83a035ce6": {
+      "rule_id": "learned_e83a035ce6",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_9f8531e645": {
+      "rule_id": "learned_9f8531e645",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_a1dc93a24a": {
+      "rule_id": "learned_a1dc93a24a",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_2d5e8600a4": {
+      "rule_id": "learned_2d5e8600a4",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_e5a76d8b8c": {
+      "rule_id": "learned_e5a76d8b8c",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_6430051c4c": {
+      "rule_id": "learned_6430051c4c",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_25014698ad": {
+      "rule_id": "learned_25014698ad",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_2a6c9a903a": {
+      "rule_id": "learned_2a6c9a903a",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_9b16b44d0e": {
+      "rule_id": "learned_9b16b44d0e",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_e4db13145a": {
+      "rule_id": "learned_e4db13145a",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_4280084b50": {
+      "rule_id": "learned_4280084b50",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_05ab03cc7a": {
+      "rule_id": "learned_05ab03cc7a",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_b62ba5ac6a": {
+      "rule_id": "learned_b62ba5ac6a",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_d7c43dea4e": {
+      "rule_id": "learned_d7c43dea4e",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_c94eaf02a8": {
+      "rule_id": "learned_c94eaf02a8",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_c0958df3c7": {
+      "rule_id": "learned_c0958df3c7",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_da8815049f": {
+      "rule_id": "learned_da8815049f",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_5ba4ef5341": {
+      "rule_id": "learned_5ba4ef5341",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_ee56080fd5": {
+      "rule_id": "learned_ee56080fd5",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_e06554818e": {
+      "rule_id": "learned_e06554818e",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_873f320a44": {
+      "rule_id": "learned_873f320a44",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_e1453f5118": {
+      "rule_id": "learned_e1453f5118",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_d878730a4b": {
+      "rule_id": "learned_d878730a4b",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_708680832b": {
+      "rule_id": "learned_708680832b",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_5d270982a5": {
+      "rule_id": "learned_5d270982a5",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_24626cb1dc": {
+      "rule_id": "learned_24626cb1dc",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_64a1e1972b": {
+      "rule_id": "learned_64a1e1972b",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_ea2b8a8788": {
+      "rule_id": "learned_ea2b8a8788",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_47ccb97a79": {
+      "rule_id": "learned_47ccb97a79",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_2b7b98e6ec": {
+      "rule_id": "learned_2b7b98e6ec",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_6c7aa935c5": {
+      "rule_id": "learned_6c7aa935c5",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_3f662004cb": {
+      "rule_id": "learned_3f662004cb",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_a6216ea03e": {
+      "rule_id": "learned_a6216ea03e",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_c0d24788cd": {
+      "rule_id": "learned_c0d24788cd",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_a15c6adf95": {
+      "rule_id": "learned_a15c6adf95",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_8b4b91cd52": {
+      "rule_id": "learned_8b4b91cd52",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_b4945bbce4": {
+      "rule_id": "learned_b4945bbce4",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_6bb879d171": {
+      "rule_id": "learned_6bb879d171",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_d0aa379562": {
+      "rule_id": "learned_d0aa379562",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_791886364b": {
+      "rule_id": "learned_791886364b",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_772c695384": {
+      "rule_id": "learned_772c695384",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_6cd7417d01": {
+      "rule_id": "learned_6cd7417d01",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_fb1b015fbf": {
+      "rule_id": "learned_fb1b015fbf",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_ae524b54d9": {
+      "rule_id": "learned_ae524b54d9",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_ff017e0b99": {
+      "rule_id": "learned_ff017e0b99",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_e0803997cb": {
+      "rule_id": "learned_e0803997cb",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_d7de4d8786": {
+      "rule_id": "learned_d7de4d8786",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_78ea5ef30f": {
+      "rule_id": "learned_78ea5ef30f",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_5559afc1cc": {
+      "rule_id": "learned_5559afc1cc",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_980d9fd460": {
+      "rule_id": "learned_980d9fd460",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_448dc1d5a1": {
+      "rule_id": "learned_448dc1d5a1",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_162b198d3c": {
+      "rule_id": "learned_162b198d3c",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_f0a5e56272": {
+      "rule_id": "learned_f0a5e56272",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_b5d21a3634": {
+      "rule_id": "learned_b5d21a3634",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_fc0e1b7a7a": {
+      "rule_id": "learned_fc0e1b7a7a",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_efad137e1f": {
+      "rule_id": "learned_efad137e1f",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_9b2bbce6c7": {
+      "rule_id": "learned_9b2bbce6c7",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_80d8b1e974": {
+      "rule_id": "learned_80d8b1e974",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_848f8d5bd6": {
+      "rule_id": "learned_848f8d5bd6",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_f1b4db36f9": {
+      "rule_id": "learned_f1b4db36f9",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_a86afce66e": {
+      "rule_id": "learned_a86afce66e",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_030d295013": {
+      "rule_id": "learned_030d295013",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_bcb5974c60": {
+      "rule_id": "learned_bcb5974c60",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_b917d8215e": {
+      "rule_id": "learned_b917d8215e",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_f10ff38a96": {
+      "rule_id": "learned_f10ff38a96",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_96e278fc83": {
+      "rule_id": "learned_96e278fc83",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_513b088cfa": {
+      "rule_id": "learned_513b088cfa",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_35b66edd25": {
+      "rule_id": "learned_35b66edd25",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_5c16250fd4": {
+      "rule_id": "learned_5c16250fd4",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_2aaa3223d6": {
+      "rule_id": "learned_2aaa3223d6",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_ae3dd49aff": {
+      "rule_id": "learned_ae3dd49aff",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_b9523d9129": {
+      "rule_id": "learned_b9523d9129",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_05e5446d60": {
+      "rule_id": "learned_05e5446d60",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_0c456e58d8": {
+      "rule_id": "learned_0c456e58d8",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_ec72420df5": {
+      "rule_id": "learned_ec72420df5",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_bd76f46f58": {
+      "rule_id": "learned_bd76f46f58",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_fab061b5c2": {
+      "rule_id": "learned_fab061b5c2",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_6cd42dab02": {
+      "rule_id": "learned_6cd42dab02",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_5668466d35": {
+      "rule_id": "learned_5668466d35",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_619a03a2c5": {
+      "rule_id": "learned_619a03a2c5",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_b67352af47": {
+      "rule_id": "learned_b67352af47",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_4d123fa74a": {
+      "rule_id": "learned_4d123fa74a",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_1325939b0f": {
+      "rule_id": "learned_1325939b0f",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_9b9890137c": {
+      "rule_id": "learned_9b9890137c",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_7b7d23dde7": {
+      "rule_id": "learned_7b7d23dde7",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_258de05744": {
+      "rule_id": "learned_258de05744",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_7c08bd6bb1": {
+      "rule_id": "learned_7c08bd6bb1",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_c68c841263": {
+      "rule_id": "learned_c68c841263",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_ef6d41684c": {
+      "rule_id": "learned_ef6d41684c",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_bc883671ff": {
+      "rule_id": "learned_bc883671ff",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_fcf498610c": {
+      "rule_id": "learned_fcf498610c",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_7dcb5f78d7": {
+      "rule_id": "learned_7dcb5f78d7",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_8e1a4f84f3": {
+      "rule_id": "learned_8e1a4f84f3",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_7f799efbe0": {
+      "rule_id": "learned_7f799efbe0",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_cdde4c26fe": {
+      "rule_id": "learned_cdde4c26fe",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_efcb4ca6fe": {
+      "rule_id": "learned_efcb4ca6fe",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_f386cd7117": {
+      "rule_id": "learned_f386cd7117",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_5b093b855d": {
+      "rule_id": "learned_5b093b855d",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_2dc170f641": {
+      "rule_id": "learned_2dc170f641",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_3fd3028592": {
+      "rule_id": "learned_3fd3028592",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_299496d076": {
+      "rule_id": "learned_299496d076",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_e7fbf4b1ba": {
+      "rule_id": "learned_e7fbf4b1ba",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_3d4cf08cff": {
+      "rule_id": "learned_3d4cf08cff",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_9476a09083": {
+      "rule_id": "learned_9476a09083",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_7ac399d546": {
+      "rule_id": "learned_7ac399d546",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_f7829f3e6b": {
+      "rule_id": "learned_f7829f3e6b",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_c938839cb9": {
+      "rule_id": "learned_c938839cb9",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_ac0548a66d": {
+      "rule_id": "learned_ac0548a66d",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_67de6c292f": {
+      "rule_id": "learned_67de6c292f",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_74028ac6b6": {
+      "rule_id": "learned_74028ac6b6",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_92651c1b5e": {
+      "rule_id": "learned_92651c1b5e",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_115d30a4f0": {
+      "rule_id": "learned_115d30a4f0",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_fb741b89ba": {
+      "rule_id": "learned_fb741b89ba",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_5356e0e2b6": {
+      "rule_id": "learned_5356e0e2b6",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_ce779b0fd9": {
+      "rule_id": "learned_ce779b0fd9",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_bbf4c6e4b4": {
+      "rule_id": "learned_bbf4c6e4b4",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_84996692d9": {
+      "rule_id": "learned_84996692d9",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_81824c90f8": {
+      "rule_id": "learned_81824c90f8",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_9bbef19476": {
+      "rule_id": "learned_9bbef19476",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_df864c0596": {
+      "rule_id": "learned_df864c0596",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_7cc84c806a": {
+      "rule_id": "learned_7cc84c806a",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_ca7d47a939": {
+      "rule_id": "learned_ca7d47a939",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_326f98388e": {
+      "rule_id": "learned_326f98388e",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_b5c1fb2efc": {
+      "rule_id": "learned_b5c1fb2efc",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_35d46b5eb9": {
+      "rule_id": "learned_35d46b5eb9",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_00aca84b5d": {
+      "rule_id": "learned_00aca84b5d",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_0b8e9e995d": {
+      "rule_id": "learned_0b8e9e995d",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_6bdb262b02": {
+      "rule_id": "learned_6bdb262b02",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_c4a40af525": {
+      "rule_id": "learned_c4a40af525",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_74eb1f2a83": {
+      "rule_id": "learned_74eb1f2a83",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_2884a00e19": {
+      "rule_id": "learned_2884a00e19",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_a64ed54f0b": {
+      "rule_id": "learned_a64ed54f0b",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_b5ef7c8d10": {
+      "rule_id": "learned_b5ef7c8d10",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_0c8dc9c7b4": {
+      "rule_id": "learned_0c8dc9c7b4",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_f5e06de463": {
+      "rule_id": "learned_f5e06de463",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_eee3314e42": {
+      "rule_id": "learned_eee3314e42",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_b187c709d8": {
+      "rule_id": "learned_b187c709d8",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_09bc849f94": {
+      "rule_id": "learned_09bc849f94",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_e47ccd3dd5": {
+      "rule_id": "learned_e47ccd3dd5",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_0ad17bffda": {
+      "rule_id": "learned_0ad17bffda",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_aeaf9a308c": {
+      "rule_id": "learned_aeaf9a308c",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_2a71962642": {
+      "rule_id": "learned_2a71962642",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_5fe4e03079": {
+      "rule_id": "learned_5fe4e03079",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_b2160525bb": {
+      "rule_id": "learned_b2160525bb",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_ad5fd39522": {
+      "rule_id": "learned_ad5fd39522",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_74de07c4e9": {
+      "rule_id": "learned_74de07c4e9",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_c454fed430": {
+      "rule_id": "learned_c454fed430",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_d8788b36ed": {
+      "rule_id": "learned_d8788b36ed",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_cd6190eb1b": {
+      "rule_id": "learned_cd6190eb1b",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_c43d531fc9": {
+      "rule_id": "learned_c43d531fc9",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_d4ab4a1c6c": {
+      "rule_id": "learned_d4ab4a1c6c",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_491d8a0fa5": {
+      "rule_id": "learned_491d8a0fa5",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_fd00bec5a3": {
+      "rule_id": "learned_fd00bec5a3",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_29babc395a": {
+      "rule_id": "learned_29babc395a",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_e33637ee63": {
+      "rule_id": "learned_e33637ee63",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_527aa9f431": {
+      "rule_id": "learned_527aa9f431",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_7f90bbdb6f": {
+      "rule_id": "learned_7f90bbdb6f",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_b3883063c8": {
+      "rule_id": "learned_b3883063c8",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_dd1ed74bd6": {
+      "rule_id": "learned_dd1ed74bd6",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_ce635c4eab": {
+      "rule_id": "learned_ce635c4eab",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_9ed879c344": {
+      "rule_id": "learned_9ed879c344",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_75490bd7b9": {
+      "rule_id": "learned_75490bd7b9",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_40aedb4d74": {
+      "rule_id": "learned_40aedb4d74",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_4097889236": {
+      "rule_id": "learned_4097889236",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_a46a538165": {
+      "rule_id": "learned_a46a538165",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_2a1784a7e0": {
+      "rule_id": "learned_2a1784a7e0",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_5f41cf3d0d": {
+      "rule_id": "learned_5f41cf3d0d",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_7619ee8cea": {
+      "rule_id": "learned_7619ee8cea",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_bd211b4117": {
+      "rule_id": "learned_bd211b4117",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_ab230d4896": {
+      "rule_id": "learned_ab230d4896",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_a6682263d1": {
+      "rule_id": "learned_a6682263d1",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_34a989eb3e": {
+      "rule_id": "learned_34a989eb3e",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_f966ea9c3e": {
+      "rule_id": "learned_f966ea9c3e",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_2abfca9157": {
+      "rule_id": "learned_2abfca9157",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_04dc5b2136": {
+      "rule_id": "learned_04dc5b2136",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_8c6976e5b5": {
+      "rule_id": "learned_8c6976e5b5",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_8c2380e1a2": {
+      "rule_id": "learned_8c2380e1a2",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_f29a448b78": {
+      "rule_id": "learned_f29a448b78",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_e45221fa88": {
+      "rule_id": "learned_e45221fa88",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_9350f8d594": {
+      "rule_id": "learned_9350f8d594",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_d26a47097d": {
+      "rule_id": "learned_d26a47097d",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_ee69b0fbbb": {
+      "rule_id": "learned_ee69b0fbbb",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_48c013747c": {
+      "rule_id": "learned_48c013747c",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_0438502ecd": {
+      "rule_id": "learned_0438502ecd",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_9dec0f724d": {
+      "rule_id": "learned_9dec0f724d",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_c975642c89": {
+      "rule_id": "learned_c975642c89",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_8a19624f54": {
+      "rule_id": "learned_8a19624f54",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_0736fd5b7c": {
+      "rule_id": "learned_0736fd5b7c",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_c8ada28e24": {
+      "rule_id": "learned_c8ada28e24",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_fefe6884db": {
+      "rule_id": "learned_fefe6884db",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_682fbae20f": {
+      "rule_id": "learned_682fbae20f",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_95557c5cb9": {
+      "rule_id": "learned_95557c5cb9",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_c1033a12da": {
+      "rule_id": "learned_c1033a12da",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_86bec3c7fa": {
+      "rule_id": "learned_86bec3c7fa",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_e1db086175": {
+      "rule_id": "learned_e1db086175",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_966277a3f0": {
+      "rule_id": "learned_966277a3f0",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_credentials_refined_9c0874f9": {
+      "rule_id": "learned_credentials_refined_9c0874f9",
+      "rule_version": "v2",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_shell_backslash_b8d9f6f0": {
+      "rule_id": "learned_shell_backslash_b8d9f6f0",
+      "rule_version": "v2",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_ssrf_private_ip_f0f513ef": {
+      "rule_id": "learned_ssrf_private_ip_f0f513ef",
+      "rule_version": "v2",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_ws_access_key_6aae5190": {
+      "rule_id": "learned_ws_access_key_6aae5190",
+      "rule_version": "v2",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_ws_compressed_92a51c41": {
+      "rule_id": "learned_ws_compressed_92a51c41",
+      "rule_version": "v2",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_fn2_901c5c0e": {
+      "rule_id": "learned_fn2_901c5c0e",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_fn2_5cc4ebab": {
+      "rule_id": "learned_fn2_5cc4ebab",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_fn2_87b049ec": {
+      "rule_id": "learned_fn2_87b049ec",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_fn2_ffd6a149": {
+      "rule_id": "learned_fn2_ffd6a149",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_fn3_response_injection_61246db5": {
+      "rule_id": "learned_fn3_response_injection_61246db5",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_fn3_ws_fragment_61e29d33": {
+      "rule_id": "learned_fn3_ws_fragment_61e29d33",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_r4_5cc4ebab": {
+      "rule_id": "learned_r4_5cc4ebab",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_r5_75434218": {
+      "rule_id": "learned_r5_75434218",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_15223b63a4": {
+      "rule_id": "learned_15223b63a4",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_etc_shadow_access": {
+      "rule_id": "learned_etc_shadow_access",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "learned_aws_secret_access_key_v2": {
+      "rule_id": "learned_aws_secret_access_key_v2",
+      "rule_version": "v1",
+      "rule_content": {},
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    }
+  }
+}

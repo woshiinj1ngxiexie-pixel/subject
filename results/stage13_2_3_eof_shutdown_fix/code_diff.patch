@@ -1,0 +1,21 @@
+--- proxy_stdio.py.bak.stage13_2_3_pre	2026-12-08 12:30:36.625647097 +0000
++++ proxy_stdio.py	2026-12-08 12:30:46.439646440 +0000
+@@ -638,6 +638,18 @@
+             if writer:
+                 writer.write((out_str + "\n").encode("utf-8"))
+ 
++        # Client stdin EOF：關閉對應 Server 的 stdin writer，讓 Server 收到 EOF
++        # 並自行退出；隨後 Server.stdout 達 EOF，_server_to_hermes_single 亦結束，
++        # 使 asyncio.gather 能完成，Proxy 能自行退出。
++        writer = self.server_writers.get("default")
++        if writer is not None:
++            try:
++                writer.close()
++                await writer.wait_closed()
++            except Exception:
++                pass
++            self.server_writers["default"] = None
++
+     async def _server_to_hermes_single(self, server_name: str):
+         while True:
+             line = await self.server_procs[server_name].stdout.readline()

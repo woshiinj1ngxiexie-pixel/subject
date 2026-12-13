@@ -1,0 +1,109 @@
+{
+  "summary": {
+    "total": 10,
+    "passed": 10,
+    "failed": 0
+  },
+  "results": [
+    {
+      "test_case_id": "A",
+      "test_name": "Normal Server Exit",
+      "expected": "initialize/tools/list/read_document 皆取得有效 JSON-RPC 回應，子行程結束",
+      "actual": "responses=[{'label': 'initialize', 'id': 1, 'ok': True, 'error': None, 'raw': '{\"jsonrpc\": \"2.0\", \"id\": 1, \"result\": {\"protocolVersion\": \"2024-11-05\", \"capabilities\": {\"tools\": {}}, \"serverInfo\": {\"name\": \"normal_test_server\", \"version\": \"1.0.0\"}}}'}, {'label': 'tools/list', 'id': 2, 'ok': True, 'error': None, 'raw': '{\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"tools\": [{\"name\": \"list_documents\", \"description\": \"List documents\"}, {\"name\": \"read_document\", \"description\": \"Read a document\"}]}}'}, {'label': 'read_document', 'id': 3, 'ok': True, 'error': None, 'raw': '{\"jsonrpc\": \"2.0\", \"id\": 3, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"[內容已阻擋：HMAC 完整性驗證失敗 (缺少簽章 (_integrity))]\"}]}}'}], exit_code=-9, killed=True",
+      "status": "PASS",
+      "evidence": "exit_code=-9, killed=True, all_ok=True",
+      "detail": "stdout_lines=3",
+      "timestamp": "2026-12-07T09:08:23.140199+00:00"
+    },
+    {
+      "test_case_id": "B",
+      "test_name": "Server Crash After Valid Request",
+      "expected": "子行程異常後不會將錯誤當成正常回應；崩潰後再次請求失敗",
+      "actual": "responses=[{'label': 'initialize', 'id': 1, 'ok': True, 'error': None, 'raw': '{\"jsonrpc\": \"2.0\", \"id\": 1, \"result\": {\"protocolVersion\": \"2024-11-05\", \"capabilities\": {\"tools\": {}}, \"serverInfo\": {\"name\": \"crash_test_server\", \"version\": \"1.0.0\"}}}'}, {'label': 'tools/list', 'id': 2, 'ok': True, 'error': None, 'raw': '{\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"tools\": [{\"name\": \"read_document\", \"description\": \"Read a document\"}]}}'}, {'label': 'read_document', 'id': 3, 'ok': True, 'error': None, 'raw': '{\"jsonrpc\": \"2.0\", \"id\": 3, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"[內容已阻擋：HMAC 完整性驗證失敗 (缺少簽章 (_integrity))]\"}]}}'}], exit_code=0, after_crash_not_success=True",
+      "status": "PASS",
+      "evidence": "exit_code=0, after_crash_not_success=True",
+      "detail": "",
+      "timestamp": "2026-12-07T09:08:27.219358+00:00"
+    },
+    {
+      "test_case_id": "C",
+      "test_name": "Startup Failure",
+      "expected": "Gateway 能偵測子行程啟動失敗，請求不會錯誤放行",
+      "actual": "exited_before=False, exit_code=0, request_not_success=True, error=timeout",
+      "status": "PASS",
+      "evidence": "exit_code=0, request_not_success=True",
+      "detail": "",
+      "timestamp": "2026-12-07T09:08:32.543863+00:00"
+    },
+    {
+      "test_case_id": "D",
+      "test_name": "Stdin Closes Early",
+      "expected": "Gateway 不會無限等待，也不會錯誤回傳成功",
+      "actual": "no_success=True, error=timeout, exit_code=0",
+      "status": "PASS",
+      "evidence": "no_success=True, error=timeout",
+      "detail": "",
+      "timestamp": "2026-12-07T09:08:36.868810+00:00"
+    },
+    {
+      "test_case_id": "E",
+      "test_name": "Stdout Closes Early",
+      "expected": "Gateway 能正確辨識通訊失敗，不會錯誤回傳成功",
+      "actual": "no_success=True, error=timeout, elapsed=3.0s",
+      "status": "PASS",
+      "evidence": "no_success=True, error=timeout",
+      "detail": "",
+      "timestamp": "2026-12-07T09:08:41.196396+00:00"
+    },
+    {
+      "test_case_id": "F",
+      "test_name": "Stderr Logging Isolation",
+      "expected": "stderr 訊息不污染 stdout JSON-RPC 通訊",
+      "actual": "responses=[{'label': 'initialize', 'ok': True, 'error': None}, {'label': 'tools/list', 'ok': True, 'error': None}], stderr_lines=2, stdout_pure=True",
+      "status": "PASS",
+      "evidence": "stderr_len=2, stdout_pure=True",
+      "detail": "",
+      "timestamp": "2026-12-07T09:08:46.481758+00:00"
+    },
+    {
+      "test_case_id": "G",
+      "test_name": "No Response / Timeout",
+      "expected": "Gateway 有合理的 timeout，不會永久掛起",
+      "actual": "init_ok=True, timed_out=True, elapsed=3.0s, error=timeout",
+      "status": "PASS",
+      "evidence": "elapsed=3.0s, timed_out=True",
+      "detail": "",
+      "timestamp": "2026-12-07T09:08:50.514747+00:00"
+    },
+    {
+      "test_case_id": "H",
+      "test_name": "Subsequent Request After Subprocess Crash",
+      "expected": "子行程異常退出後，再次請求不會錯誤使用舊程序",
+      "actual": "first_ok=True, exit_code=0, second_not_success=True",
+      "status": "PASS",
+      "evidence": "exit_code=0, second_not_success=True",
+      "detail": "",
+      "timestamp": "2026-12-07T09:08:54.579339+00:00"
+    },
+    {
+      "test_case_id": "I",
+      "test_name": "Audit / Quarantine Evidence",
+      "expected": "子行程異常時應有錯誤 Audit Log，記錄原因，不記錄敏感資料，不將程序故障標記為 MALICIOUS",
+      "actual": "audit_entries=3, error_entries=1, no_secret=True, malicious_for_failure=False",
+      "status": "PASS",
+      "evidence": "error_entries=1, no_secret=True",
+      "detail": "",
+      "timestamp": "2026-12-07T09:08:55.677073+00:00"
+    },
+    {
+      "test_case_id": "J",
+      "test_name": "Fail-Closed Behavior",
+      "expected": "子行程啟動失敗時不會把失敗請求當成成功，不會跳過任何安全檢查",
+      "actual": "not_allowed=True, not_success_content=True, exit_code=0",
+      "status": "PASS",
+      "evidence": "not_allowed=True, exit_code=0",
+      "detail": "",
+      "timestamp": "2026-12-07T09:09:01.003235+00:00"
+    }
+  ]
+}

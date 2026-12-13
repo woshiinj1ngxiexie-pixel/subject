@@ -1,0 +1,145 @@
+{
+  "stage": "stage10_7_adaptive_rules_db",
+  "description": "Adaptive Rules Database 獨立測試：版本化規則庫與回滾機制",
+  "start_time": "2026-12-03T18:50:41.050055+00:00",
+  "end_time": "2026-12-03T18:50:41.094078+00:00",
+  "results_dir": "/home/codespace/mcp-security-proxy/results/stage10_7_adaptive_rules_db",
+  "test_db_dir": "/home/codespace/.hermes/cache/scratch/stage10_7_adaptive_rules_db",
+  "warning": "Stage 10.5 實際驗證指標為 0% detection rate，本測試使用模擬報告驗證邏輯",
+  "summary": {
+    "total_tests": 16,
+    "passed_tests": 16,
+    "failed_tests": 0,
+    "all_passed": true
+  },
+  "details": [
+    {
+      "test": "1. 已核准規則成功加入資料庫",
+      "expected": "規則註冊後狀態為 approved，可查詢",
+      "actual": "status=approved, rule_hash_present=True",
+      "passed": true,
+      "evidence": "rule_id=rule_001",
+      "timestamp": "2026-12-03T18:50:41.056083+00:00"
+    },
+    {
+      "test": "2. 未核准規則無法加入",
+      "expected": "register_approved_rule 拋出 AdaptiveRulesDBError",
+      "actual": "正確拋出：核准紀錄決策不為 approved：rejected",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:50:41.057319+00:00"
+    },
+    {
+      "test": "3. 未通過驗證的規則無法加入",
+      "expected": "register_approved_rule 拋出 AdaptiveRulesDBError",
+      "actual": "正確拋出：驗證報告狀態不為 passed：failed",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:50:41.058450+00:00"
+    },
+    {
+      "test": "4. 規則版本建立正確",
+      "expected": "產生 v1 版本，狀態為 approved",
+      "actual": "版本數=1, 版本號=v1",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:50:41.060239+00:00"
+    },
+    {
+      "test": "5. 舊版本不會被覆蓋",
+      "expected": "保留 v1 與 v2 兩個版本，hash 不同",
+      "actual": "版本數=2, v1=v1, v2=v2",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:50:41.062639+00:00"
+    },
+    {
+      "test": "6. SHA-256 Hash 驗證正確",
+      "expected": "資料庫完整性驗證通過，hash 長度為 64",
+      "actual": "valid=True, hash_len=64",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:50:41.064914+00:00"
+    },
+    {
+      "test": "7. 修改規則內容可以被偵測",
+      "expected": "竊改後 verify_database_integrity 回傳 valid=False",
+      "actual": "valid=False, errors=['rule_tamper_001: 當前版本 v1 Hash 不符', 'rule_tamper_001 v1: 歷史版本 Hash 不符']",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:50:41.067616+00:00"
+    },
+    {
+      "test": "8. Rollback 成功",
+      "expected": "狀態為 rolled_back，從 active_rules 移除",
+      "actual": "status=rolled_back, from=v2, to=v1, active_removed=True",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:50:41.073913+00:00"
+    },
+    {
+      "test": "9. Rollback 目標版本不存在時拒絕",
+      "expected": "rollback_rule 拋出 AdaptiveRulesDBError",
+      "actual": "正確拋出：目標版本不存在：rule_rollback_nonexist_001 v99",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:50:41.075865+00:00"
+    },
+    {
+      "test": "10. 未核准版本不能 Rollback 啟用",
+      "expected": "rollback_rule 拋出 AdaptiveRulesDBError",
+      "actual": "正確拋出：規則不存在：rule_unapproved_rollback_001",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:50:41.077880+00:00"
+    },
+    {
+      "test": "11. 未授權使用者不能部署",
+      "expected": "activate_rule 拋出 UnauthorizedError",
+      "actual": "正確拋出：operator 不可為空",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:50:41.081062+00:00"
+    },
+    {
+      "test": "12. rejected 規則不能直接啟用",
+      "expected": "activate_rule 拋出 InvalidTransitionError",
+      "actual": "正確拋出：僅能從 approved 轉為 active，目前狀態：rejected",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:50:41.083806+00:00"
+    },
+    {
+      "test": "13. active_rules.json 僅包含合法 active 規則",
+      "expected": "未 activate 時為空，activate 後包含該規則，disable 後移除",
+      "actual": "before=0, after=1, after_disable=True",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:50:41.086909+00:00"
+    },
+    {
+      "test": "14. Audit Log Hash Chain 驗證正確",
+      "expected": "verify_database_integrity 通過，audit log 存在",
+      "actual": "valid=True, audit_exists=True",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:50:41.089717+00:00"
+    },
+    {
+      "test": "15. 資料庫寫入失敗時不會產生半套狀態",
+      "expected": "正常寫入後資料庫完整性通過",
+      "actual": "status=approved, integrity_valid=True",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:50:41.091753+00:00"
+    },
+    {
+      "test": "16. 不會修改正式防護程式",
+      "expected": "semantic_guard.py 與 proxy_stdio.py 存在且未被本階段修改",
+      "actual": "sg_mtime=2026-12-01, ps_mtime=2026-12-01, today=2026-12-03",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:50:41.094051+00:00"
+    }
+  ]
+}

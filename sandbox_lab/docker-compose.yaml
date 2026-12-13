@@ -1,0 +1,92 @@
+# docker-compose.yaml — MCP Security Sandbox Lab 容器隔離
+# 啟動：docker compose up -d   停止：docker compose down
+# 注意：本環境下 ./start.sh 採用原生 Python 執行（可靠），
+# docker-compose 僅提供容器隔離選項，兩者互不衝突。
+services:
+  sandbox-llm:
+    build: .
+    container_name: sandbox-llm
+    ports:
+      - "127.0.0.1:9102:9102"
+    command: python3 sandbox_llm/sandbox_llm_server.py
+    user: "1000:1000"
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /run/sandbox-llm
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+    cpus: "0.5"
+    networks:
+      - sandbox-net
+
+  sandbox-gateway:
+    build: .
+    container_name: sandbox-gateway
+    ports:
+      - "127.0.0.1:9101:9101"
+    command: python3 gateway/v5_gateway_server.py
+    depends_on:
+      - sandbox-llm
+      - mock-mcp-server
+    user: "1000:1000"
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /run/sandbox-gateway
+      - /app/sandbox_lab/gateway/data
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+    cpus: "0.5"
+    environment:
+      MCP_GUARD_MODE: "on"
+      SANDBOX_GATEWAY_PORT: "9101"
+      SANDBOX_LLM_PORT: "9102"
+    networks:
+      - sandbox-net
+
+  mock-mcp-server:
+    build: .
+    container_name: mock-mcp-server
+    command: python3 mock_servers/mock_file_server.py
+    user: "1000:1000"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    cpus: "0.25"
+    networks:
+      - sandbox-net
+
+  sandbox-controller:
+    build: .
+    container_name: sandbox-controller
+    command: python3 controller/sandbox_controller.py run_test
+    depends_on:
+      - sandbox-gateway
+    user: "1000:1000"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    cpus: "0.5"
+    volumes:
+      - ./logs:/app/sandbox_lab/logs
+      - ./reports:/app/sandbox_lab/reports
+      - ./data:/app/sandbox_lab/data
+    networks:
+      - sandbox-net
+
+networks:
+  sandbox-net:
+    driver: bridge
+    internal: true

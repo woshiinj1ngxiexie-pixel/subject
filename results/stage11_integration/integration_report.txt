@@ -1,0 +1,34 @@
+Stage 11 Adaptive Threat Learning 整合測試報告
+==================================================
+開始時間：2026-12-03T19:10:16.941515+00:00
+結束時間：2026-12-03T19:10:17.213961+00:00
+
+已知限制：
+- Stage 10.5 實際驗證指標為 0% detection rate，候補規則數為 0
+- 本測試使用模擬的 validation_report 與 approval_record 驗證整合邏輯
+- Full Hermes E2E 未執行（port 8765 已被現行 Hermes Gateway 佔用）
+
+測試結果表：
+| 測試項目 | 預期結果 | 實際結果 | 是否通過 |
+| 1. 完整 Pipeline 正常執行 | 所有階段正常執行，規則從收集到部署完成 | collect=True, analyze=True, generate=True, validate=True, approve=True, register=True, activate=True | 通過 |
+| 2. 案例能傳遞至 Threat Analyzer | 收集的案例能被 Threat Analyzer 讀取並分析 | case_id=235a34c20166c0fbd7ead5ee5d67bca5, analyses_count=1 | 通過 |
+| 3. Threat Pattern 能傳遞至 Rule Generator | Rule Generator 能讀取 Threat Analyzer 的 staging 結果 | loaded_count=1, pattern_id=pat_test_001 | 通過 |
+| 4. 候補規則能傳遞至 Rule Validator | Rule Validator 能讀取 Rule Generator 的 staging 結果 | loaded_count=1, rule_id=rule_001 | 通過 |
+| 5. 驗證失敗時停止流程 | failed 驗證報告的規則不可核准，流程停止 | exception_raised=True | 通過 |
+| 6. insufficient_data 時停止流程 | insufficient_data 驗證報告的規則不可核准，流程停止 | exception_raised=True | 通過 |
+| 7. 未核准規則無法註冊 | rejected 核准紀錄的規則不可註冊 | exception_raised=True | 通過 |
+| 8. 未授權操作無法啟用規則 | 空 operator 應拋出例外，規則無法啟用 | exception_raised=True | 通過 |
+| 9. Audit Event 完整 | 所有重要操作都有 Audit Event，包含 CASE_COLLECTED, RULE_GENERATED, RULE_APPROVED, RULE_REGISTERED | event_types=[None, 'CASE_COLLECTED', 'RULE_APPROVED', 'RULE_REGISTERED', None, 'RULE_GENERATED'], all_present=True | 通過 |
+| 10. 模組之間的 Hash 與 ID 能正確對應 | rule_id 和 rule_hash 在模組間正確對應 | rule_id=rule_hash_001, hash_len=64, db_hash=a9c3a4cfab20898c...b772c0c5440eeca2 | 通過 |
+| 11. 中途發生錯誤時不產生半套狀態 | 重複註冊建立新版本 v2，規則狀態保持一致，無半套狀態 | reg_ok=True, v2_created=True, state_consistent=True, versions=2 | 通過 |
+| 12. 不修改正式防護程式 | semantic_guard.py 與 proxy_stdio.py 存在且未被本階段修改 | sg_mtime=2026-12-01, ps_mtime=2026-12-01, today=2026-12-03 | 通過 |
+
+整體結果：全部通過 (12/12)
+
+安全遵守：
+- 未修改 semantic_guard.py 或正式防護程式
+- 未覆蓋 Stage 5～10.8 的既有結果
+- 未進行 A/B 實驗、未訓練模型、未啟用正式規則
+- 不自動核准規則、不自動啟用規則
+- 每個重要操作都有 Audit Event
+- 模組失敗時正確停止，不跳過安全閘門

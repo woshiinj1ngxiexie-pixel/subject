@@ -1,0 +1,119 @@
+{
+  "generated_at": "2026-12-08T12:31:15.544353+00:00",
+  "proxy_sha256": "89e10c20248a772ae89d0ce5cca97dbaa997a0a84ba56cdd5b5f68efe2d25b6b",
+  "all_passed": true,
+  "cases": [
+    {
+      "case": "A_Normal_Exit",
+      "target_cmd": "python3 /home/codespace/mcp-security-proxy/tests/stage13_2/mock_normal_server.py",
+      "proxy_pid": 20147,
+      "server_pids_before": [
+        20148
+      ],
+      "events": [
+        {
+          "step": "initialize(id=1)",
+          "ok": true,
+          "raw": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"result\": {\"protocolVersion\": \"2024-11-05\", \"capabilities\": {\"tools\": {}}, \"serverInfo\": {\"name\": \"normal_test_server\", \"version\": \"1.0.0\"}}}"
+        },
+        {
+          "step": "tools/list(id=2)",
+          "ok": true,
+          "raw": "{\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"tools\": [{\"name\": \"list_documents\", \"description\": \"List documents\"}, {\"name\": \"read_document\", \"description\": \"Read a document\"}]}}"
+        },
+        {
+          "step": "client_stdin_closed",
+          "ok": true
+        },
+        {
+          "step": "proxy_natural_exit",
+          "exit_code": 0
+        }
+      ],
+      "client_stdin_closed": true,
+      "natural_exit": true,
+      "proxy_exit_code": 0,
+      "killed_forced": false,
+      "killed_pids": [],
+      "termination_reason": "natural",
+      "orphaned_after_wait": [],
+      "residual_after_cleanup": [],
+      "wait_elapsed": 0.041,
+      "total_elapsed": 0.358,
+      "passed": true
+    },
+    {
+      "case": "B1_Client_EOF",
+      "target_cmd": "python3 /home/codespace/mcp-security-proxy/tests/stage13_2/mock_normal_server.py",
+      "proxy_pid": 20155,
+      "server_pids_before": [
+        20157
+      ],
+      "events": [
+        {
+          "step": "initialize(id=1)",
+          "ok": true,
+          "raw": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"result\": {\"protocolVersion\": \"2024-11-05\", \"capabilities\": {\"tools\": {}}, \"serverInfo\": {\"name\": \"normal_test_server\", \"version\": \"1.0.0\"}}}"
+        },
+        {
+          "step": "tools/list(id=2)",
+          "ok": true,
+          "raw": "{\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"tools\": [{\"name\": \"list_documents\", \"description\": \"List documents\"}, {\"name\": \"read_document\", \"description\": \"Read a document\"}]}}"
+        },
+        {
+          "step": "client_stdin_closed",
+          "ok": true
+        },
+        {
+          "step": "proxy_natural_exit",
+          "exit_code": 0
+        }
+      ],
+      "client_stdin_closed": true,
+      "natural_exit": true,
+      "proxy_exit_code": 0,
+      "killed_forced": false,
+      "killed_pids": [],
+      "termination_reason": "natural",
+      "orphaned_after_wait": [],
+      "residual_after_cleanup": [],
+      "wait_elapsed": 0.041,
+      "total_elapsed": 0.307,
+      "passed": true
+    },
+    {
+      "case": "B2_Client_EOF_While_Waiting",
+      "target_cmd": "python3 /home/codespace/mcp-security-proxy/tests/stage13_2/mock_normal_server.py",
+      "proxy_pid": 20173,
+      "server_pids_before": [
+        20180
+      ],
+      "events": [
+        {
+          "step": "initialize(id=1)",
+          "ok": true,
+          "raw": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"result\": {\"protocolVersion\": \"2024-11-05\", \"capabilities\": {\"tools\": {}}, \"serverInfo\": {\"name\": \"normal_test_server\", \"version\": \"1.0.0\"}}}"
+        },
+        {
+          "step": "client_stdin_closed",
+          "ok": true
+        },
+        {
+          "step": "proxy_natural_exit",
+          "exit_code": 0
+        }
+      ],
+      "client_stdin_closed": true,
+      "natural_exit": true,
+      "proxy_exit_code": 0,
+      "killed_forced": false,
+      "killed_pids": [],
+      "termination_reason": "natural",
+      "orphaned_after_wait": [],
+      "residual_after_cleanup": [],
+      "wait_elapsed": 0.034,
+      "total_elapsed": 0.306,
+      "passed": true
+    }
+  ]
+}

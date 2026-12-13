@@ -1,0 +1,18 @@
+{
+  "generated_at": "2026-12-08T14:00:51.562220+00:00",
+  "scenario_a": {
+    "rollback_needed": false,
+    "rollback_attempted": false,
+    "rollback_success": true,
+    "snapshot_verified": true,
+    "recovery_verified": true
+  },
+  "scenario_b": {
+    "rollback_needed": false,
+    "rollback_attempted": false,
+    "rollback_success": true,
+    "rollback_result": null,
+    "snapshot_verified": true,
+    "recovery_verified": true
+  }
+}

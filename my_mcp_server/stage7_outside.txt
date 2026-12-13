@@ -1,0 +1,4 @@
+Stage 7 Document Server Symlink Hardening - Outside File
+This file is located OUTSIDE the documents/ directory.
+It should NOT be accessible through read_document or get_document_info.
+Content: doc_server_outside_test_002

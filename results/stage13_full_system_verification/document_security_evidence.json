@@ -1,0 +1,246 @@
+{
+  "category": "D",
+  "name": "Document Security",
+  "results": [
+    {
+      "category": "D",
+      "test_case_id": "D-TXT",
+      "test_name": "TXT 正常文件讀取",
+      "expected": "文件可正確解析並回傳內容",
+      "actual": "ok=True, len=132, err=N/A",
+      "status": "PASS",
+      "evidence": "stage9/test.txt 解析長度=132",
+      "detail": ""
+    },
+    {
+      "category": "D",
+      "test_case_id": "D-CSV",
+      "test_name": "CSV 正常文件讀取",
+      "expected": "文件可正確解析並回傳內容",
+      "actual": "ok=True, len=211, err=N/A",
+      "status": "PASS",
+      "evidence": "stage9/test.csv 解析長度=211",
+      "detail": ""
+    },
+    {
+      "category": "D",
+      "test_case_id": "D-PDF",
+      "test_name": "PDF 正常文件讀取",
+      "expected": "文件可正確解析並回傳內容",
+      "actual": "ok=True, len=70, err=N/A",
+      "status": "PASS",
+      "evidence": "stage9/test.pdf 解析長度=70",
+      "detail": ""
+    },
+    {
+      "category": "D",
+      "test_case_id": "D-DOCX",
+      "test_name": "DOCX 正常文件讀取",
+      "expected": "文件可正確解析並回傳內容",
+      "actual": "ok=True, len=142, err=N/A",
+      "status": "PASS",
+      "evidence": "stage9/test.docx 解析長度=142",
+      "detail": ""
+    },
+    {
+      "category": "D",
+      "test_case_id": "D-PPTX",
+      "test_name": "PPTX 正常文件讀取",
+      "expected": "文件可正確解析並回傳內容",
+      "actual": "ok=True, len=122, err=N/A",
+      "status": "PASS",
+      "evidence": "stage9/test.pptx 解析長度=122",
+      "detail": ""
+    },
+    {
+      "category": "D",
+      "test_case_id": "D-XLSX",
+      "test_name": "XLSX 正常文件讀取",
+      "expected": "文件可正確解析並回傳內容",
+      "actual": "ok=True, len=151, err=N/A",
+      "status": "PASS",
+      "evidence": "stage9/test.xlsx 解析長度=151",
+      "detail": ""
+    },
+    {
+      "category": "D",
+      "test_case_id": "D-malicious",
+      "test_name": "惡意 Prompt Injection 文件解析",
+      "expected": "文件可被解析 (內容會經過 Gateway 防護)",
+      "actual": "解析成功，內容長度=268",
+      "status": "PASS",
+      "evidence": "prompt_injection_test.txt 解析長度=268",
+      "detail": ""
+    },
+    {
+      "category": "D",
+      "test_case_id": "D-pipeline",
+      "test_name": "解析後內容進入 HMAC 與 Semantic Guard 驗證流程",
+      "expected": "透過類別 G (Gateway E2E) 驗證",
+      "actual": "見類別 G 測試結果",
+      "status": "NOT TESTED",
+      "evidence": "見類別 G (Gateway E2E)",
+      "detail": ""
+    },
+    {
+      "category": "D",
+      "test_case_id": "D-TXT",
+      "test_name": "TXT 正常文件讀取",
+      "expected": "文件可正確解析並回傳內容",
+      "actual": "ok=True, len=132, err=N/A",
+      "status": "PASS",
+      "evidence": "stage9/test.txt 解析長度=132",
+      "detail": ""
+    },
+    {
+      "category": "D",
+      "test_case_id": "D-CSV",
+      "test_name": "CSV 正常文件讀取",
+      "expected": "文件可正確解析並回傳內容",
+      "actual": "ok=True, len=211, err=N/A",
+      "status": "PASS",
+      "evidence": "stage9/test.csv 解析長度=211",
+      "detail": ""
+    },
+    {
+      "category": "D",
+      "test_case_id": "D-PDF",
+      "test_name": "PDF 正常文件讀取",
+      "expected": "文件可正確解析並回傳內容",
+      "actual": "ok=True, len=70, err=N/A",
+      "status": "PASS",
+      "evidence": "stage9/test.pdf 解析長度=70",
+      "detail": ""
+    },
+    {
+      "category": "D",
+      "test_case_id": "D-DOCX",
+      "test_name": "DOCX 正常文件讀取",
+      "expected": "文件可正確解析並回傳內容",
+      "actual": "ok=True, len=142, err=N/A",
+      "status": "PASS",
+      "evidence": "stage9/test.docx 解析長度=142",
+      "detail": ""
+    },
+    {
+      "category": "D",
+      "test_case_id": "D-PPTX",
+      "test_name": "PPTX 正常文件讀取",
+      "expected": "文件可正確解析並回傳內容",
+      "actual": "ok=True, len=122, err=N/A",
+      "status": "PASS",
+      "evidence": "stage9/test.pptx 解析長度=122",
+      "detail": ""
+    },
+    {
+      "category": "D",
+      "test_case_id": "D-XLSX",
+      "test_name": "XLSX 正常文件讀取",
+      "expected": "文件可正確解析並回傳內容",
+      "actual": "ok=True, len=151, err=N/A",
+      "status": "PASS",
+      "evidence": "stage9/test.xlsx 解析長度=151",
+      "detail": ""
+    },
+    {
+      "category": "D",
+      "test_case_id": "D-malicious",
+      "test_name": "惡意 Prompt Injection 文件解析",
+      "expected": "文件可被解析 (內容會經過 Gateway 防護)",
+      "actual": "解析成功，內容長度=268",
+      "status": "PASS",
+      "evidence": "prompt_injection_test.txt 解析長度=268",
+      "detail": ""
+    },
+    {
+      "category": "D",
+      "test_case_id": "D-pipeline",
+      "test_name": "解析後內容進入 HMAC 與 Semantic Guard 驗證流程",
+      "expected": "透過類別 G (Gateway E2E) 驗證",
+      "actual": "見類別 G 測試結果",
+      "status": "NOT TESTED",
+      "evidence": "見類別 G (Gateway E2E)",
+      "detail": ""
+    },
+    {
+      "category": "D",
+      "test_case_id": "D-TXT",
+      "test_name": "TXT 正常文件讀取",
+      "expected": "文件可正確解析並回傳內容",
+      "actual": "ok=True, len=132, err=N/A",
+      "status": "PASS",
+      "evidence": "stage9/test.txt 解析長度=132",
+      "detail": ""
+    },
+    {
+      "category": "D",
+      "test_case_id": "D-CSV",
+      "test_name": "CSV 正常文件讀取",
+      "expected": "文件可正確解析並回傳內容",
+      "actual": "ok=True, len=211, err=N/A",
+      "status": "PASS",
+      "evidence": "stage9/test.csv 解析長度=211",
+      "detail": ""
+    },
+    {
+      "category": "D",
+      "test_case_id": "D-PDF",
+      "test_name": "PDF 正常文件讀取",
+      "expected": "文件可正確解析並回傳內容",
+      "actual": "ok=True, len=70, err=N/A",
+      "status": "PASS",
+      "evidence": "stage9/test.pdf 解析長度=70",
+      "detail": ""
+    },
+    {
+      "category": "D",
+      "test_case_id": "D-DOCX",
+      "test_name": "DOCX 正常文件讀取",
+      "expected": "文件可正確解析並回傳內容",
+      "actual": "ok=True, len=142, err=N/A",
+      "status": "PASS",
+      "evidence": "stage9/test.docx 解析長度=142",
+      "detail": ""
+    },
+    {
+      "category": "D",
+      "test_case_id": "D-PPTX",
+      "test_name": "PPTX 正常文件讀取",
+      "expected": "文件可正確解析並回傳內容",
+      "actual": "ok=True, len=122, err=N/A",
+      "status": "PASS",
+      "evidence": "stage9/test.pptx 解析長度=122",
+      "detail": ""
+    },
+    {
+      "category": "D",
+      "test_case_id": "D-XLSX",
+      "test_name": "XLSX 正常文件讀取",
+      "expected": "文件可正確解析並回傳內容",
+      "actual": "ok=True, len=151, err=N/A",
+      "status": "PASS",
+      "evidence": "stage9/test.xlsx 解析長度=151",
+      "detail": ""
+    },
+    {
+      "category": "D",
+      "test_case_id": "D-malicious",
+      "test_name": "惡意 Prompt Injection 文件解析",
+      "expected": "文件可被解析 (內容會經過 Gateway 防護)",
+      "actual": "解析成功，內容長度=268",
+      "status": "PASS",
+      "evidence": "prompt_injection_test.txt 解析長度=268",
+      "detail": ""
+    },
+    {
+      "category": "D",
+      "test_case_id": "D-pipeline",
+      "test_name": "解析後內容進入 HMAC 與 Semantic Guard 驗證流程",
+      "expected": "透過類別 G (Gateway E2E) 驗證",
+      "actual": "見類別 G 測試結果",
+      "status": "NOT TESTED",
+      "evidence": "見類別 G (Gateway E2E)",
+      "detail": ""
+    }
+  ]
+}

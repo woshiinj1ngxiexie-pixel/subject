@@ -1,0 +1,33 @@
+Stage 10.5 Rule Validator 測試報告
+==================================================
+開始時間：2026-12-03T18:36:16.871761+00:00
+結束時間：2026-12-03T18:36:17.316408+00:00
+
+測試結果表：
+| 測試項目 | 預期結果 | 實際結果 | 是否通過 |
+| 1. Baseline 正常載入 | semantic_guard.py 規則可匯入且 scan 正常運作 | malicious_patterns=33, suspicious_patterns=16, scan_safe=True | 通過 |
+| 2. Candidate 正常載入 | 候補規則可從 JSON 載入 | 載入數量=1, 第一條 rule_id=test_rule_001 | 通過 |
+| 3. 候補規則不會修改正式規則 | baseline 規則數量在驗證後不變 | baseline_malicious 前=33 後=33, baseline_suspicious 前=16 後=16 | 通過 |
+| 4. Detection Rate 計算正確 | TP=2, FN=1, detection_rate=2/3≈0.6667 | tp=2, fn=1, dr=0.6667, dr_str=66.67% | 通過 |
+| 5. False Positive Rate 計算正確 | FP=1, TN=2, fpr=1/3≈0.3333 | fp=1, tn=2, fpr=0.3333, fpr_str=33.33% | 通過 |
+| 6. False Negative Rate 計算正確 | FN=1, TP=1, fnr=1/2=0.5 | fn=1, tp=1, fnr=0.5, fnr_str=50.00% | 通過 |
+| 7. Precision 計算正確 | TP=2, FP=1, precision=2/3≈0.6667 | tp=2, fp=1, precision=0.6667, p_str=66.67% | 通過 |
+| 8. 分母為零時回報 N/A | malicious_count=0 時 detection_rate=None, fpr=None, fnr=None, precision=None，字串為 N/A | total_labeled=0, dr=N/A, fpr=N/A, fnr=N/A, p=N/A | 通過 |
+| 9. Regex 語法錯誤會被拒絕 | 語法錯誤的正則表達式 safe=False，syntax_valid=False | patterns=['(unclosed', '[', '(?P<bad>'], 全部被拒絕=True | 通過 |
+| 10. 高風險 Regex 會被拒絕 | (a+)+ 被判定為 high risk，safe=False | safe=False, redos_risk=True, errors=["偵測到高風險 ReDoS 結構：['\\\\)[\\\\*\\\\+]']"] | 通過 |
+| 11. 原始規則回歸測試有效 | 驗證結果包含 baseline 與 candidate 比較，且 baseline 結果非空 | comparison_keys=['baseline_detection_rate', 'candidate_detection_rate', 'baseline_false_positive_rate', 'candidate_false_positive_rate', 'baseline_false_negative_rate'], baseline_results=22 | 通過 |
+| 12. Scan Latency 正確記錄 | baseline 與 candidate 皆有 avg/median/p95/max 延遲 | baseline_avg=0.0248ms, candidate_avg=0.0359ms | 通過 |
+| 13. unknown 樣本不會進入正式指標分母 | total_labeled 僅計算 malicious + benign，unknown 不計入 | total_labeled=1, malicious=1, benign=0 | 通過 |
+| 14. 資料不足時回報 insufficient_data | 測試資料中 malicious>=5 且 benign>=5 視為資料足夠 | malicious=10, benign=10, total=20 | 通過 |
+| 15. 驗證失敗不會啟用規則 | 候補規則狀態保持 pending_validation，未自動變更為 active | 候補規則數=0, 有 active 規則=False | 通過 |
+| 16. 所有驗證結果均有來源紀錄 | 每筆測試結果有 source 與 labeling_basis，驗證結果有時間戳與候補規則來源 | all_have_source=True, has_meta=True, baseline_results=22 | 通過 |
+
+整體結果：全部通過 (16/16)
+
+安全遵守：
+- 未修改 semantic_guard.py 或正式防護程式
+- 未覆蓋 Stage 5～10.4 的既有結果
+- 未進行 A/B 實驗、未訓練模型、未啟用候補規則
+- unknown 樣本不納入正式指標分母
+- 分母為零時回報 N/A
+- 驗證結果只產生報告，不自動啟用規則

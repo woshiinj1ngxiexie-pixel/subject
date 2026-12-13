@@ -1,0 +1,52 @@
+{
+  "generated_at": "2026-12-08T13:52:00+00:00",
+  "project_root": "/home/codespace/mcp-security-proxy",
+  "assessment_summary": {
+    "snapshot_module_ready": true,
+    "unit_tests_passed": 18,
+    "demo_verified": true,
+    "integration_gaps_count": 4
+  },
+  "gaps": [
+    {
+      "id": "GAP-001",
+      "category": "流程控制器",
+      "description": "缺乏串接 Snapshot 模組與 MCP 攻擊測試的實驗流程控制器",
+      "impact": "無法自動執行「建立快照 -> 執行攻擊 -> 比較差異 -> Rollback」的完整閉環",
+      "suggested_fix": "新增 sandbox_experiment_runner.py 作為整合控制器",
+      "priority": "高"
+    },
+    {
+      "id": "GAP-002",
+      "category": "安全判定聯動",
+      "description": "Snapshot 差異結果與 Gateway 安全判定（SAFE/SUSPICIOUS/MALICIOUS）未聯動",
+      "impact": "無法根據安全風險等級自動決定是否執行 Rollback",
+      "suggested_fix": "在 sandbox_experiment_runner.py 中讀取 audit.log 與 proxy 回應，將判定結果與 compare_snapshot 結果關聯",
+      "priority": "高"
+    },
+    {
+      "id": "GAP-003",
+      "category": "攻擊腳本綁定",
+      "description": "現有 MCP 攻擊測試（test_subprocess_failure.py）直接呼叫 proxy_stdio.py，尚未綁定 sandbox/ 作為實驗環境",
+      "impact": "攻擊測試無法在隔離的 sandbox 中執行，可能誤修改正式檔案",
+      "suggested_fix": "新增針對 sandbox 的攻擊測試腳本，或將既有測試的 target_cmd 指向 sandbox 內的 Mock Server",
+      "priority": "中"
+    },
+    {
+      "id": "GAP-004",
+      "category": "實驗紀錄格式",
+      "description": "缺乏標準化的實驗紀錄輸出格式（包含快照名稱、安全判定、差異比較、Rollback 結果）",
+      "impact": "難以審計與追溯每次實驗的完整過程",
+      "suggested_fix": "定義 experiment_record.json 格式，由 sandbox_experiment_runner.py 產出",
+      "priority": "中"
+    }
+  ],
+  "no_modification_required": [
+    "proxy_stdio.py",
+    "gateway_wrapper.py",
+    "semantic_guard.py",
+    "adaptive_rules_loader.py",
+    "ingestion/security_pipeline.py",
+    "ingestion/quarantine.py"
+  ]
+}

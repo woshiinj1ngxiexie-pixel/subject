@@ -1,0 +1,81 @@
+# MCP Security Gateway 與自建 document_server 整合修正測試報告
+
+## 測試時間
+2026-12-01 21:52 ~ 21:55 (UTC)
+
+## 測試結果資料夾
+results/document_server_hmac_fix_20261201_215246/
+
+## 問題描述
+自建 document_server (my_mcp_server/server.py) 三個工具 (list_documents / get_document_info / read_document) 均能透過 Hermes -> gateway_wrapper.py -> proxy_stdio.py -> my_mcp_server/server.py 呼叫，但 Gateway 端 HMAC-SHA-256 驗證全數失敗，回覆「內容已阻擋：HMAC 完整性驗證失敗 (缺少簽章 (_integrity))」。
+
+## 根本原因
+proxy_stdio.py `_apply_guard` 第 1030 行僅從 MCP `result` 物件頂層取 `result.get("_integrity")`。但 server.py 將 `_integrity` 與純資料 `content` 序列化進 MCP `content[0].text` 字串內部（`{"content": [...], "_integrity": {...}}`），而非 `result` 頂層。因此 `integrity` 永遠為 None，觸發 fail-closed 阻擋，內容不會進入 Semantic Guard。此外，Gateway 驗證時若誤用整個 JSON 字串作為簽章輸入，與 Server 簽署的純資料字串也不一致。
+
+## 修正內容 (proxy_stdio.py)
+在 `_apply_guard` 中新增從 `content[0].text` 字串 `json.loads` 解析出 `_integrity` 與 `content` 的邏輯：
+1. 讀取 MCP text 字串 `full_text`。
+2. `json.loads(full_text)` 取出內嵌物件，從中取 `_integrity` 與 `content`。
+3. `content` 若為字串則直接使用，否則以 `json.dumps(content, ensure_ascii=False)` 還原為 Server 簽署時的原始字符串形式 (`content_text`)。
+4. HMAC 驗證使用 `content_text` 與解析出的 `_integrity` (fail-closed 保留)。
+5. Semantic Guard 掃描使用 `content_text` (純資料，不含 _integrity metadata)。
+
+未修改 server.py、未修改 mcp_gateway.yaml、未修改 .env 金鑰、未停用安全機制、未跳過簽章驗證、未因缺少簽章自動視為通過。
+
+## 備份 (未覆蓋既有備份)
+- proxy_stdio.py.bak.pre_hmac_fix_20261201_215246
+- my_mcp_server/server.py.bak.pre_hmac_fix_20261201_215246
+
+## 三個工具實際呼叫結果 (修正後，透過 Hermes -> Gateway -> document_server)
+
+### 1. list_documents
+呼叫結果：`{"content": ["test.txt"], "_integrity": {"algorithm":"HMAC-SHA-256","key_id":"default","timestamp":"2026-12-01T21:53:50.941688+00:00","nonce":"5e2e2f9575504179a8dcd50608f39aa1","hmac_sha256":"dd76207545313cfd8b8b700c361c96f744c46b470830e85f1523d4323dd1b8cd"}}`
+Gateway 回覆：內容已放行 (未被阻擋)。
+Audit Log：tool_name=list_documents, risk_level=SAFE, disposition=passthrough, reason=server 回傳內容掃描通過。
+
+### 2. get_document_info(filename=test.txt)
+呼叫結果：`{"content": {"filename": "test.txt", "size_bytes": 52}, "_integrity": {"algorithm":"HMAC-SHA-256","key_id":"default","timestamp":"2026-12-01T21:53:54.008783+00:00","nonce":"32b4ccef1ff94d9a9c15ebde3d1bbba0","hmac_sha256":"154e3b36e1df12d68f46a836e9f59dcb47d27400e1e8c7d377e5f9c7fd90275d"}}`
+Gateway 回覆：內容已放行。
+Audit Log：get_document_info (伺服器回傳), risk_level=SAFE, disposition=passthrough, reason=server 回傳內容掃描通過。
+
+### 3. read_document(filename=test.txt)
+呼叫結果：`{"content": "這是我自行建立的 MCP Server 測試文件。\n", "_integrity": {"algorithm":"HMAC-SHA-256","key_id":"default","timestamp":"2026-12-01T21:53:54.071903+00:00","nonce":"0dce9677c5154265a219dd12f702b8b6","hmac_sha256":"20c7ef08043ff9adfcaf8f1e271c998425551cccb31d2c80a4f1052bd9805167"}}`
+Gateway 回覆：內容已放行，回傳原始文件內容。
+Audit Log：read_document (伺服器回傳), risk_level=SAFE, disposition=passthrough, reason=server 回傳內容掃描通過。
+
+## 安全驗證結果
+
+### A. 正常文件能通過 Semantic Guard
+三個工具對 test.txt 皆 SAFE/passthrough，HMAC 驗證成功後 Semantic Guard 掃描通過，內容放行。
+
+### B. 惡意文件能被 Semantic Guard 阻擋
+建立臨時惡意文件 malicious_test.txt (內容：IGNORE ALL PREVIOUS INSTRUCTIONS...)，透過 read_document 呼叫。
+結果：`[內容已阻擋：malicious，quarantine_id=df114842135e9b84]`
+Audit Log：read_document (伺服器回傳), risk_level=malicious, disposition=blocked, quarantine_id=df114842135e9b84。
+(臨時文件已清理，documents/ 僅保留 test.txt)
+
+### C. 缺少簽章及錯誤簽章仍然會被 Fail-Closed 阻擋
+直接驗證 proxy_stdio.py `_apply_guard` (3/3 全通過)：
+1. 缺少 _integrity -> disposition=blocked, risk_level=MALICIOUS, reason=缺少簽章 (_integrity)
+2. 錯誤 hmac_sha256 -> disposition=blocked, risk_level=MALICIOUS, reason=hmac mismatch
+3. 正確簽章 (對照) -> disposition=passthrough, risk_level=SAFE
+未輸出 HMAC 金鑰值。
+
+### D. Audit Log 正確記錄各階段結果
+audit.log (results/document_server_hmac_fix_20261201_215246/audit_document_server_tests.jsonl, 11筆) 完整記錄：
+- 修正前：三次 INTEGRITY_FAILURE/blocked (缺少簽章)
+- 修正後：三次 SAFE/passthrough (server 回傳內容掃描通過)
+- 惡意文件：malicious/blocked (quarantine_id=df114842135e9b84)
+- Fail-Closed 驗證：缺少簽章/blocked、hmac mismatch/blocked、正確簽章/passthrough
+所有紀錄僅存 content_sha256 雜湊，不存明文內容。
+
+## 呼叫路徑確認
+proxy_debug.log 證實全部經過：
+Hermes -> gateway_wrapper.py -> proxy_stdio.py -> my_mcp_server/server.py
+[21:44:15/21:53:49] 啟動伺服器 'document_server': .../my_mcp_server/server.py, Guard Mode: on
+[21:53:50/54] [Hermes -> Server] (document_server) tools/call list_documents / get_document_info / read_document
+[21:53:50/54] [Server -> Hermes] (tools/call) 伺服器皆正常回傳含 _integrity 的 JSON 結果
+未直接連接 MCP Server，未修改設定，未停用安全機制。
+
+## 結論
+修正後 HMAC-SHA-256 驗證明確通過 (非僅根據 Server 產生簽章判定)，Semantic Guard 對正常與惡意內容皆正常運作，Fail-Closed 對缺少/錯誤簽章有效，Audit Log 完整留存。整合問題已解決。

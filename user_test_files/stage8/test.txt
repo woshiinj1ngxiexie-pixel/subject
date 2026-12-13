@@ -1,0 +1,4 @@
+Stage 8 Multiformat Test - TXT
+This is a plain text test file for Stage 8 multiformat reading test.
+Content: stage8_txt_test_001
+No sensitive data.

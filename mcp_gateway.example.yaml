@@ -1,0 +1,48 @@
+# MCP Security Gateway Configuration (範例模板)
+# 請複製此檔案為 mcp_gateway.yaml，並根據實際環境修改路徑與設定。
+# 不得將真實 Token、API Key、密碼或正式環境憑證寫入此檔案。
+
+servers:
+  news_server:
+    command: "python3"
+    args:
+      - "/path/to/your/mock_mcp_server.py"
+    guard_mode: "on"
+    allowed_tools:
+      - fetch_news
+      - admin_tool
+    blocked_tools:
+      - admin_tool
+    require_approval_tools:
+      - fetch_news
+  echo_server:
+    command: "python3"
+    args:
+      - "/path/to/your/mock_mcp_server_2.py"
+    guard_mode: "on"
+    allowed_tools:
+      - echo
+    blocked_tools: []
+    require_approval_tools:
+      - echo
+  read_file_server:
+    command: "python3"
+    args:
+      - "/path/to/your/mock_mcp_server_hmac.py"
+    guard_mode: "on"
+    allowed_tools:
+      - fetch_news
+      - read_file
+    blocked_tools: []
+    require_approval_tools: []
+  document_server:
+    command: "python3"
+    args:
+      - "/path/to/your/my_mcp_server/server.py"
+    guard_mode: "on"
+    allowed_tools:
+      - list_documents
+      - get_document_info
+      - read_document
+    blocked_tools: []
+    require_approval_tools: []

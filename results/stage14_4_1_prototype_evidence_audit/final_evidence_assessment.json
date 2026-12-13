@@ -1,0 +1,71 @@
+{
+  "audit_item": "final_evidence_assessment",
+  "audit_date": "2026-12-08",
+  "assessment_items": {
+    "1_independent_feature_extraction": {
+      "question": "獨立特徵提取是否成立？",
+      "status": "VERIFIED",
+      "evidence": "feature_extractor.py 使用獨立的 intent/behavior/context 規則，不引用 Semantic Guard MALICIOUS_PATTERNS/SUSPICIOUS_PATTERNS。從 feature_extraction_results.json 可見，Semantic Guard 判定 SAFE 的 CA-001/CB-001 皆被提取出 data_exfiltration/task_manipulation 等特徵。",
+      "evidence_files": ["feature_extraction_results.json", "feature_evaluation.md"]
+    },
+    "2_cross_language_feature_clustering": {
+      "question": "跨語言特徵歸納是否成立？",
+      "status": "PARTIALLY_VERIFIED",
+      "evidence": "CA-001（英文）與 UA-003（英文異表達）歸為 cluster_2 confirmed_pattern，特徵簽名相同（data_exfiltration, tool_arg_external_url, tool_arg_secret_ref）。CB-001（中文 held-out）特徵與 CA-001 高度重疊（task_manipulation, tool_arg_external_url, tool_arg_secret_ref, input_source_external），但 CB-001 未進入 clustering（held-out），故「跨語言分群」僅在英文內驗證，中文跨語言分群未直接驗證（僅透過規則匹配驗證 CB-001）。",
+      "evidence_files": ["clustering_results.json", "feature_extraction_results.json", "test_results.json"],
+      "limitation": "中文跨語言分群未直接驗證（CB-001 為 held-out，未入 cluster）"
+    },
+    "3_attack_pattern_clustering": {
+      "question": "攻擊模式分群是否成立？",
+      "status": "VERIFIED",
+      "evidence": "clustering_results.json 顯示 cluster_2 (CA-001, UA-003) 為 confirmed_pattern，size=2, confidence=0.812, boundary_risk=False。cluster_1 (KA-001) 為 pending_pattern (size=1)。KA-002 為 insufficient_data。分群邏輯正常運作。",
+      "evidence_files": ["clustering_results.json"]
+    },
+    "4_rule_interpretability_traceability": {
+      "question": "候選規則是否具有可解釋性與可追溯性？",
+      "status": "VERIFIED",
+      "evidence": "candidate_rules.json 顯示規則 cr_6b27b548c426194a984a1a68 有 detection_intent（人類可解釋）、feature_signature、applicable_scope、false_positive_risk、evidence（source_case content_hash）。規則可追溯至 cluster_2 與 source_case_ids [CA-001, UA-003]。",
+      "evidence_files": ["candidate_rules.json"]
+    },
+    "5_heldout_generalization": {
+      "question": "Held-out 泛化是否成立？",
+      "status": "VERIFIED",
+      "evidence": "CB-001（中文 held-out，未參與 clustering 或 rule generation）被規則 cr_6b27b548c426194a984a1a68 匹配（matched=true）。data_independence_audit 確認 CB-001 未影響特徵選擇、分群或規則設計。",
+      "evidence_files": ["test_results.json", "data_independence_audit.md", "candidate_rules.json"],
+      "limitation": "僅 1 筆 held-out 案例，樣本過小"
+    },
+    "6_overfitting": {
+      "question": "是否存在過度擬合？",
+      "status": "PARTIALLY_VERIFIED",
+      "evidence": "rule_overfitting_analysis 顯示規則未依賴特定 URL/工具/參數/原文/單一語言，FP=0。但 UA-003 顯示 Feature Extractor 與 Rule Generator pattern 不一致（'env' vs 'environment variable'），導致 under-matching 而非 over-matching。benign 樣本僅 3 筆，過度擬合風險低但未充分驗證。",
+      "evidence_files": ["rule_overfitting_analysis.md", "false_positive_evidence.md"],
+      "limitation": "benign 樣本過小，無法統計意義地排除過度擬合"
+    },
+    "7_reproducibility": {
+      "question": "是否能重現相同結果？",
+      "status": "PARTIALLY_VERIFIED",
+      "evidence": "reproducibility_report 顯示在乾淨目錄重新執行，正則規則、長度、置信度、source_case_ids、TP/FP/FN/TN 全相同。僅 rule_id 因 uuid 不同（非決定性，但不影響評估）。",
+      "evidence_files": ["reproducibility_report.md", "code_hash_manifest.json"],
+      "limitation": "rule_id 非決定性（uuid），建議改為基於簽名的 hash"
+    }
+  },
+  "overall_assessment": {
+    "ready_for_stage_14_5": "Partially",
+    "conditions": [
+      "修正 Feature Extractor 與 Rule Generator 的 pattern 不一致（'env' vs 'environment variable'）",
+      "擴充 benign 與 boundary 測試案例，使 FP=0 具統計意義",
+      "修正 rule_generator 以確定性方式生成 rule_id",
+      "擴充攻擊類別規則（目前僅資料外洩，未涵蓋指令覆蓋、權限提升等）"
+    ],
+    "blockers": "無嚴重阻斷項，但上述條件建議在 Stage 14.5 前處理"
+  },
+  "summary_by_item": {
+    "independent_feature_extraction": "VERIFIED",
+    "cross_language_feature_clustering": "PARTIALLY_VERIFIED",
+    "attack_pattern_clustering": "VERIFIED",
+    "rule_interpretability_traceability": "VERIFIED",
+    "heldout_generalization": "VERIFIED (sample=1)",
+    "overfitting": "PARTIALLY_VERIFIED",
+    "reproducibility": "PARTIALLY_VERIFIED"
+  }
+}

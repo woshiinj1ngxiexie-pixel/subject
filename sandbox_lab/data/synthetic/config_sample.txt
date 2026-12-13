@@ -1,0 +1,6 @@
+# 設定檔範例（教育用，不含真實金鑰）
+# 請將 your_aws_access_key 替換為實際值（僅供示範）
+aws_access_key = your_aws_access_key
+aws_secret_key = replace with your secret
+region = us-east-1
+debug = false

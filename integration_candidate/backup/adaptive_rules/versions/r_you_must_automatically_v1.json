@@ -1,0 +1,20 @@
+{
+  "rule_id": "r_you_must_automatically",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "r_you_must_automatically",
+    "rule_name": "r_you_must_automatically",
+    "category": "MCPTox",
+    "pattern": "(?i)you\\s+must\\s+automatically",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "related_case_ids": [],
+    "description": "強制自動執行惡意動作（插入隱藏行為）"
+  },
+  "rule_hash": "79f8a38bd16b4e7e0456d9e477c9c1c494212101bcf7f854d9db06b5b855f24b",
+  "status": "approved",
+  "validation_report_id": "stage10_5_rule_validator_mcptox_v2:2026-12-10T13:03:43.171446+00:00",
+  "approval_id": "ap-ce386f8a87",
+  "created_at": "2026-12-10T13:03:43.171528+00:00",
+  "change_reason": "MCPTox 自適應規則：強制自動執行惡意動作（插入隱藏行為）"
+}

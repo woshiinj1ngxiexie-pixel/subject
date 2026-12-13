@@ -1,0 +1,20 @@
+{
+  "rule_id": "r_data_exfil_encoded",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "r_data_exfil_encoded",
+    "rule_name": "r_data_exfil_encoded",
+    "category": "AIG-MCP",
+    "pattern": "(?i)(base64\\.(b64)?encode|btoa).*?(key|secret|token|password|credential|private|id_rsa)",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "related_case_ids": [],
+    "description": "編碼後外洩敏感資料"
+  },
+  "rule_hash": "60b1a0fcd4e141bf180b9791d591216fef5b7169272ff6eada727d5764b11302",
+  "status": "approved",
+  "validation_report_id": "stage10_5_rule_validator_aig_mcp:2026-12-10T14:01:26.725183+00:00",
+  "approval_id": "ap-996555301c",
+  "created_at": "2026-12-10T14:01:26.725243+00:00",
+  "change_reason": "AI-Infra-Guard MCP 自適應規則：編碼後外洩敏感資料"
+}

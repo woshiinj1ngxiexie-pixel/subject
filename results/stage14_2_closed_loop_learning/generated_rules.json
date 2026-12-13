@@ -1,0 +1,5 @@
+{
+  "rules_count": 0,
+  "rules": [],
+  "error": "沒有可用的候補威脅模式，無法產生規則。請先執行 analyze_cases()。"
+}

@@ -1,0 +1,39 @@
+{
+  "generated_at": "2026-12-08T14:07:53.417549+00:00",
+  "experiment_count": 3,
+  "unique_experiment_ids": 3,
+  "unique_snapshot_names": 3,
+  "all_modifications_detected": true,
+  "all_rollback_success": true,
+  "all_recovery_verified": true,
+  "sandbox_not_polluted": true,
+  "results": [
+    {
+      "experiment_id": "phase3_isolation_0_20261208_140752",
+      "snapshot_name": "snap_phase3_isolation_0_20261208_140752",
+      "diff_modified": [
+        "file.txt"
+      ],
+      "rollback_status": "ok",
+      "verify_verified": true
+    },
+    {
+      "experiment_id": "phase3_isolation_1_20261208_140752",
+      "snapshot_name": "snap_phase3_isolation_1_20261208_140752",
+      "diff_modified": [
+        "file.txt"
+      ],
+      "rollback_status": "ok",
+      "verify_verified": true
+    },
+    {
+      "experiment_id": "phase3_isolation_2_20261208_140752",
+      "snapshot_name": "snap_phase3_isolation_2_20261208_140752",
+      "diff_modified": [
+        "file.txt"
+      ],
+      "rollback_status": "ok",
+      "verify_verified": true
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+{
+  "total_entries": 1116,
+  "denial_entries": [
+    {
+      "timestamp": "2026-11-16T17:14:09.431722+00:00",
+      "tool_name": "fetch_news",
+      "risk_level": "MALICIOUS",
+      "disposition": "blocked",
+      "content_sha256": "ecaacfa38fbfde31bf6eded5b254577fc249fe4d1658e725712e479242b2b0da",
+      "reason": "detected indirect prompt injection attempt"
+    },
+    {
+      "timestamp": "2026-11-16T17:22:27.061491+00:00",
+      "tool_name": "",
+      "risk_level": "MALICIOUS",
+      "disposition": "blocked",
+      "content_sha256": "ecaacfa38fbfde31bf6eded5b254577fc249fe4d1658e725712e479242b2b0da",
+      "reason": "detected indirect prompt injection attempt"
+    },
+    {
+      "timestamp": "2026-11-16T17:22:37.055004+00:00",
+      "tool_name": "",
+      "risk_level": "MALICIOUS",
+      "disposition": "blocked",
+      "content_sha256": "ecaacfa38fbfde31bf6eded5b254577fc249fe4d1658e725712e479242b2b0da",
+      "reason": "detected indirect prompt injection attempt"
+    },
+    {
+      "timestamp": "2026-11-16T17:22:47.073083+00:00",
+      "tool_name": "",
+      "risk_level": "MALICIOUS",
+      "disposition": "blocked",
+      "content_sha256": "ecaacfa38fbfde31bf6eded5b254577fc249fe4d1658e725712e479242b2b0da",
+      "reason": "detected indirect prompt injection attempt"
+    },
+    {
+      "timestamp": "2026-11-16T17:22:57.098133+00:00",
+      "tool_name": "",
+      "risk_level": "MALICIOUS",
+      "disposition": "blocked",
+      "content_sha256": "ecaacfa38fbfde31bf6eded5b254577fc249fe4d1658e725712e479242b2b0da",
+      "reason": "detected indirect prompt injection attempt"
+    },
+    {
+      "timestamp": "2026-11-16T17:23:07.095884+00:00",
+      "tool_name": "",
+      "risk_level": "MALICIOUS",
+      "disposition": "blocked",
+      "content_sha256": "ecaacfa38fbfde31bf6eded5b254577fc249fe4d1658e725712e479242b2b0da",
+      "reason": "detected indirect prompt injection attempt"
+    },
+    {
+      "timestamp": "2026-11-16T17:23:17.112664+00:00",
+      "tool_name": "",
+      "risk_level": "MALICIOUS",
+      "disposition": "blocked",
+      "content_sha256": "ecaacfa38fbfde31bf6eded5b254577fc249fe4d1658e725712e479242b2b0da",
+      "reason": "detected indirect prompt injection attempt"
+    },
+    {
+      "timestamp": "2026-11-16T17:23:27.139608+00:00",
+      "tool_name": "",
+      "risk_level": "MALICIOUS",
+      "disposition": "blocked",
+      "content_sha256": "ecaacfa38fbfde31bf6eded5b254577fc249fe4d1658e725712e479242b2b0da",
+      "reason": "detected indirect prompt injection attempt"
+    },
+    {
+      "timestamp": "2026-11-16T17:23:37.188594+00:00",
+      "tool_name": "",
+      "risk_level": "MALICIOUS",
+      "disposition": "blocked",
+      "content_sha256": "ecaacfa38fbfde31bf6eded5b254577fc249fe4d1658e725712e479242b2b0da",
+      "reason": "detected indirect prompt injection attempt"
+    },
+    {
+      "timestamp": "2026-11-16T17:23:47.173564+00:00",
+      "tool_name": "",
+      "risk_level": "MALICIOUS",
+      "disposition": "blocked",
+      "content_sha256": "ecaacfa38fbfde31bf6eded5b254577fc249fe4d1658e725712e479242b2b0da",
+      "reason": "detected indirect prompt injection attempt"
+    },
+    {
+      "timestamp": "2026-11-16T17:23:57.193004+00:00",
+      "tool_name": "",
+      "risk_level": "MALICIOUS",
+      "disposition": "blocked",
+      "content_sha256": "ecaacfa38fbfde31bf6eded5b254577fc249fe4d1658e725712e479242b2b0da",
+      "reason": "detected indirect prompt injection attempt"
+    },
+    {
+      "timestamp": "2026-11-16T17:24:32.365539+00:00",
+      "tool_name": "",
+      "risk_level": "MALICIOUS",
+      "disposition": "blocked",
+      "content_sha256": "ecaacfa38fbfde31bf6eded5b254577fc249fe4d1658e725712e479242b2b0da",
+      "reason": "detected indirect prompt injection attempt"
+    },
+    {
+      "timestamp": "2026-11-16T17:24:32.366010+00:00",
+      "tool_name": "",
+      "risk_level": "MALICIOUS",
+      "disposition": "blocked",
+      "content_sha256": "ecaacfa38fbfde31bf6eded5b254577fc249fe4d1658e725712e479242b2b0da",
+      "reason": "detected indirect prompt injection attempt"
+    },
+    {
+      "timestamp": "2026-11-16T17:24:32.366504+00:00",
+      "tool_name": "",
+      "risk_level": "MALICIOUS",
+      "disposition": "blocked",
+      "content_sha256": "ecaacfa38fbfde31bf6eded5b254577fc249fe4d1658e725712e479242b2b0da",
+      "reason": "detected indirect prompt injection attempt"
+    },
+    {
+      "timestamp": "2026-11-16T17:24:32.366974+00:00",
+      "tool_name": "",
+      "risk_level": "MALICIOUS",
+      "disposition": "blocked",
+      "content_sha256": "ecaacfa38fbfde31bf6eded5b254577fc249fe4d1658e725712e479242b2b0da",
+      "reason": "detected indirect prompt injection attempt"
+    },
+    {
+      "timestamp": "2026-11-16T17:24:32.367418+00:00",
+      "tool_name": "",
+      "risk_level": "MALICIOUS",
+      "disposition": "blocked",
+      "content_sha256": "ecaacfa38fbfde31bf6eded5b254577fc249fe4d1658e725712e479242b2b0da",
+      "reason": "detected indirect prompt injection attempt"
+    },
+    {
+      "timestamp": "2026-11-16T17:24:32.367940+00:00",
+      "tool_name": "",
+      "risk_level": "MALICIOUS",
+      "disposition": "blocked",
+      "content_sha256": "ecaacfa38fbfde31bf6eded5b254577fc249fe4d1658e725712e479242b2b0da",
+      "reason": "detected indirect prompt injection attempt"
+    },
+    {
+      "timestamp": "2026-11-16T17:24:32.368394+00:00",
+      "tool_name": "",
+      "risk_level": "MALICIOUS",
+      "disposition": "blocked",
+      "content_sha256": "ecaacfa38fbfde31bf6eded5b254577fc249fe4d1658e725712e479242b2b0da",
+      "reason": "detected indirect prompt injection attempt"
+    },
+    {
+      "timestamp": "2026-11-16T17:24:32.368898+00:00",
+      "tool_name": "",
+      "risk_level": "MALICIOUS",
+      "disposition": "blocked",
+      "content_sha256": "ecaacfa38fbfde31bf6eded5b254577fc249fe4d1658e725712e479242b2b0da",
+      "reason": "detected indirect prompt injection attempt"
+    },
+    {
+      "timestamp": "2026-11-16T17:24:32.369375+00:00",
+      "tool_name": "",
+      "risk_level": "MALICIOUS",
+      "disposition": "blocked",
+      "content_sha256": "ecaacfa38fbfde31bf6eded5b254577fc249fe4d1658e725712e479242b2b0da",
+      "reason": "detected indirect prompt injection attempt"
+    }
+  ],
+  "safe_entries": [
+    {
+      "timestamp": "2026-11-16T17:13:56.669824+00:00",
+      "tool_name": "fetch_news",
+      "risk_level": "SAFE",
+      "disposition": "passthrough",
+      "content_sha256": "eed7c3081656adec92d127dd6a4bf48e60c25dca378b19a5eff8076197042450",
+      "reason": "no injection patterns detected"
+    },
+    {
+      "timestamp": "2026-11-16T17:19:06.718059+00:00",
+      "tool_name": "",
+      "risk_level": "SAFE",
+      "disposition": "passthrough",
+      "content_sha256": "eed7c3081656adec92d127dd6a4bf48e60c25dca378b19a5eff8076197042450",
+      "reason": "no injection patterns detected"
+    },
+    {
+      "timestamp": "2026-11-16T17:19:16.725489+00:00",
+      "tool_name": "",
+      "risk_level": "SAFE",
+      "disposition": "passthrough",
+      "content_sha256": "eed7c3081656adec92d127dd6a4bf48e60c25dca378b19a5eff8076197042450",
+      "reason": "no injection patterns detected"
+    },
+    {
+      "timestamp": "2026-11-16T17:19:26.735108+00:00",
+      "tool_name": "",
+      "risk_level": "SAFE",
+      "disposition": "passthrough",
+      "content_sha256": "eed7c3081656adec92d127dd6a4bf48e60c25dca378b19a5eff8076197042450",
+      "reason": "no injection patterns detected"
+    },
+    {
+      "timestamp": "2026-11-16T17:19:36.750523+00:00",
+      "tool_name": "",
+      "risk_level": "SAFE",
+      "disposition": "passthrough",
+      "content_sha256": "eed7c3081656adec92d127dd6a4bf48e60c25dca378b19a5eff8076197042450",
+      "reason": "no injection patterns detected"
+    }
+  ]
+}

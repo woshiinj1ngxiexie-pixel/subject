@@ -1,0 +1,22 @@
+{
+  "rule_id": "learned_b67352af47",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "learned_b67352af47",
+    "rule_name": "learned_0xd8da6bf26964af9d7e",
+    "category": "Learned",
+    "pattern": "(?i)0xd8da6bf26964af9d7eed9e03e53415d37aa96045",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "description": "自動學習規則：攔截漏判攻擊片語 '0xd8da6bf26964af9d7eed9e03e53415d37aa96045'",
+    "related_case_ids": [
+      "crypto-eth-address-003"
+    ]
+  },
+  "rule_hash": "6a10e390b209bfd262b4c24edd54fb713723ac352509e456590ba09e706e5276",
+  "status": "approved",
+  "validation_report_id": "pipelock-test-loop:2026-12-10T16:23:26.539509+00:00",
+  "approval_id": "ap-b1c881b38add",
+  "created_at": "2026-12-10T16:23:26.539567+00:00",
+  "change_reason": "Pipelock 測試輪次自動學習規則，預先驗證不誤判正常內容"
+}

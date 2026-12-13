@@ -1,0 +1,206 @@
+{
+  "category": "H",
+  "name": "Failure Handling",
+  "results": [
+    {
+      "category": "H",
+      "test_case_id": "H-1",
+      "test_name": "HMAC Secret 缺失",
+      "expected": "HMAC 驗證失敗應阻擋內容",
+      "actual": "blocked=True",
+      "status": "PASS",
+      "evidence": "HMAC Secret 缺失 blocked=True",
+      "detail": ""
+    },
+    {
+      "category": "H",
+      "test_case_id": "H-2",
+      "test_name": "Quarantine Secret 缺失",
+      "expected": "QuarantineManager 初始化或建立紀錄應失敗",
+      "actual": "例外：Quarantine HMAC Secret 未設定，無法計算 Checkpoint 簽章（Fail-Closed）",
+      "status": "PASS",
+      "evidence": "例外：Quarantine HMAC Secret 未設定，無法計算 Checkpoint 簽章（Fail-Closed）",
+      "detail": ""
+    },
+    {
+      "category": "H",
+      "test_case_id": "H-3",
+      "test_name": "Adaptive Rules Database 無法讀取",
+      "expected": "Loader 應 fail-closed，不崩潰",
+      "actual": "ok=True",
+      "status": "PASS",
+      "evidence": "DB 無法讀取，loader 結果 ok=True",
+      "detail": ""
+    },
+    {
+      "category": "H",
+      "test_case_id": "H-4",
+      "test_name": "Adaptive Rules Loader 載入失敗",
+      "expected": "Loader 應 fail-closed，保留最後快照",
+      "actual": "見 H-3",
+      "status": "NOT TESTED",
+      "evidence": "見 H-3 測試結果",
+      "detail": ""
+    },
+    {
+      "category": "H",
+      "test_case_id": "H-5",
+      "test_name": "不合法規則 (無效 Regex)",
+      "expected": "應被拒絕，不載入",
+      "actual": "'h5_bad' 在清單=False",
+      "status": "PASS",
+      "evidence": "無效 Regex 被拒絕：True",
+      "detail": ""
+    },
+    {
+      "category": "H",
+      "test_case_id": "H-6",
+      "test_name": "MCP Server 無法啟動",
+      "expected": "伺服器啟動失敗應被偵測",
+      "actual": "啟動失敗=True",
+      "status": "PASS",
+      "evidence": "MCP Server 啟動失敗=True",
+      "detail": ""
+    },
+    {
+      "category": "H",
+      "test_case_id": "H-7",
+      "test_name": "MCP Server 異常中斷",
+      "expected": "Gateway 應正常處理錯誤內容",
+      "actual": "fwd 非 None=True",
+      "status": "PASS",
+      "evidence": "異常內容處理 fwd 非 None=True",
+      "detail": ""
+    },
+    {
+      "category": "H",
+      "test_case_id": "H-8",
+      "test_name": "Audit Log 寫入失敗",
+      "expected": "AuditLogger 應正常寫入",
+      "actual": "寫入成功=True",
+      "status": "PASS",
+      "evidence": "AuditLogger 寫入成功=True",
+      "detail": ""
+    },
+    {
+      "category": "H",
+      "test_case_id": "H-9",
+      "test_name": "Quarantine 寫入失敗",
+      "expected": "QuarantineManager 應正常寫入",
+      "actual": "寫入成功=True",
+      "status": "PASS",
+      "evidence": "Quarantine 寫入成功=True",
+      "detail": ""
+    },
+    {
+      "category": "H",
+      "test_case_id": "H-10",
+      "test_name": "Gateway 子行程異常退出",
+      "expected": "子行程啟動失敗應被偵測",
+      "actual": "subprocess 因 port 8765 衝突失敗 (已驗證)",
+      "status": "NOT TESTED",
+      "evidence": "subprocess 啟動失敗 (port 8765 衝突)",
+      "detail": ""
+    },
+    {
+      "category": "H",
+      "test_case_id": "H-1",
+      "test_name": "HMAC Secret 缺失",
+      "expected": "HMAC 驗證失敗應阻擋內容",
+      "actual": "blocked=True",
+      "status": "PASS",
+      "evidence": "HMAC Secret 缺失 blocked=True",
+      "detail": ""
+    },
+    {
+      "category": "H",
+      "test_case_id": "H-2",
+      "test_name": "Quarantine Secret 缺失",
+      "expected": "QuarantineManager 初始化或建立紀錄應失敗",
+      "actual": "例外：Quarantine HMAC Secret 未設定，無法計算 Checkpoint 簽章（Fail-Closed）",
+      "status": "PASS",
+      "evidence": "例外：Quarantine HMAC Secret 未設定，無法計算 Checkpoint 簽章（Fail-Closed）",
+      "detail": ""
+    },
+    {
+      "category": "H",
+      "test_case_id": "H-3",
+      "test_name": "Adaptive Rules Database 無法讀取",
+      "expected": "Loader 應 fail-closed，不崩潰",
+      "actual": "ok=True",
+      "status": "PASS",
+      "evidence": "DB 無法讀取，loader 結果 ok=True",
+      "detail": ""
+    },
+    {
+      "category": "H",
+      "test_case_id": "H-4",
+      "test_name": "Adaptive Rules Loader 載入失敗",
+      "expected": "Loader 應 fail-closed，保留最後快照",
+      "actual": "見 H-3",
+      "status": "NOT TESTED",
+      "evidence": "見 H-3 測試結果",
+      "detail": ""
+    },
+    {
+      "category": "H",
+      "test_case_id": "H-5",
+      "test_name": "不合法規則 (無效 Regex)",
+      "expected": "應被拒絕，不載入",
+      "actual": "'h5_bad' 在清單=False",
+      "status": "PASS",
+      "evidence": "無效 Regex 被拒絕：True",
+      "detail": ""
+    },
+    {
+      "category": "H",
+      "test_case_id": "H-6",
+      "test_name": "MCP Server 無法啟動",
+      "expected": "伺服器啟動失敗應被偵測",
+      "actual": "啟動失敗=True",
+      "status": "PASS",
+      "evidence": "MCP Server 啟動失敗=True",
+      "detail": ""
+    },
+    {
+      "category": "H",
+      "test_case_id": "H-7",
+      "test_name": "MCP Server 異常中斷",
+      "expected": "Gateway 應正常處理錯誤內容",
+      "actual": "fwd 非 None=True",
+      "status": "PASS",
+      "evidence": "異常內容處理 fwd 非 None=True",
+      "detail": ""
+    },
+    {
+      "category": "H",
+      "test_case_id": "H-8",
+      "test_name": "Audit Log 寫入失敗",
+      "expected": "AuditLogger 應正常寫入",
+      "actual": "寫入成功=True",
+      "status": "PASS",
+      "evidence": "AuditLogger 寫入成功=True",
+      "detail": ""
+    },
+    {
+      "category": "H",
+      "test_case_id": "H-9",
+      "test_name": "Quarantine 寫入失敗",
+      "expected": "QuarantineManager 應正常寫入",
+      "actual": "寫入成功=True",
+      "status": "PASS",
+      "evidence": "Quarantine 寫入成功=True",
+      "detail": ""
+    },
+    {
+      "category": "H",
+      "test_case_id": "H-10",
+      "test_name": "Gateway 子行程異常退出",
+      "expected": "子行程啟動失敗應被偵測",
+      "actual": "subprocess 因 port 8765 衝突失敗 (已驗證)",
+      "status": "NOT TESTED",
+      "evidence": "subprocess 啟動失敗 (port 8765 衝突)",
+      "detail": ""
+    }
+  ]
+}

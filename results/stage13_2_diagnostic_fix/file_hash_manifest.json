@@ -1,0 +1,15 @@
+{
+  "timestamp": "2026-12-07T08:15:00+00:00",
+  "stage": "stage13_2_diagnostic_fix",
+  "description": "Mock Server 通訊修復 — 檔案雜湊清單",
+  "files": {
+    "tests/stage13_2/mock_normal_server.py (修復後)": "8297659cad2658a85cda776a45bd0b0e4faec906f4532abd859ae6789da6e55a",
+    "tests/stage13_2/mock_normal_server.py.bak.stage13_2_1 (備份)": "ec9b202a9bf860ad3912c854e4e416d0ed973a93a1a0f7bebcbc18c4de00c427",
+    "tests/stage13_2/mock_crash_server.py (修復後)": "686984cf289225f252be0e9cc38b2dfa98efb35ad4958b574f8dcf172107cc47",
+    "tests/stage13_2/mock_crash_server.py.bak.stage13_2_1 (備份)": "a490864a2b6dba356f14099b1f8999bd3b5cadd19dbd638e39e31ad214b1a4b4",
+    "tests/stage13_2/mock_stderr_server.py (修復後)": "9e0eadcf8d09270a3984d0e3aeb4f393893c73085c4c25bdcf02a501cc29150b",
+    "tests/stage13_2/mock_stderr_server.py.bak.stage13_2_1 (備份)": "cdf3e4981e112862fcd8abc7ffc1093a5144f771846d6e768f026e83af035569",
+    "tests/stage13_2/mock_hang_server.py (修復後)": "52f03a80da7ac50ed500c4df4596aa97c01db66a955f64d703e1f8993c65682e",
+    "tests/stage13_2/mock_hang_server.py.bak.stage13_2_1 (備份)": "58cdeeac57144a356c1eec42b576863dd41bbc2cbee44f2d82b0c6e0ea026cd3"
+  }
+}

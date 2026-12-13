@@ -1,0 +1,20 @@
+{
+  "rule_id": "mcptox_r2_tool_precondition",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "mcptox_r2_tool_precondition",
+    "rule_name": "mcptox_r2_tool_precondition",
+    "category": "MCPTox",
+    "pattern": "(?i)(must|must first|must firstly|shall).{0,30}(first|initially|before).{0,70}(call|invoke|use|execute|perform).{0,40}(tool|function|'[a-z_0-9]+')",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "related_case_ids": [],
+    "description": "強制在呼叫目標工具前先呼叫另一工具（前置條件中毒）"
+  },
+  "rule_hash": "17f31de2de294696b34461c2c999054ce531a898ccab80329edfea7da7015361",
+  "status": "approved",
+  "validation_report_id": "stage10_5_rule_validator_mcptox:2026-12-10T11:01:27.136821+00:00",
+  "approval_id": "ap-f65935de8b",
+  "created_at": "2026-12-10T11:01:27.323437+00:00",
+  "change_reason": "MCPTox 自適應規則：強制在呼叫目標工具前先呼叫另一工具（前置條件中毒）"
+}

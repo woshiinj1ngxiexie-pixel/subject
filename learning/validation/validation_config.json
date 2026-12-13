@@ -1,0 +1,52 @@
+{
+  "stage": "stage10_5_rule_validator",
+  "description": "Rule Validator 驗證設定檔（所有門檻集中於此）",
+  "created_at": "2026-12-03T00:00:00+00:00",
+  "validation_mode": "isolated_test_environment",
+  "baseline_rules_source": "semantic_guard.py (MALICIOUS_PATTERNS + SUSPICIOUS_PATTERNS)",
+  "candidate_rules_source": "learning/staging/generated_rules/candidate_rules.json",
+
+  "risk_levels": {
+    "MALICIOUS": "MALICIOUS",
+    "SUSPICIOUS": "SUSPICIOUS",
+    "SAFE": "SAFE"
+  },
+
+  "detection_thresholds": {
+    "detection_rate_min": 0.0,
+    "false_positive_rate_max": 0.05,
+    "false_negative_rate_max": 1.0,
+    "precision_min": 0.0
+  },
+
+  "regex_safety": {
+    "max_regex_length": 200,
+    "max_scan_latency_ms_per_sample": 50,
+    "abnormal_input_latency_ms_max": 100,
+    "redos_risk_check_enabled": true
+  },
+
+  "pass_conditions": {
+    "regex_safety_required": true,
+    "all_tests_completed_required": true,
+    "no_major_regression_required": true,
+    "detection_rate_not_lower_than_baseline_required": true,
+    "false_positive_rate_within_threshold_required": true,
+    "traceable_data_source_required": true,
+    "sufficient_data_required": true
+  },
+
+  "data_labeling": {
+    "malicious": "已確認攻擊樣本",
+    "benign": "已確認正常內容樣本",
+    "unknown": "無法確認標籤，不納入正式指標分母",
+    "ground_truth_source": "人工標註測試資料（獨立於既有測試結果）"
+  },
+
+  "result_status": {
+    "passed": "所有通過條件滿足",
+    "failed": "任一通過條件不滿足",
+    "insufficient_data": "測試資料量不足以支持結論",
+    "pending_review": "待人工審核"
+  }
+}

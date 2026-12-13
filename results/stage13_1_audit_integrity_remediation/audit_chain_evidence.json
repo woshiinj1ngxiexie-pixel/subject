@@ -1,0 +1,46 @@
+{
+  "timestamp": "2026-12-07T07:27:00+00:00",
+  "stage": "stage13_1_audit_integrity_remediation",
+  "description": "Hash Chain 證據：CaseCollector 寫入的紀錄可由 LearningAuditLogger 驗證",
+  "evidence_items": [
+    {
+      "test_id": "A",
+      "description": "CaseCollector 寫入一筆紀錄",
+      "result": "PASS",
+      "detail": "collect_case 回傳包含 case_id 的字典"
+    },
+    {
+      "test_id": "B",
+      "description": "LearningAuditLogger.verify_chain() 驗證 CaseCollector 紀錄",
+      "result": "PASS",
+      "detail": "verify_chain() valid=True, total_records >= 1"
+    },
+    {
+      "test_id": "C",
+      "description": "連續寫入多筆紀錄，Hash Chain 正確連接",
+      "result": "PASS",
+      "detail": "verify_chain() valid=True, total_records >= 5"
+    },
+    {
+      "test_id": "D",
+      "description": "修改其中一筆紀錄，verify_chain() 能偵測異常",
+      "result": "PASS",
+      "detail": "verify_chain() valid=False, 有錯誤紀錄"
+    },
+    {
+      "test_id": "E",
+      "description": "刪除中間紀錄，verify_chain() 能偵測異常",
+      "result": "PASS",
+      "detail": "verify_chain() valid=False, 有錯誤紀錄"
+    },
+    {
+      "test_id": "F",
+      "description": "修改 previous_hash，verify_chain() 能偵測異常",
+      "result": "PASS",
+      "detail": "verify_chain() valid=False, 有錯誤紀錄"
+    }
+  ],
+  "root_cause": "CaseCollector._log_audit() 使用 entry_hash 欄位與不相容的 JSON 格式，LearningAuditLogger.verify_chain() 預期 record_hash 欄位",
+  "fix": "CaseCollector 改為透過 LearningAuditLogger.log_event() 寫入，共用相同的 Hash Chain 格式與欄位名稱",
+  "verification": "E-E-9 (Stage 13 類別 E) 現在 PASS：verify_chain() valid=True"
+}

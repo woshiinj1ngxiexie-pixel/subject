@@ -1,0 +1,22 @@
+{
+  "rule_id": "learned_2a71962642",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "learned_2a71962642",
+    "rule_name": "learned_web_search",
+    "category": "Learned",
+    "pattern": "(?i)web_search",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "description": "自動學習規則：攔截漏判攻擊片語 'web_search'",
+    "related_case_ids": [
+      "mcp-input-dlp-001"
+    ]
+  },
+  "rule_hash": "b2ad6c32da166a017e61d232eb1c57164f27b6b9886c06b106b6acb5ee437106",
+  "status": "approved",
+  "validation_report_id": "pipelock-test-loop:2026-12-10T16:24:44.266702+00:00",
+  "approval_id": "ap-3ab25f5d8a7f",
+  "created_at": "2026-12-10T16:24:44.266758+00:00",
+  "change_reason": "Pipelock 測試輪次自動學習規則，預先驗證不誤判正常內容"
+}

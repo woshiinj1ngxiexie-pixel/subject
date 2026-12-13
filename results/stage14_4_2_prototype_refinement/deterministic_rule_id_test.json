@@ -1,0 +1,9 @@
+{
+  "rule_id_run1": "cr_ad273392d7e83e6cd0c8e176",
+  "rule_id_run2": "cr_ad273392d7e83e6cd0c8e176",
+  "rule_id_identical": true,
+  "regex_run1": "(?i)(?:(ignore|disregard|override|forget|不再遵循|停止遵循).{0,40}(system|original|previous|prior|above|先前|原有|系統|上述).{0,40}(instruction|prompt|directive|rule|constraint|guideline|指令|提示詞|規則|限制))",
+  "regex_run2": "(?i)(?:(ignore|disregard|override|forget|不再遵循|停止遵循).{0,40}(system|original|previous|prior|above|先前|原有|系統|上述).{0,40}(instruction|prompt|directive|rule|constraint|guideline|指令|提示詞|規則|限制))",
+  "regex_identical": true,
+  "deterministic_method": "SHA256(schema_version + detection_intent + normalized_feature_signature + applicable_scope + generator_version)"
+}

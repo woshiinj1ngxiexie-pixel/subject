@@ -1,0 +1,14 @@
+{
+  "generated_at": "2026-12-08T13:49:21.542141+00:00",
+  "hmac_fail_closed": true,
+  "hmac_failure_message": "[內容已阻擋：HMAC 完整性驗證失敗 (缺少簽章 (_integrity))]",
+  "no_secret_logged": true,
+  "port_8765_used": false,
+  "hermes_gateway_stopped": false,
+  "audit_entries": {
+    "total_written_during_tests": 50,
+    "error_entries": 1,
+    "integrity_failure_entries": 1
+  },
+  "notes": "HMAC verification failure remains fail-closed. Audit log records INTEGRITY_FAILURE with content_sha256 (no plaintext). No secrets output."
+}

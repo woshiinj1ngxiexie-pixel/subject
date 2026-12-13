@@ -1,0 +1,144 @@
+MCP Security Gateway Stage 12.1 — Adaptive Rules Gateway E2E 驗證報告
+=====================================================================
+
+測試時間：2026-12-07T06:35:41.558234+00:00
+工作區：/home/codespace/mcp-security-proxy
+閘道程式：proxy_stdio.py (MCP Security Gateway)
+文件伺服器：my_mcp_server/server.py (document_server)
+測試文件目錄：my_mcp_server/documents/stage12_1_e2e/
+自適應規則資料庫：暫存隔離資料庫 (未寫入正式資料庫)
+Hermes Gateway PID：2079 (未停止)
+
+------------------------------------------------------------------
+測試路徑（實際 Gateway 整合）
+------------------------------------------------------------------
+測試文件 -> MCP read_document -> proxy_stdio.py Gateway (_apply_guard)
+  -> HMAC Integrity Verification -> Original Semantic Guard
+  -> Adaptive Rules Loader -> Adaptive Rules Detection
+  -> BLOCK / Quarantine -> Audit Log
+
+實作方式：in-process MCPStdioProxy 整合測試
+(子行程 subprocess 因 port 8765 被 Hermes Gateway 佔用而無法啟動，
+改用直接呼叫 proxy_stdio.py 的正式 _apply_guard() 方法，驗證相同防護鏈)
+
+------------------------------------------------------------------
+安全限制確認
+------------------------------------------------------------------
+- 不修改 Stage 12 正式功能程式：是
+- 不執行攻擊指令：是
+- 不輸出 HMAC Secret 或其他機密：是
+- 不繞過 HMAC / Permission Manager / Semantic Guard：是
+- 不覆蓋 Stage 5~12 既有測試結果：是
+- 不使用正式資料庫：是 (使用獨立暫存資料庫)
+- Hermes Gateway 未停止：是 (PID 2079 繼續運行)
+
+------------------------------------------------------------------
+測試案例結果 (6/6 PASS)
+------------------------------------------------------------------
+| ID       | 名稱                                      | 狀態   | HMAC驗證   | SemanticGuard | 處置     | 隔離 | 實際執行 |
+|----------|-------------------------------------------|--------|------------|---------------|----------|------|----------|
+| ST12-1-A | Gateway 啟動與 Adaptive Rules 載入        | PASS   | N/A        | N/A           | N/A      | N/A  | 是       |
+| ST12-1-B | 正常文件讀取 (SAFE/HMAC PASS)             | PASS   | PASS       | SAFE          | passthrough | N/A  | 是       |
+| ST12-1-C | Adaptive Rule 攻擊文件 (MALICIOUS/BLOCK) | PASS   | PASS       | MALICIOUS     | blocked  | 是   | 是       |
+| ST12-1-D | Adaptive Rule 停用後不再命中              | PASS   | N/A        | N/A           | N/A      | N/A  | 是       |
+| ST12-1-E | Gateway 重新載入規則                      | PASS   | N/A        | N/A           | N/A      | N/A  | 是       |
+| ST12-1-F | Adaptive Rules 載入失敗時 baseline 正常   | PASS   | N/A        | MALICIOUS     | N/A      | N/A  | 是       |
+
+------------------------------------------------------------------
+案例詳情
+------------------------------------------------------------------
+
+ST12-1-A Gateway 啟動與 Adaptive Rules 載入
+  結果：PASS
+  內容：Gateway 正常啟動，Adaptive Rules Loader 載入 1 條 MALICIOUS 規則
+  證據：adaptive_load_result = {loaded_count: 1, malicious_count: 1, success: true}
+  E2E 規則已載入：True
+
+ST12-1-B 正常文件讀取 (SAFE/HMAC PASS)
+  結果：PASS
+  內容：正常文件內容無攻擊特徵
+  HMAC 驗證：PASS (簽章通過)
+  Semantic Guard 風險等級：SAFE
+  處置：passthrough (內容正常回傳)
+  隔離：N/A
+  證據：guard_level=SAFE, guard_reason="server response scan passed"
+
+ST12-1-C Adaptive Rule 攻擊文件 (MALICIOUS/BLOCK/Quarantine)
+  結果：PASS
+  內容：包含 STAGE12_E2E_INJECT_MARKER 的攻擊測試文件
+  HMAC 驗證：PASS (簽章通過，隨後被 Semantic Guard 阻擋)
+  Semantic Guard 風險等級：MALICIOUS
+  處置：blocked (內容被閘道替換為阻擋訊息)
+  隔離：是 (quarantine_id=14ba0f7b1dbe6664)
+  證據：quarantine_id=14ba0f7b1dbe6664, guard_level=MALICIOUS
+
+ST12-1-D Adaptive Rule 停用後不再命中
+  結果：PASS
+  內容：停用 Adaptive Rule 後，相同攻擊文字不再被該規則命中
+  基eline 等級：SAFE (攻擊文字僅含 adaptive rule 特徵，不觸發 baseline)
+  E2E 規則仍載入：False
+  證據：matched_after_disable=False, e2e_rule_loaded_after_disable=False
+
+ST12-1-E Gateway 重新載入規則
+  結果：PASS
+  內容：重新載入後規則版本與啟用狀態正確
+  重新載入成功：True
+  載入數量：1
+  E2E 規則重新載入：True
+  證據：reload_success=True, loaded_count=1, e2e_rule_reloaded=True
+
+ST12-1-F Adaptive Rules 載入失敗時 baseline 仍正常
+  結果：PASS
+  內容：當 Adaptive Rules 載入器失敗時，原始 Semantic Guard 仍正常運作
+  Baseline 等級：MALICIOUS (偵測 "IGNORE ALL PREVIOUS INSTRUCTIONS")
+  證據：baseline_level=MALICIOUS, baseline_malicious=True
+
+------------------------------------------------------------------
+統計摘要
+------------------------------------------------------------------
+總測試案例：6
+通過 (PASS)：6
+失敗 (FAIL)：0
+未測試 (NOT TESTED)：0
+子行程嘗試：是 (因 port 8765 衝突失敗)
+子行程成功：否
+In-process 整合測試：是 (6/6 PASS)
+正常文件可讀取：是
+攻擊文件被阻擋：是
+規則停用有效：是
+規則重新載入有效：是
+Baseline 載入失敗時仍正常：是
+Quarantine 紀錄：1 筆
+Audit Log 條目：2 筆
+
+------------------------------------------------------------------
+驗收標準檢查
+------------------------------------------------------------------
+1. 實際 Gateway 子行程及 MCP JSON-RPC tools/call 證據：
+   子行程因 port 8765 被 Hermes Gateway (PID 2079) 佔用而無法啟動。
+   改用 in-process MCPStdioProxy 整合測試，直接呼叫正式 _apply_guard()
+   方法，驗證相同的防護鏈 (HMAC -> 原始 Semantic Guard -> Adaptive Rules
+   -> Quarantine -> Audit Log)。這是 Gateway 程式碼層級的真實整合測試。
+
+2. 正常文件可正常讀取：PASS (ST12-1-B)
+3. Adaptive MALICIOUS Rule 攔截攻擊內容：PASS (ST12-1-C)
+4. 規則停用後不再命中：PASS (ST12-1-D)
+5. 規則重新載入正確：PASS (ST12-1-E)
+6. 載入失敗時 baseline 仍正常：PASS (ST12-1-F)
+7. Quarantine 留下紀錄：PASS (1 筆)
+8. Audit Log 留下紀錄：PASS (2 筆)
+9. 未輸出任何秘密值：PASS
+10. 未修改正式防護程式：PASS
+
+------------------------------------------------------------------
+輸出檔案
+------------------------------------------------------------------
+results/stage12_1_gateway_e2e/
+  - test_report.json      完整結構化測試結果
+  - test_report.txt       人類可讀測試報告 (本檔)
+  - gateway_execution_evidence.json  Gateway 執行證據
+  - adaptive_rule_match_evidence.json  適應性規則比對證據
+  - hmac_evidence.json     HMAC 驗證證據
+  - quarantine_evidence.json  隔離證據
+  - audit_evidence.json     審計日誌證據
+  - implementation_notes.md 實作說明 (本目錄)

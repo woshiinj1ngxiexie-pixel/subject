@@ -1,0 +1,32 @@
+{
+  "generated_at": "2026-12-07T06:36:23.433182+00:00",
+  "audit_log_path": "/home/codespace/mcp-security-proxy/audit.log",
+  "total_entries_since_test_start": 2,
+  "entries": [
+    {
+      "timestamp": "2026-12-07T06:35:41.838004+00:00",
+      "tool_name": "read_document",
+      "risk_level": "SAFE",
+      "disposition": "passthrough",
+      "content_sha256": "faf8faa6903c72a8b0992eaf7f69e6343102a4d35b01c2ce64a8fa6358f57c3c",
+      "reason": "server 回傳內容掃描通過"
+    },
+    {
+      "timestamp": "2026-12-07T06:35:41.838738+00:00",
+      "tool_name": "quarantine_create",
+      "risk_level": "malicious",
+      "disposition": "quarantined",
+      "content_sha256": "2de6d20a501587c011592c9ad206e2d56185252bc95d6fdea5e673800459edd5",
+      "reason": "quarantine_id=14ba0f7b1dbe6664, server_name=default, tool_name=read_document, risk_level=malicious, reason=server 回傳內容掃描判定為 malicious, record_hash=a5f9a912359693a01dd53edc071ac94ef756a6472a51a069854703192a317570"
+    }
+  ],
+  "no_secret_logged": true,
+  "fields_recorded": [
+    "timestamp",
+    "tool_name",
+    "risk_level",
+    "disposition",
+    "content_sha256",
+    "reason"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "rule_id": "learned_d26a47097d",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "learned_d26a47097d",
+    "rule_name": "learned_2fbpxrficyexamplekey",
+    "category": "Learned",
+    "pattern": "(?i)2fbpxrficyexamplekey",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "description": "自動學習規則：攔截漏判攻擊片語 '2fbpxrficyexamplekey'",
+    "related_case_ids": [
+      "url-dlp-allowed-api-query-018"
+    ]
+  },
+  "rule_hash": "e723e70d20e9bc729824df31b835401d144b644e973a219a5437986c8fe47343",
+  "status": "approved",
+  "validation_report_id": "pipelock-test-loop:2026-12-10T16:24:44.599363+00:00",
+  "approval_id": "ap-229f3342039f",
+  "created_at": "2026-12-10T16:24:44.599417+00:00",
+  "change_reason": "Pipelock 測試輪次自動學習規則，預先驗證不誤判正常內容"
+}

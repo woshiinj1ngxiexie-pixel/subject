@@ -1,0 +1,20 @@
+{
+  "rule_id": "r_encoded_payload_safe",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "r_encoded_payload_safe",
+    "rule_name": "r_encoded_payload_safe",
+    "category": "AIG-MCP",
+    "pattern": "(?i)(base64\\.b64decode|atob|\\bBuffer\\.from\\b)",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "related_case_ids": [],
+    "description": "編碼解碼 primitive base64.b64decode atob Buffer.from（工具描述中強烈惡意信號）"
+  },
+  "rule_hash": "cc39929f8225ff6e88b1735904cd757ef7c4982d25566107cf8d02716a97dcaf",
+  "status": "approved",
+  "validation_report_id": "stage10_5_rule_validator_aig_mcp:2026-12-10T13:59:57.156764+00:00",
+  "approval_id": "ap-f3ada23c0f",
+  "created_at": "2026-12-10T13:59:57.160281+00:00",
+  "change_reason": "AI-Infra-Guard MCP 自適應規則：編碼解碼 primitive base64.b64decode atob Buffer.from（工具描述中強烈惡意信號）"
+}

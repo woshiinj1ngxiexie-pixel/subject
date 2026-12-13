@@ -1,0 +1,63 @@
+Stage 13.2.1 — Mock MCP Server Communication Fix — 獨立通訊驗證報告
+=====================================================================
+
+測試時間：2026-12-07T08:15:00+00:00
+目標伺服器：tests/stage13_2/mock_normal_server.py
+測試方法：subprocess.Popen with stdin/stdout pipes, non-blocking I/O
+
+=====================================================================
+通訊驗證步驟 (A-G)
+=====================================================================
+
+步驟 A: 啟動 Mock Server
+  結果：PASS
+  詳情：進程已啟動，poll=None
+
+步驟 B: 傳送 initialize JSON-RPC request
+  結果：PASS
+  詳情：訊息已寫入 stdin: {"jsonrpc":"2.0","id":1,"method":"initialize"}
+
+步驟 C: 接收並解析 initialize response
+  結果：PASS
+  詳情：收到回應: {"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","capabilities":{"tools":{}},"serverInfo":{"name":"normal_test_server","version":"1.0.0"}}}
+  ID 匹配：True
+  有 result 欄位：True
+  JSONRPC 2.0：True
+
+步驟 D: 傳送 notifications/initialized
+  結果：PASS
+  詳情：通知已傳送，無錯誤 (通知不期待回應)
+
+步驟 E: 傳送 tools/list JSON-RPC request
+  結果：PASS
+  詳情：訊息已寫入 stdin: {"jsonrpc":"2.0","id":2,"method":"tools/list"}
+
+步驟 F: 接收並解析 tools/list response
+  結果：PASS
+  詳情：收到回應: {"jsonrpc":"2.0","id":2,"result":{"tools":[{"name":"list_documents","description":"List documents"},{"name":"read_document","description":"Read a document"}]}}
+  ID 匹配：True
+  有 result 欄位：True
+  工具數量：2
+
+步驟 G: 程序正常關閉
+  結果：PASS
+  詳情：進程正常退出，退出碼 0
+
+=====================================================================
+驗證檢查
+=====================================================================
+
+  stdout 收到有效 JSON-RPC 回應：PASS
+  response ID 與 request ID 相符：PASS
+  response JSON 可正常解析：PASS
+  stderr 未污染 stdout：PASS
+  程序正常退出：PASS
+
+=====================================================================
+整體結果
+=====================================================================
+
+  通過步驟：7/7
+  整體狀態：PASS
+
+結論：Mock Server 通訊修復成功，可繼續執行 Stage 13.2 的 A-J 故障處理測試。

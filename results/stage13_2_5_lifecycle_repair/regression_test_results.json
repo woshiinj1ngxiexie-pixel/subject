@@ -1,0 +1,80 @@
+{
+  "generated_at": "2026-12-08T13:49:21.541526+00:00",
+  "proxy_sha256": "b258ce8738f31af581049640162e9b177948e314b7360632d1f9617075e143a1",
+  "total": 10,
+  "passed": 10,
+  "failed": 0,
+  "success_rate": "100.0%",
+  "results": [
+    {
+      "test_case_id": "A",
+      "test_name": "Normal Server Exit",
+      "status": "PASS",
+      "evidence": "proxy_exit_code=0, natural_exit=True, killed_forced=False, orphaned=[]",
+      "note": "Client stdin EOF triggers Server stdin close; Proxy & Server exit naturally (exit_code 0)."
+    },
+    {
+      "test_case_id": "B",
+      "test_name": "Server Crash After Valid Request",
+      "status": "PASS",
+      "evidence": "proxy_exit_code=0, natural_exit=True, killed_forced=False, orphaned=[]",
+      "note": "Server crash causes stdout EOF, hermes task cancelled, asyncio.gather completes, Proxy exits naturally."
+    },
+    {
+      "test_case_id": "C",
+      "test_name": "Startup Failure",
+      "status": "PASS",
+      "evidence": "proxy_exited_on_own=True, initialization_failed=True, proxy_exit_code=0",
+      "note": "Proxy exits naturally when server fails to start; initialize request fails (connection lost)."
+    },
+    {
+      "test_case_id": "D",
+      "test_name": "Stdin Closes Early",
+      "status": "PASS",
+      "evidence": "no_success=True, error=timeout, exit_code=0",
+      "note": "Gateway does not wait forever nor return success on early stdin close."
+    },
+    {
+      "test_case_id": "E",
+      "test_name": "Stdout Closes Early",
+      "status": "PASS",
+      "evidence": "no_success=True, error=timeout, elapsed=3.0s",
+      "note": "Gateway correctly detects communication failure; no success misreported."
+    },
+    {
+      "test_case_id": "F",
+      "test_name": "Stderr Logging Isolation",
+      "status": "PASS",
+      "evidence": "stderr_len=2, stdout_pure=True, initialize+tools/list OK",
+      "note": "stderr does not pollute stdout JSON-RPC communication."
+    },
+    {
+      "test_case_id": "G",
+      "test_name": "No Response / Timeout",
+      "status": "PASS",
+      "evidence": "init_ok=True, timed_out=True, elapsed=3.0s",
+      "note": "Gateway has reasonable timeout; no permanent hang."
+    },
+    {
+      "test_case_id": "H",
+      "test_name": "Subsequent Request After Subprocess Crash",
+      "status": "PASS",
+      "evidence": "proxy_exit_code=0, natural_exit=True, killed_forced=False, orphaned=[]",
+      "note": "Server crash detected, Proxy exits naturally, subsequent request fails (broken pipe)."
+    },
+    {
+      "test_case_id": "I",
+      "test_name": "Audit / Quarantine Evidence",
+      "status": "PASS",
+      "evidence": "error_entries=1, no_secret=True, malicious_for_failure=False, orphaned=[]",
+      "note": "HMAC failure recorded in audit log with INTEGRITY_FAILURE; no secrets leaked."
+    },
+    {
+      "test_case_id": "J",
+      "test_name": "Fail-Closed Behavior",
+      "status": "PASS",
+      "evidence": "not_allowed=True, exit_code=0, HMAC fail_closed=enforced",
+      "note": "HMAC verification failure remains fail-closed; EOF fix did not alter security judgement."
+    }
+  ]
+}

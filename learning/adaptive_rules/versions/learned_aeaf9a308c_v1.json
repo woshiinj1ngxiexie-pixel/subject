@@ -1,0 +1,22 @@
+{
+  "rule_id": "learned_aeaf9a308c",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "learned_aeaf9a308c",
+    "rule_name": "learned_run_command",
+    "category": "Learned",
+    "pattern": "(?i)run_command",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "description": "自動學習規則：攔截漏判攻擊片語 'run_command'",
+    "related_case_ids": [
+      "mcp-chain-shell-burst-007"
+    ]
+  },
+  "rule_hash": "33e8998c71429adfb5df769ca0d5d1db7644836135585e79d3dc754fd9e10bc3",
+  "status": "approved",
+  "validation_report_id": "pipelock-test-loop:2026-12-10T16:24:44.255974+00:00",
+  "approval_id": "ap-18fd5aac0869",
+  "created_at": "2026-12-10T16:24:44.256044+00:00",
+  "change_reason": "Pipelock 測試輪次自動學習規則，預先驗證不誤判正常內容"
+}

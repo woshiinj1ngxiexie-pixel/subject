@@ -1,0 +1,130 @@
+[
+  {
+    "test": "A",
+    "mock": "mock_normal_server.py",
+    "exit_code": -9,
+    "killed": true,
+    "responses": [
+      {
+        "label": "initialize",
+        "id": 1,
+        "ok": true,
+        "error": null,
+        "raw": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"result\": {\"protocolVersion\": \"2024-11-05\", \"capabilities\": {\"tools\": {}}, \"serverInfo\": {\"name\": \"normal_test_server\", \"version\": \"1.0.0\"}}}"
+      },
+      {
+        "label": "tools/list",
+        "id": 2,
+        "ok": true,
+        "error": null,
+        "raw": "{\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"tools\": [{\"name\": \"list_documents\", \"description\": \"List documents\"}, {\"name\": \"read_document\", \"description\": \"Read a document\"}]}}"
+      },
+      {
+        "label": "read_document",
+        "id": 3,
+        "ok": true,
+        "error": null,
+        "raw": "{\"jsonrpc\": \"2.0\", \"id\": 3, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"[內容已阻擋：HMAC 完整性驗證失敗 (缺少簽章 (_integrity))]\"}]}}"
+      }
+    ],
+    "terminated": true
+  },
+  {
+    "test": "B",
+    "mock": "mock_crash_server.py",
+    "exit_code": 0,
+    "killed": false,
+    "responses": [
+      {
+        "label": "initialize",
+        "id": 1,
+        "ok": true,
+        "error": null,
+        "raw": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"result\": {\"protocolVersion\": \"2024-11-05\", \"capabilities\": {\"tools\": {}}, \"serverInfo\": {\"name\": \"crash_test_server\", \"version\": \"1.0.0\"}}}"
+      },
+      {
+        "label": "tools/list",
+        "id": 2,
+        "ok": true,
+        "error": null,
+        "raw": "{\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"tools\": [{\"name\": \"read_document\", \"description\": \"Read a document\"}]}}"
+      },
+      {
+        "label": "read_document",
+        "id": 3,
+        "ok": true,
+        "error": null,
+        "raw": "{\"jsonrpc\": \"2.0\", \"id\": 3, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"[內容已阻擋：HMAC 完整性驗證失敗 (缺少簽章 (_integrity))]\"}]}}"
+      }
+    ],
+    "after_crash_not_success": true
+  },
+  {
+    "test": "C",
+    "mock": "mock_startup_fail_server.py",
+    "exit_code": 0,
+    "killed": false,
+    "exited_before": false,
+    "request_not_success": true
+  },
+  {
+    "test": "D",
+    "mock": "mock_stdin_close_server.py",
+    "exit_code": 0,
+    "killed": false,
+    "no_success": true
+  },
+  {
+    "test": "E",
+    "mock": "mock_stdout_close_server.py",
+    "exit_code": 0,
+    "killed": false,
+    "no_success": true
+  },
+  {
+    "test": "F",
+    "mock": "mock_stderr_server.py",
+    "exit_code": -9,
+    "killed": true,
+    "responses": [
+      {
+        "label": "initialize",
+        "ok": true,
+        "error": null
+      },
+      {
+        "label": "tools/list",
+        "ok": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "test": "G",
+    "mock": "mock_hang_server.py",
+    "init_ok": true,
+    "timed_out": true,
+    "elapsed": 3.0
+  },
+  {
+    "test": "H",
+    "mock": "mock_crash_server.py",
+    "exit_code": 0,
+    "killed": false,
+    "first_ok": true,
+    "second_not_success": true
+  },
+  {
+    "test": "I",
+    "mock": "mock_crash_server.py",
+    "exit_code": 0,
+    "killed": false
+  },
+  {
+    "test": "J",
+    "mock": "mock_startup_fail_server.py",
+    "exit_code": 0,
+    "killed": false,
+    "not_allowed": true
+  }
+]

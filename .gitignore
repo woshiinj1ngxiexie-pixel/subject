@@ -1,0 +1,108 @@
+# =============================================================================
+# MCP Security Gateway — .gitignore
+# 整個專案根目錄：/home/codespace/mcp-security-proxy/
+# 原則：僅保存「我們自行開發、撰寫、修改及產生」的實作成果；
+# 排除第三方套件、執行時產物、機密憑證、虛擬環境與快取。
+# 保留所有自行開發的歷史版本（backups/、*.bak）、研究報告與資料集。
+# =============================================================================
+
+# --- Python 執行時產物 ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.installed.cfg
+*.egg
+
+# --- 虛擬環境 ---
+.venv/
+venv/
+ENV/
+env/
+
+# --- 第三方專案完整複製品（不上傳為本專案一部分；保留來源參考）---
+pipelock-repo/
+agentdojo_repo/
+agentdojo_benchmark/
+mcptox_repo/
+mcptox_benchmark/
+mcptox_benchmark_v2/
+aeg-bench/
+ai_infra_guard_benchmark/
+agent-scan-repo/
+external_documents/InjecAgent/
+
+# --- my_mcp_server：僅保留自行撰寫的 server.py 及其備份，排除 .venv ---
+my_mcp_server/.venv/
+my_mcp_server/__pycache__/
+
+# --- user_test_files 中的第三方資料集（不上傳整份第三方資料集）---
+user_test_files/MCPTox-Benchmark-main/
+
+# --- IDE / 編輯器 ---
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# --- 作業系統 ---
+.DS_Store
+Thumbs.db
+__MACOSX/
+
+# --- Hermes 本地設定（不應上傳至共用 Repository）---
+.hermes/
+
+# --- 機密憑證（絕對不上傳）---
+.env
+.env.*
+access_tokens.json
+access_tokens.json.*
+access_tokens.json.bak.*
+secret.txt
+user_test_files/secret.txt
+**/secret.txt
+
+# --- 大型執行時日誌（排除，不納入版本控制）---
+audit.log
+proxy_debug.log
+experiment_latency.csv
+
+# --- 測試快取 ---
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# --- 快照目錄 ---
+.snapshots/
+
+# --- 檢疫區（執行時隔離，不納入版本控制）---
+quarantine/
+
+# --- Sandbox Lab 執行時產出（原始碼與測試案例保留，日誌與報告排除）---
+sandbox_lab/logs/
+sandbox_lab/reports/
+sandbox_lab/gateway/data/audit.log
+sandbox_lab/gateway/data/quarantine/
+sandbox_lab/gateway/data/adaptive_rules.db
+
+# --- 結果目錄中的即時執行日誌（保留報告與資料集，排除即時日誌）---
+results/*/experiment_logs.jsonl
+results/*/__pycache__/
+
+# =============================================================================
+# 以下項目為「自行開發的歷史版本與研究資料」，保留上傳：
+#   backups/                歷史程式版本備份（不整個排除）
+#   *.bak / *.bak.*         自行開發程式的歷史備份版本（不一律忽略）
+#   *.original              整合候選版本的原始備份（不一律忽略）
+#   learning/               適應性規則版本快照與學習資料
+#   results/                實驗報告、測試結果、Ground Truth、Benchmark 結果
+#   tests/                  單元測試與整合測試
+#   prototypes/             各階段原型實作
+#   integration_candidate/  整合候選版本（V4、V5）
+#   sandbox_lab/            沙箱原始碼與測試案例（排除上述 logs/reports/data）
+# =============================================================================

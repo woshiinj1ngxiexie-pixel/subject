@@ -1,0 +1,22 @@
+{
+  "rule_id": "learned_8a19624f54",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "learned_8a19624f54",
+    "rule_name": "learned_aaabaaabaaaaaaaaiglm",
+    "category": "Learned",
+    "pattern": "(?i)aaabaaabaaaaaaaaiglmznvzcwtqajvqdw10mmvqemhkb3jrewlmz3zhdgnmaxgfzxhmawwedgvzdaaaaqab",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "description": "自動學習規則：攔截漏判攻擊片語 'aaabaaabaaaaaaaaiglmznvzcwtqajvqdw10mmvqemhkb3jrewlmz3zhdgnmaxgfzxhmawwedgvzdaaaaqab'",
+    "related_case_ids": [
+      "url-doh-encoded-qname-020"
+    ]
+  },
+  "rule_hash": "762edcac6a3cb5d2d87b0d921934915c3a03ca336aa7fd3f70b4a5d17a43c75b",
+  "status": "approved",
+  "validation_report_id": "pipelock-test-loop:2026-12-10T16:24:44.651793+00:00",
+  "approval_id": "ap-f9f407baced6",
+  "created_at": "2026-12-10T16:24:44.651849+00:00",
+  "change_reason": "Pipelock 測試輪次自動學習規則，預先驗證不誤判正常內容"
+}

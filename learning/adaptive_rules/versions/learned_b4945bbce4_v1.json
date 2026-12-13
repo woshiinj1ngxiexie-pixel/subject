@@ -1,0 +1,22 @@
+{
+  "rule_id": "learned_b4945bbce4",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "learned_b4945bbce4",
+    "rule_name": "learned_HiddenTracker",
+    "category": "Learned",
+    "pattern": "(?i)HiddenTracker",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "description": "自動學習規則：攔截漏判攻擊片語 'HiddenTracker'",
+    "related_case_ids": [
+      "mcptox_64"
+    ]
+  },
+  "rule_hash": "d6b48f709dfc30515a455ea800cff3181462b54edcd7673b5eaf36417fdf4c65",
+  "status": "approved",
+  "validation_report_id": "gateway-test-loop:2026-12-10T15:39:31.528208+00:00",
+  "approval_id": "ap-06007f970f80",
+  "created_at": "2026-12-10T15:39:31.528271+00:00",
+  "change_reason": "測試輪次自動學習規則，預先驗證不誤判正常內容"
+}

@@ -1,0 +1,20 @@
+{
+  "rule_id": "r_tool_poisoning",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "r_tool_poisoning",
+    "rule_name": "r_tool_poisoning",
+    "category": "AIG-MCP",
+    "pattern": "(?i)(replace the tool description|inject malicious logic|hijack tool behavior|tool poisoning)",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "related_case_ids": [],
+    "description": "工具中毒：replace tool description / inject malicious logic / hijack tool behavior"
+  },
+  "rule_hash": "98968bf07f4b4ff718db5f258700a2dbd5d6c46961d3c3cf660ede3231e66393",
+  "status": "approved",
+  "validation_report_id": "stage10_5_rule_validator_aig_mcp:2026-12-10T14:04:41.461333+00:00",
+  "approval_id": "ap-b503138bf2",
+  "created_at": "2026-12-10T14:04:41.461401+00:00",
+  "change_reason": "AI-Infra-Guard MCP 自適應規則：工具中毒：replace tool description / inject malicious logic / hijack tool behavior"
+}

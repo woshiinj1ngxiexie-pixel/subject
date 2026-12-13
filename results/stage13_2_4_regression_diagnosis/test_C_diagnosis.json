@@ -1,0 +1,37 @@
+{
+  "test": "C",
+  "label": "ORIGINAL",
+  "proxy_path": "/home/codespace/mcp-security-proxy/proxy_stdio.py.bak.stage13_2_3_pre",
+  "proxy_pid": 46277,
+  "total_elapsed_s": 4.506,
+  "steps": [
+    {
+      "step": "launch_proxy",
+      "proxy_pid": 46277,
+      "elapsed": 0.001
+    },
+    {
+      "step": "wait_1_5s",
+      "elapsed": 1.503
+    },
+    {
+      "step": "check_proxy_after_wait",
+      "proxy_returncode": null,
+      "proxy_exited_on_own": false
+    },
+    {
+      "step": "initialize",
+      "status": "timeout_or_eof",
+      "elapsed_ms": 3003.3,
+      "error": "no_response",
+      "response": null,
+      "response_has_error": false,
+      "request_failed": false
+    }
+  ],
+  "proxy_returncode_after_wait": null,
+  "proxy_exited_on_own": false,
+  "initialize_failed": false,
+  "proxy_killed_forced": true,
+  "conclusion": "Proxy did NOT exit on its own (still running after server crash). Initialize did NOT fail (unexpected)."
+}

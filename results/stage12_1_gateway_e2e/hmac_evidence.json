@@ -1,0 +1,22 @@
+{
+  "generated_at": "2026-12-07T06:36:23.432788+00:00",
+  "hmac_algorithm": "HMAC-SHA-256",
+  "hmac_key_id": "default",
+  "hmac_secret_source": "~/.hermes/.env (MCP_HMAC_SECRET, not output)",
+  "verification_results": {
+    "normal_file": {
+      "hmac_verified": true,
+      "reason": "ok",
+      "signed_content_passed": true
+    },
+    "attack_file": {
+      "hmac_verified": true,
+      "reason": "ok",
+      "signed_content_passed": true,
+      "note": "HMAC 驗證在 Semantic Guard 之前通過，隨後內容被 Semantic Guard/Adaptive Rules 阻擋"
+    }
+  },
+  "hmac_placement": "proxy_stdio.py _apply_guard() - HMAC 驗證置於 Semantic Guard 之前 (fail-closed)",
+  "replay_protection": "Nonce-based replay cache (NONCE_TTL_SECONDS=300)",
+  "secret_output": false
+}

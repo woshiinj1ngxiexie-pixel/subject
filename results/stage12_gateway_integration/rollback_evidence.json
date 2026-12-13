@@ -1,0 +1,27 @@
+{
+  "generated_at": "2026-12-07T06:27:13.237942+00:00",
+  "rollback_method": "db.rollback_rule(rule_id, target_version, operator, reason)",
+  "rollback_behavior": {
+    "creates_new_version": true,
+    "does_not_delete_old_versions": true,
+    "verifies_target_version_integrity": true,
+    "requires_approval_id_on_target": true,
+    "requires_validation_report_on_target": true,
+    "removes_from_active_rules": true,
+    "sets_status_to_rolled_back": true
+  },
+  "test_result": {
+    "before_rollback_version": "v2",
+    "after_rollback_version": "v3 (新版本記錄)",
+    "after_rollback_pattern": "(?i)version one pattern (恢復到 v1 內容)",
+    "after_rollback_status": "rolled_back",
+    "still_in_active": false,
+    "needs_reactivation": true
+  },
+  "query_methods": [
+    "db.get_rule_versions(rule_id) - 查詢所有版本",
+    "db.get_rule(rule_id) - 查詢目前規則與 current_version",
+    "loader.get_ruleset_version() - 查詢載入規則集版本",
+    "loader.get_loaded_rules() - 查詢已載入規則清單"
+  ]
+}

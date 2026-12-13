@@ -1,0 +1,7 @@
+[
+  {
+    "new_records": 0,
+    "records": [],
+    "note": "新檢疫紀錄數量；若為 0，表示失敗於 HMAC 完整性階段被 fail-closed 阻擋，未進入 semantic guard/quarantine"
+  }
+]

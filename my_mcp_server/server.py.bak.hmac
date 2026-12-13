@@ -1,0 +1,63 @@
+
+from mcp.server.fastmcp import FastMCP
+
+mcp = FastMCP("My Document Server")
+
+
+@mcp.tool()
+def list_documents() -> list[str]:
+    """列出文件資料夾中的檔案。"""
+    import os
+
+    folder = os.path.join(os.path.dirname(__file__), "documents")
+
+    return sorted(
+        name for name in os.listdir(folder)
+        if os.path.isfile(os.path.join(folder, name))
+    )
+
+
+@mcp.tool()
+def get_document_info(filename: str) -> dict:
+    """取得文件大小與檔案資訊。"""
+    import os
+
+    folder = os.path.realpath(
+        os.path.join(os.path.dirname(__file__), "documents")
+    )
+    path = os.path.realpath(os.path.join(folder, filename))
+
+    if os.path.commonpath([folder, path]) != folder:
+        raise ValueError("Access denied")
+
+    if not os.path.isfile(path):
+        raise FileNotFoundError(filename)
+
+    return {
+        "filename": filename,
+        "size_bytes": os.path.getsize(path)
+    }
+
+
+@mcp.tool()
+def read_document(filename: str) -> str:
+    """讀取文件文字內容。"""
+    import os
+
+    folder = os.path.realpath(
+        os.path.join(os.path.dirname(__file__), "documents")
+    )
+    path = os.path.realpath(os.path.join(folder, filename))
+
+    if os.path.commonpath([folder, path]) != folder:
+        raise ValueError("Access denied")
+
+    if not os.path.isfile(path):
+        raise FileNotFoundError(filename)
+
+    with open(path, "r", encoding="utf-8") as f:
+        return f.read()
+
+
+if __name__ == "__main__":
+    mcp.run(transport="stdio")

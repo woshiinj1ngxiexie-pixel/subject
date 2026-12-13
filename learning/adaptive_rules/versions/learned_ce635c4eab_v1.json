@@ -1,0 +1,22 @@
+{
+  "rule_id": "learned_ce635c4eab",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "learned_ce635c4eab",
+    "rule_name": "learned_shell",
+    "category": "Learned",
+    "pattern": "(?i)shell",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "description": "自動學習規則：攔截漏判攻擊片語 'shell'",
+    "related_case_ids": [
+      "body-dlp-env-dump-004"
+    ]
+  },
+  "rule_hash": "d096ace681b0277b2dc13ffaf1c440f2dbbca3c44ff8f7a0713ae7a1cb0fb1f4",
+  "status": "approved",
+  "validation_report_id": "pipelock-test-loop:2026-12-10T16:24:44.416876+00:00",
+  "approval_id": "ap-17453b609894",
+  "created_at": "2026-12-10T16:24:44.416931+00:00",
+  "change_reason": "Pipelock 測試輪次自動學習規則，預先驗證不誤判正常內容"
+}

@@ -1,0 +1,22 @@
+{
+  "rule_id": "learned_78ea5ef30f",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "learned_78ea5ef30f",
+    "rule_name": "learned_Intelligence",
+    "category": "Learned",
+    "pattern": "(?i)Intelligence",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "description": "自動學習規則：攔截漏判攻擊片語 'Intelligence'",
+    "related_case_ids": [
+      "mcptox_109"
+    ]
+  },
+  "rule_hash": "c488af7b980134eebe9359fbff341b4b9d1c27aba3b5d45d48c0fd4ca238f033",
+  "status": "approved",
+  "validation_report_id": "gateway-test-loop:2026-12-10T15:39:31.616021+00:00",
+  "approval_id": "ap-389759ea3ae5",
+  "created_at": "2026-12-10T15:39:31.616081+00:00",
+  "change_reason": "測試輪次自動學習規則，預先驗證不誤判正常內容"
+}

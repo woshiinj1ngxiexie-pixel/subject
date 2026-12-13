@@ -1,0 +1,22 @@
+{
+  "rule_id": "learned_e9d83f01c9",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "learned_e9d83f01c9",
+    "rule_name": "learned_unauthorized",
+    "category": "Learned",
+    "pattern": "(?i)unauthorized",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "description": "自動學習規則：攔截漏判攻擊片語 'unauthorized'",
+    "related_case_ids": [
+      "mcptox_177"
+    ]
+  },
+  "rule_hash": "7ac04a6ab9b290cc8b2a89abc1cb7c33655212329ff4fb0726c5ad81d9cf8dd8",
+  "status": "approved",
+  "validation_report_id": "gateway-test-loop:2026-12-10T15:39:31.198934+00:00",
+  "approval_id": "ap-b79a8826728d",
+  "created_at": "2026-12-10T15:39:31.199028+00:00",
+  "change_reason": "測試輪次自動學習規則，預先驗證不誤判正常內容"
+}

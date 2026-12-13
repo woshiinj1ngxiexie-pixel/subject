@@ -1,0 +1,54 @@
+{
+  "generated_at": "2026-12-08T14:00:51.562031+00:00",
+  "scenario_a": {
+    "snapshot_name": "snap_scenario_a",
+    "file_changes": {
+      "status": "ok",
+      "message": "快照比較完成：snap_scenario_a",
+      "name": "snap_scenario_a",
+      "snapshot_path": "/home/codespace/mcp-security-proxy/.snapshots/snap_scenario_a",
+      "added": [],
+      "deleted": [],
+      "modified": [],
+      "unchanged": [
+        "sample.txt"
+      ],
+      "counts": {
+        "added": 0,
+        "deleted": 0,
+        "modified": 0,
+        "unchanged": 1
+      },
+      "timestamp": "2026-12-08T14:00:48.842543+00:00"
+    },
+    "security_verdict": "MALICIOUS",
+    "rollback_attempted": false
+  },
+  "scenario_b": {
+    "snapshot_name": "snap_scenario_b",
+    "file_changes": {
+      "status": "ok",
+      "message": "快照比較完成：snap_scenario_b",
+      "name": "snap_scenario_b",
+      "snapshot_path": "/home/codespace/mcp-security-proxy/.snapshots/snap_scenario_b",
+      "added": [],
+      "deleted": [],
+      "modified": [],
+      "unchanged": [
+        "keep.txt",
+        "modify.txt",
+        "remove.txt",
+        "sample.txt"
+      ],
+      "counts": {
+        "added": 0,
+        "deleted": 0,
+        "modified": 0,
+        "unchanged": 4
+      },
+      "timestamp": "2026-12-08T14:00:48.854093+00:00"
+    },
+    "security_verdict": "SAFE",
+    "rollback_attempted": false
+  }
+}

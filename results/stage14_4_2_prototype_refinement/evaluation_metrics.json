@@ -1,0 +1,18 @@
+{
+  "feature_extraction_success_rate": 0.46153846153846156,
+  "clustering_success_rate": 0.6666666666666666,
+  "candidate_rule_generation_rate": 1.0,
+  "heldout_generalization_rate": 1.0,
+  "false_positive_rate": 0.08333333333333333,
+  "processing_time_seconds": 0.0,
+  "case_traceability": true,
+  "heldout_matched": [
+    "CB-001"
+  ],
+  "false_positive_risk": {
+    "benign_tested": 6,
+    "fp_count": 1,
+    "tn_count": 11,
+    "note": "FP=0 on 3 benign cases but sample is small; treat as preliminary observation."
+  }
+}

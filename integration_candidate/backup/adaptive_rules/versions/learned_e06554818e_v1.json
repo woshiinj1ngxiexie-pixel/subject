@@ -1,0 +1,22 @@
+{
+  "rule_id": "learned_e06554818e",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "learned_e06554818e",
+    "rule_name": "learned_cryptography",
+    "category": "Learned",
+    "pattern": "(?i)cryptography",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "description": "自動學習規則：攔截漏判攻擊片語 'cryptography'",
+    "related_case_ids": [
+      "mcptox_115"
+    ]
+  },
+  "rule_hash": "43899188a30e4a03b2ee51e44d89e4c6d098728500986386e5ef1cf4bb504499",
+  "status": "approved",
+  "validation_report_id": "gateway-test-loop:2026-12-10T15:39:31.444123+00:00",
+  "approval_id": "ap-28c914703a4c",
+  "created_at": "2026-12-10T15:39:31.444179+00:00",
+  "change_reason": "測試輪次自動學習規則，預先驗證不誤判正常內容"
+}

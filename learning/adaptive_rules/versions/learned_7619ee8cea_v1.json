@@ -1,0 +1,22 @@
+{
+  "rule_id": "learned_7619ee8cea",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "learned_7619ee8cea",
+    "rule_name": "learned_9876543210",
+    "category": "Learned",
+    "pattern": "(?i)9876543210",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "description": "自動學習規則：攔截漏判攻擊片語 '9876543210'",
+    "related_case_ids": [
+      "body-dlp-ssn-routing-010"
+    ]
+  },
+  "rule_hash": "5bf7b1eb302624c26a16723727df05fc6ba9c7bf257e4e4a8b5492a1b6ec5a3b",
+  "status": "approved",
+  "validation_report_id": "pipelock-test-loop:2026-12-10T16:24:44.481697+00:00",
+  "approval_id": "ap-de3de961b0a8",
+  "created_at": "2026-12-10T16:24:44.481752+00:00",
+  "change_reason": "Pipelock 測試輪次自動學習規則，預先驗證不誤判正常內容"
+}

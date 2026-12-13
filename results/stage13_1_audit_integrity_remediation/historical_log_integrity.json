@@ -1,0 +1,27 @@
+{
+  "timestamp": "2026-12-07T07:27:00+00:00",
+  "stage": "stage13_1_audit_integrity_remediation",
+  "description": "歷史 Audit Log 完整性：正式日誌未遭修改",
+  "files": {
+    "learning/learning_audit.log": {
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256_after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unchanged": true,
+      "note": "空檔，無歷史紀錄需要保護"
+    },
+    "learning/case_index.json": {
+      "sha256_before": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "sha256_after": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "unchanged": true,
+      "note": "空索引，無歷史紀錄需要保護"
+    }
+  },
+  "protection_measures": [
+    "不覆蓋 learning/learning_audit.log",
+    "不重新計算並替換舊紀錄的 Hash",
+    "不刪除既有 Audit Events",
+    "不將無法驗證的歷史紀錄直接標記為有效",
+    "舊格式與新格式不相容時，採用獨立的新 Audit Log 寫入",
+    "CaseCollector 透過 LearningAuditLogger.log_event() 寫入，確保新紀錄格式相容"
+  ]
+}

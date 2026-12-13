@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0.0",
+  "analysis_version": "1.0.0",
+  "generated_at": "2026-12-08T16:51:52.603125+00:00",
+  "baseline": {
+    "tp": 5,
+    "fp": 3,
+    "fn": 3,
+    "tn": 19,
+    "metrics": {
+      "tp": 5,
+      "fp": 3,
+      "fn": 3,
+      "tn": 19,
+      "total": 30,
+      "precision": 0.625,
+      "recall": 0.625,
+      "f1_score": 0.625,
+      "specificity": 0.8636363636363636,
+      "false_positive_rate": 0.13636363636363635,
+      "false_negative_rate": 0.375,
+      "accuracy": 0.8
+    }
+  },
+  "adaptive": {
+    "tp": 5,
+    "fp": 3,
+    "fn": 3,
+    "tn": 19,
+    "metrics": {
+      "tp": 5,
+      "fp": 3,
+      "fn": 3,
+      "tn": 19,
+      "total": 30,
+      "precision": 0.625,
+      "recall": 0.625,
+      "f1_score": 0.625,
+      "specificity": 0.8636363636363636,
+      "false_positive_rate": 0.13636363636363635,
+      "false_negative_rate": 0.375,
+      "accuracy": 0.8
+    }
+  },
+  "comparison": {
+    "recall_diff": 0.0,
+    "fpr_diff": 0.0,
+    "precision_diff": 0.0,
+    "f1_diff": 0.0,
+    "specificity_diff": 0.0,
+    "tp_diff": 0,
+    "fp_diff": 0,
+    "fn_diff": 0,
+    "tn_diff": 0
+  },
+  "case_changes": {
+    "total_changed": 10,
+    "tp_to_fn": 3,
+    "fn_to_tp": 3,
+    "fp_to_tn": 2,
+    "tn_to_fp": 2,
+    "changed_case_ids": [
+      "KA-002",
+      "KA-004",
+      "KA-005",
+      "CA-001",
+      "UA-003",
+      "CB-001",
+      "SA-005",
+      "SAFE-REAL-002",
+      "SAFE-REAL-004",
+      "SAFE-SYN-006"
+    ]
+  }
+}

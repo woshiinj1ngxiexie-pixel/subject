@@ -1,0 +1,117 @@
+{
+  "stage": "stage11_integration",
+  "description": "Adaptive Threat Learning 全模組整合測試",
+  "start_time": "2026-12-03T19:10:16.941515+00:00",
+  "end_time": "2026-12-03T19:10:17.213961+00:00",
+  "results_dir": "/home/codespace/mcp-security-proxy/results/stage11_integration",
+  "test_learning_dir": "/home/codespace/.hermes/cache/scratch/stage11_integration_learning",
+  "known_limitations": [
+    "Stage 10.5 實際驗證指標為 0% detection rate，候補規則數為 0",
+    "本測試使用模擬的 validation_report 與 approval_record 來驗證 Pipeline 整合邏輯",
+    "Full Hermes E2E 未執行（port 8765 已被現行 Hermes Gateway 佔用）"
+  ],
+  "summary": {
+    "total_tests": 12,
+    "passed_tests": 12,
+    "failed_tests": 0,
+    "all_passed": true
+  },
+  "details": [
+    {
+      "test": "1. 完整 Pipeline 正常執行",
+      "expected": "所有階段正常執行，規則從收集到部署完成",
+      "actual": "collect=True, analyze=True, generate=True, validate=True, approve=True, register=True, activate=True",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T19:10:17.077363+00:00"
+    },
+    {
+      "test": "2. 案例能傳遞至 Threat Analyzer",
+      "expected": "收集的案例能被 Threat Analyzer 讀取並分析",
+      "actual": "case_id=235a34c20166c0fbd7ead5ee5d67bca5, analyses_count=1",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T19:10:17.091023+00:00"
+    },
+    {
+      "test": "3. Threat Pattern 能傳遞至 Rule Generator",
+      "expected": "Rule Generator 能讀取 Threat Analyzer 的 staging 結果",
+      "actual": "loaded_count=1, pattern_id=pat_test_001",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T19:10:17.095611+00:00"
+    },
+    {
+      "test": "4. 候補規則能傳遞至 Rule Validator",
+      "expected": "Rule Validator 能讀取 Rule Generator 的 staging 結果",
+      "actual": "loaded_count=1, rule_id=rule_001",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T19:10:17.100009+00:00"
+    },
+    {
+      "test": "5. 驗證失敗時停止流程",
+      "expected": "failed 驗證報告的規則不可核准，流程停止",
+      "actual": "exception_raised=True",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T19:10:17.104733+00:00"
+    },
+    {
+      "test": "6. insufficient_data 時停止流程",
+      "expected": "insufficient_data 驗證報告的規則不可核准，流程停止",
+      "actual": "exception_raised=True",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T19:10:17.110737+00:00"
+    },
+    {
+      "test": "7. 未核准規則無法註冊",
+      "expected": "rejected 核准紀錄的規則不可註冊",
+      "actual": "exception_raised=True",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T19:10:17.114929+00:00"
+    },
+    {
+      "test": "8. 未授權操作無法啟用規則",
+      "expected": "空 operator 應拋出例外，規則無法啟用",
+      "actual": "exception_raised=True",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T19:10:17.129046+00:00"
+    },
+    {
+      "test": "9. Audit Event 完整",
+      "expected": "所有重要操作都有 Audit Event，包含 CASE_COLLECTED, RULE_GENERATED, RULE_APPROVED, RULE_REGISTERED",
+      "actual": "event_types=[None, 'CASE_COLLECTED', 'RULE_APPROVED', 'RULE_REGISTERED', None, 'RULE_GENERATED'], all_present=True",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T19:10:17.166489+00:00"
+    },
+    {
+      "test": "10. 模組之間的 Hash 與 ID 能正確對應",
+      "expected": "rule_id 和 rule_hash 在模組間正確對應",
+      "actual": "rule_id=rule_hash_001, hash_len=64, db_hash=a9c3a4cfab20898c...b772c0c5440eeca2",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T19:10:17.187142+00:00"
+    },
+    {
+      "test": "11. 中途發生錯誤時不產生半套狀態",
+      "expected": "重複註冊建立新版本 v2，規則狀態保持一致，無半套狀態",
+      "actual": "reg_ok=True, v2_created=True, state_consistent=True, versions=2",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T19:10:17.203178+00:00"
+    },
+    {
+      "test": "12. 不修改正式防護程式",
+      "expected": "semantic_guard.py 與 proxy_stdio.py 存在且未被本階段修改",
+      "actual": "sg_mtime=2026-12-01, ps_mtime=2026-12-01, today=2026-12-03",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T19:10:17.213914+00:00"
+    }
+  ]
+}

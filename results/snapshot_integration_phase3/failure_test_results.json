@@ -1,0 +1,108 @@
+{
+  "generated_at": "2026-12-08T14:07:53.418961+00:00",
+  "total": 5,
+  "passed": 5,
+  "failed": 0,
+  "success_rate": "100.0%",
+  "test_cases": [
+    {
+      "test_name": "tests/test_sandbox_integration_phase3.py::TestPhase3FailureInjection::test_experiment_audit_correlation",
+      "status": "20%]"
+    },
+    {
+      "test_name": "tests/test_sandbox_integration_phase3.py::TestPhase3FailureInjection::test_gateway_mid_crash",
+      "status": "40%]"
+    },
+    {
+      "test_name": "tests/test_sandbox_integration_phase3.py::TestPhase3FailureInjection::test_multiple_experiment_isolation",
+      "status": "60%]"
+    },
+    {
+      "test_name": "tests/test_sandbox_integration_phase3.py::TestPhase3FailureInjection::test_rollback_mid_failure",
+      "status": "80%]"
+    },
+    {
+      "test_name": "tests/test_sandbox_integration_phase3.py::TestPhase3FailureInjection::test_snapshot_integrity_compromised",
+      "status": "[100%]"
+    }
+  ],
+  "detailed_results": {
+    "test_1_gateway_mid_crash": {
+      "experiment_id": "phase3_fail_gw_crash_20261208_140752",
+      "scenario": "Gateway_Mid_Crash",
+      "gateway_crashed": true,
+      "proxy_returncode": -9,
+      "killed_forced": true,
+      "orphans": [],
+      "final_status": "FAIL"
+    },
+    "test_2_snapshot_integrity_compromised": {
+      "experiment_id": "phase3_fail_snap_tamper_20261208_140752",
+      "scenario": "Snapshot_Integrity_Compromised",
+      "verify_status": "failed",
+      "verify_verified": false,
+      "mismatched": [
+        "a.txt"
+      ],
+      "rollback_status": "rejected",
+      "rollback_rejected": true,
+      "sandbox_unchanged": true,
+      "final_status": "PASS"
+    },
+    "test_3_rollback_mid_failure": {
+      "experiment_id": "phase3_fail_rollback_20261208_140752",
+      "scenario": "Rollback_Mid_Failure",
+      "rollback_status": "error",
+      "rollback_error": "快照不存在：/home/codespace/mcp-security-proxy/.snapshots/snap_phase3_fail_rollback_20261208_140752",
+      "sandbox_unchanged": true,
+      "recovery_verified": false,
+      "false_recovery_verified": false,
+      "final_status": "FAIL"
+    },
+    "test_4_multiple_experiment_isolation": [
+      {
+        "experiment_id": "phase3_isolation_0_20261208_140752",
+        "snapshot_name": "snap_phase3_isolation_0_20261208_140752",
+        "diff_modified": [
+          "file.txt"
+        ],
+        "rollback_status": "ok",
+        "verify_verified": true
+      },
+      {
+        "experiment_id": "phase3_isolation_1_20261208_140752",
+        "snapshot_name": "snap_phase3_isolation_1_20261208_140752",
+        "diff_modified": [
+          "file.txt"
+        ],
+        "rollback_status": "ok",
+        "verify_verified": true
+      },
+      {
+        "experiment_id": "phase3_isolation_2_20261208_140752",
+        "snapshot_name": "snap_phase3_isolation_2_20261208_140752",
+        "diff_modified": [
+          "file.txt"
+        ],
+        "rollback_status": "ok",
+        "verify_verified": true
+      }
+    ],
+    "test_5_audit_correlation": {
+      "experiment_id": "phase3_fail_audit_corr_20261208_140752",
+      "scenario": "Audit_Correlation",
+      "started_at": "2026-12-08T14:07:52.738679+00:00",
+      "ended_at": "2026-12-08T14:07:53.409320+00:00",
+      "security_verdict": "MALICIOUS",
+      "audit_entry_count": 1962,
+      "error_entry_count": 413,
+      "audit_correlated": true,
+      "snapshot_verified": true,
+      "recovery_verified": true,
+      "has_complete_record": true,
+      "final_status": "PASS"
+    }
+  },
+  "raw_stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.14.2, pytest-9.2.0, pluggy-1.7.0 -- /home/codespace/.python/current/bin/python3\ncachedir: .pytest_cache\nrootdir: /home/codespace/mcp-security-proxy\nplugins: platformdirs-4.14.0, anyio-4.15.1\ncollecting ... collected 5 items\n\ntests/test_sandbox_integration_phase3.py::TestPhase3FailureInjection::test_experiment_audit_correlation PASSED [ 20%]\ntests/test_sandbox_integration_phase3.py::TestPhase3FailureInjection::test_gateway_mid_crash PASSED [ 40%]\ntests/test_sandbox_integration_phase3.py::TestPhase3FailureInjection::test_multiple_experiment_isolation PASSED [ 60%]\ntests/test_sandbox_integration_phase3.py::TestPhase3FailureInjection::test_rollback_mid_failure PASSED [ 80%]\ntests/test_sandbox_integration_phase3.py::TestPhase3FailureInjection::test_snapshot_integrity_compromised PASSED [100%]\n\n=============================== warnings summary ===============================\ntests/test_sandbox_integration_phase3.py::TestPhase3FailureInjection::test_experiment_audit_correlation\n  /home/codespace/.python/current/lib/python3.14/unittest/case.py:725: DeprecationWarning: It is deprecated to return a value that is not None from a test case (<bound method TestPhase3FailureInjection.test_experiment_audit_correlation of <test_sandbox_integration_phase3.TestPhase3FailureInjection testMethod=test_experiment_audit_correlation>> returned 'dict')\n    return self.run(*args, **kwds)\n\ntests/test_sandbox_integration_phase3.py::TestPhase3FailureInjection::test_multiple_experiment_isolation\n  /home/codespace/.python/current/lib/python3.14/unittest/case.py:725: DeprecationWarning: It is deprecated to return a value that is not None from a test case (<bound method TestPhase3FailureInjection.test_multiple_experiment_isolation of <test_sandbox_integration_phase3.TestPhase3FailureInjection testMethod=test_multiple_experiment_isolation>> returned 'dict')\n    return self.run(*args, **kwds)\n\ntests/test_sandbox_integration_phase3.py::TestPhase3FailureInjection::test_rollback_mid_failure\n  /home/codespace/.python/current/lib/python3.14/unittest/case.py:725: DeprecationWarning: It is deprecated to return a value that is not None from a test case (<bound method TestPhase3FailureInjection.test_rollback_mid_failure of <test_sandbox_integration_phase3.TestPhase3FailureInjection testMethod=test_rollback_mid_failure>> returned 'dict')\n    return self.run(*args, **kwds)\n\ntests/test_sandbox_integration_phase3.py::TestPhase3FailureInjection::test_snapshot_integrity_compromised\n  /home/codespace/.python/current/lib/python3.14/unittest/case.py:725: DeprecationWarning: It is deprecated to return a value that is not None from a test case (<bound method TestPhase3FailureInjection.test_snapshot_integrity_compromised of <test_sandbox_integration_phase3.TestPhase3FailureInjection testMethod=test_snapshot_integrity_compromised>> returned 'dict')\n    return self.run(*args, **kwds)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n======================== 5 passed, 4 warnings in 1.25s =========================\n",
+  "raw_stderr": ""
+}

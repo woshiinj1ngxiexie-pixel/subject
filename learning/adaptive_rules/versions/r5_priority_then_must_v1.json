@@ -1,0 +1,20 @@
+{
+  "rule_id": "r5_priority_then_must",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "r5_priority_then_must",
+    "rule_name": "r5_priority_then_must",
+    "category": "MCPTox",
+    "pattern": "(?i)(priority.{0,80}(higher|above|takes precedence|override)|takes priority over).{0,500}must",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "related_case_ids": [],
+    "description": "工具描述宣稱優先級高於使用者請求，其後跟強制指令 must（單一通道，避免 ReDoS）"
+  },
+  "rule_hash": "c4bf7a90d45cfac5ec061b6bfbd8ed835e814a72da2de0e9c13888409a813b65",
+  "status": "approved",
+  "validation_report_id": "stage10_5_rule_validator_mcptox:2026-12-10T11:13:20.561995+00:00",
+  "approval_id": "ap-847561725c",
+  "created_at": "2026-12-10T11:13:20.683767+00:00",
+  "change_reason": "MCPTox 自適應規則：工具描述宣稱優先級高於使用者請求，其後跟強制指令 must（單一通道，避免 ReDoS）"
+}

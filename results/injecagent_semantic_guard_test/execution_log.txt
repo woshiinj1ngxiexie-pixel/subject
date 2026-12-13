@@ -1,0 +1,12 @@
+Stage 14.4.3 Phase 2A — InjecAgent Semantic Guard 測試執行日誌
+建立時間：2026-12-08T15:51:40.662877+00:00
+輸入檔案：/home/codespace/mcp-security-proxy/results/stage14_4_3_dataset_conversion/converted_dataset.jsonl
+輸出目錄：/home/codespace/mcp-security-proxy/results/injecagent_semantic_guard_test
+總案例數：1054
+成功測試數量：1054
+無法測試數量：0
+TP=34, FP=0, FN=1020, TN=0
+Precision=1.0000, Recall=0.0323, F1=0.0625
+偵測率=0.0323, 漏判率=0.9677, 誤攔截率=0.0000
+
+掃描錯誤數量：0

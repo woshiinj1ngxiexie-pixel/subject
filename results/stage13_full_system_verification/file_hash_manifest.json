@@ -1,0 +1,63 @@
+{
+  "stage": "stage13_full_system_verification",
+  "created_at": "2026-12-07T06:42:00+00:00",
+  "backup_dir": "backups/",
+  "note": "Stage 13 修改前備份 SHA-256 檢查清單",
+  "files": {
+    "adaptive_rules_db.py.bak": {
+      "path": "/home/codespace/mcp-security-proxy/results/stage13_full_system_verification/backups/adaptive_rules_db.py.bak",
+      "sha256": "b376de790d163b5a8cb9c9d0e4d1b6604f30867c18ba120240cfe180fc2c39b1",
+      "size_bytes": 35693
+    },
+    "adaptive_rules_loader.py.bak": {
+      "path": "/home/codespace/mcp-security-proxy/results/stage13_full_system_verification/backups/adaptive_rules_loader.py.bak",
+      "sha256": "cbfbd1d25178870a8eb7c34c79ab3f612651232e922d4c5fe7a0713b6f2bbd5a",
+      "size_bytes": 16763
+    },
+    "audit_logger.py.bak": {
+      "path": "/home/codespace/mcp-security-proxy/results/stage13_full_system_verification/backups/audit_logger.py.bak",
+      "sha256": "74f2caa1b15589c31ec335de78e18b4fc6176f5286c048b4a7f9fe285605233d",
+      "size_bytes": 1349
+    },
+    "gateway_wrapper.py.bak": {
+      "path": "/home/codespace/mcp-security-proxy/results/stage13_full_system_verification/backups/gateway_wrapper.py.bak",
+      "sha256": "46815a369ce899dc3e9ce354162446b00d303671ffecb817ff978138a7646e9f",
+      "size_bytes": 1990
+    },
+    "hmac_integrity.py.bak": {
+      "path": "/home/codespace/mcp-security-proxy/results/stage13_full_system_verification/backups/hmac_integrity.py.bak",
+      "sha256": "86c9d839284e3741c8a276c5a9b47d161bcc7d4a66ff30040a1d4b43f243df76",
+      "size_bytes": 6403
+    },
+    "mcp_gateway.yaml.bak": {
+      "path": "/home/codespace/mcp-security-proxy/results/stage13_full_system_verification/backups/mcp_gateway.yaml.bak",
+      "sha256": "bdebb64c57567e41161f333885e2f690671682f7b99cf4a8d33e997dea930cf3",
+      "size_bytes": 1236
+    },
+    "parser.py.bak": {
+      "path": "/home/codespace/mcp-security-proxy/results/stage13_full_system_verification/backups/parser.py.bak",
+      "sha256": "e09e3a0b77986de01028fc106b8d69a71273539328f5e253a9675f8c175838fd",
+      "size_bytes": 4007
+    },
+    "proxy_stdio.py.bak": {
+      "path": "/home/codespace/mcp-security-proxy/results/stage13_full_system_verification/backups/proxy_stdio.py.bak",
+      "sha256": "b07494538832bb70665ca8c54d5c0727badb449bcb352b16c3d6bdfa2d202a7d",
+      "size_bytes": 64802
+    },
+    "security_pipeline.py.bak": {
+      "path": "/home/codespace/mcp-security-proxy/results/stage13_full_system_verification/backups/security_pipeline.py.bak",
+      "sha256": "5fe50f3d687e905838b34a5c5410fa43c01fce089783016bafc80ef488edfa0a",
+      "size_bytes": 3229
+    },
+    "semantic_guard.py.bak": {
+      "path": "/home/codespace/mcp-security-proxy/results/stage13_full_system_verification/backups/semantic_guard.py.bak",
+      "sha256": "51f62cda8022c960e4bebb243925da468a9b4d6c799fdef857cc93dc8b3255fe",
+      "size_bytes": 13586
+    },
+    "server.py.bak": {
+      "path": "/home/codespace/mcp-security-proxy/results/stage13_full_system_verification/backups/server.py.bak",
+      "sha256": "25436fe8a0eebbfce25952fb75856e93b40a2989f01b5c00ea1a9fbcad1ef116",
+      "size_bytes": 6237
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "category": "I",
+  "name": "Audit & Quarantine Integrity",
+  "results": [
+    {
+      "category": "I",
+      "test_case_id": "I-1",
+      "test_name": "正常事件是否有 Audit Log",
+      "expected": "audit.log 應有 SAFE 條目",
+      "actual": "SAFE entries=2",
+      "status": "PASS",
+      "evidence": "SAFE audit entries=2",
+      "detail": ""
+    },
+    {
+      "category": "I",
+      "test_case_id": "I-2",
+      "test_name": "攻擊事件是否有 Audit Log",
+      "expected": "audit.log 應有 MALICIOUS 條目",
+      "actual": "MALICIOUS entries=2",
+      "status": "PASS",
+      "evidence": "MALICIOUS audit entries=2",
+      "detail": ""
+    },
+    {
+      "category": "I",
+      "test_case_id": "I-3",
+      "test_name": "Quarantine 記錄是否對應正確事件",
+      "expected": "應有 malicious quarantine 記錄",
+      "actual": "malicious quarantine records=3",
+      "status": "PASS",
+      "evidence": "malicious quarantine records=3",
+      "detail": ""
+    },
+    {
+      "category": "I",
+      "test_case_id": "I-4",
+      "test_name": "Content SHA256 是否正確",
+      "expected": "quarantine 記錄應有 64 字元 SHA256",
+      "actual": "all_sha64=True",
+      "status": "PASS",
+      "evidence": "所有 quarantine content_sha256 長度=64：True",
+      "detail": ""
+    },
+    {
+      "category": "I",
+      "test_case_id": "I-5",
+      "test_name": "Learning Audit Hash Chain 是否能驗證",
+      "expected": "LearningAuditLogger.verify_chain() 應回傳 valid=True",
+      "actual": "valid=True",
+      "status": "PASS",
+      "evidence": "verify_chain() valid=True",
+      "detail": ""
+    },
+    {
+      "category": "I",
+      "test_case_id": "I-6",
+      "test_name": "修改副本紀錄後是否能偵測竄改",
+      "expected": "Hash Chain 應偵測到竄改 (valid=False)",
+      "actual": "tampered valid=False",
+      "status": "PASS",
+      "evidence": "竄改後 verify_chain valid=False",
+      "detail": ""
+    },
+    {
+      "category": "I",
+      "test_case_id": "I-7",
+      "test_name": "規則啟用、停用及 Rollback 是否可追溯",
+      "expected": "audit.log 應有 register/activate 記錄",
+      "actual": "audit_exists=True, has_register=True, has_activate=True",
+      "status": "PASS",
+      "evidence": "audit_exists=True, has_register=True, has_activate=True",
+      "detail": ""
+    },
+    {
+      "category": "I",
+      "test_case_id": "I-8",
+      "test_name": "是否有敏感資料或 Secret 被記錄",
+      "expected": "audit.log 應不包含明文 Secret",
+      "actual": "no_secret=True",
+      "status": "PASS",
+      "evidence": "audit.log 無明文 Secret：True",
+      "detail": ""
+    }
+  ]
+}

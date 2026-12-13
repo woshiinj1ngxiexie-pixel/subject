@@ -1,0 +1,50 @@
+MCP Security Gateway Stage 13 — Full System Security Verification
+======================================================================
+
+測試時間：2026-12-07T06:55:50.036762+00:00
+工作區：/home/codespace/mcp-security-proxy
+
+測試統計摘要
+--------------------------------------------------
+  總測試案例：135
+  PASS：126
+  FAIL：2
+  NOT TESTED：7
+  NEEDS INVESTIGATION：0
+
+分類統計：
+  Unit Test：90/96
+  Integration Test：21/24
+  Gateway E2E Test：15/15
+
+各類別結果：
+  A HMAC Integrity Verification: 8/8 PASS, 0 FAIL, 0 NOT TESTED
+  B Permission Manager: 8/8 PASS, 0 FAIL, 0 NOT TESTED
+  C Semantic Guard: 10/10 PASS, 0 FAIL, 0 NOT TESTED
+  D Document Security (六種格式): 7/8 PASS, 0 FAIL, 1 NOT TESTED
+  E Adaptive Learning Pipeline: 8/9 PASS, 1 FAIL, 0 NOT TESTED
+  F Adaptive Rules Integration: 14/14 PASS, 0 FAIL, 0 NOT TESTED
+  G Gateway End-to-End Integration: 5/5 PASS, 0 FAIL, 0 NOT TESTED
+  H Failure Handling: 8/10 PASS, 0 FAIL, 2 NOT TESTED
+  I Audit & Quarantine Integrity: 8/8 PASS, 0 FAIL, 0 NOT TESTED
+
+失敗案例：
+  E-E-9 Audit Hash Chain 是否完整: valid=False
+  E-E-9 Audit Hash Chain 是否完整: valid=False
+
+輸出檔案：
+  results/stage13_full_system_verification/test_report.json
+  results/stage13_full_system_verification/test_report.txt (本檔)
+  results/stage13_full_system_verification/hmac_test_evidence.json
+  results/stage13_full_system_verification/permission_test_evidence.json
+  results/stage13_full_system_verification/semantic_guard_evidence.json
+  results/stage13_full_system_verification/document_security_evidence.json
+  results/stage13_full_system_verification/adaptive_learning_evidence.json
+  results/stage13_full_system_verification/adaptive_rules_evidence.json
+  results/stage13_full_system_verification/gateway_e2e_evidence.json
+  results/stage13_full_system_verification/failure_handling_evidence.json
+  results/stage13_full_system_verification/audit_quarantine_evidence.json
+  results/stage13_full_system_verification/vulnerability_assessment.md
+  results/stage13_full_system_verification/recommendations.md
+  results/stage13_full_system_verification/implementation_notes.md
+  results/stage13_full_system_verification/file_hash_manifest.json

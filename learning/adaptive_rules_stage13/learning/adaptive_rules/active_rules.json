@@ -1,0 +1,9 @@
+{
+  "e2e_marker_rule": {
+    "rule_id": "e2e_marker_rule",
+    "rule_version": "v1",
+    "activated_at": "2026-12-07T06:55:53.237195+00:00",
+    "activated_by": "e2e",
+    "activation_reason": "e2e test"
+  }
+}

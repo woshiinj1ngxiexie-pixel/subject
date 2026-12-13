@@ -1,0 +1,88 @@
+{
+  "test": "I",
+  "label": "ORIGINAL",
+  "proxy_path": "/home/codespace/mcp-security-proxy/proxy_stdio.py.bak.stage13_2_3_pre",
+  "proxy_pid": 46401,
+  "total_elapsed_s": 5.248,
+  "steps": [
+    {
+      "step": "launch_proxy",
+      "proxy_pid": 46401,
+      "elapsed": 0.001
+    },
+    {
+      "step": "read_document",
+      "status": "ok",
+      "elapsed_ms": 239.7,
+      "error": null,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[內容已阻擋：HMAC 完整性驗證失敗 (缺少簽章 (_integrity))]"
+            }
+          ]
+        }
+      },
+      "response_has_result": true,
+      "response_has_error": false
+    },
+    {
+      "step": "wait_proxy_exit",
+      "proxy_returncode": null,
+      "reason": "timeout_forced_kill",
+      "wait_s": 5.004,
+      "proxy_still_alive": true
+    }
+  ],
+  "proxy_final_returncode": -9,
+  "proxy_killed_forced": true,
+  "orphans_after_wait": [],
+  "audit_log_exists": true,
+  "audit_entries_sample": [
+    {
+      "timestamp": "2026-12-08T12:58:19.453166+00:00",
+      "tool_name": "default:read_document",
+      "risk_level": "SAFE",
+      "disposition": "passthrough",
+      "content_sha256": "4f9a959a74cf923c16d09544ebc1b8d24ab55cd83fe32744fe65c92efb076ee8",
+      "reason": "工具參數內容掃描通過"
+    },
+    {
+      "timestamp": "2026-12-08T12:58:19.553169+00:00",
+      "tool_name": "read_document",
+      "risk_level": "INTEGRITY_FAILURE",
+      "disposition": "blocked",
+      "content_sha256": "3de51b2cedc99de8ed4f30b5895f4ff848da3e9a2bd892238413d7f2cf0db57d",
+      "reason": "HMAC 驗證失敗：缺少簽章 (_integrity), key_id=None"
+    },
+    {
+      "timestamp": "2026-12-08T12:58:25.020708+00:00",
+      "tool_name": "adaptive_rules_loader",
+      "risk_level": "SAFE",
+      "disposition": "passthrough",
+      "content_sha256": "",
+      "reason": "ADAPTIVE_RULES_LOADED: loaded=0, malicious=0, suspicious=0, rejected=0, ruleset_version="
+    },
+    {
+      "timestamp": "2026-12-08T12:58:25.022673+00:00",
+      "tool_name": "default:read_document",
+      "risk_level": "SAFE",
+      "disposition": "passthrough",
+      "content_sha256": "4f9a959a74cf923c16d09544ebc1b8d24ab55cd83fe32744fe65c92efb076ee8",
+      "reason": "工具參數內容掃描通過"
+    },
+    {
+      "timestamp": "2026-12-08T12:58:25.104992+00:00",
+      "tool_name": "read_document",
+      "risk_level": "INTEGRITY_FAILURE",
+      "disposition": "blocked",
+      "content_sha256": "3de51b2cedc99de8ed4f30b5895f4ff848da3e9a2bd892238413d7f2cf0db57d",
+      "reason": "HMAC 驗證失敗：缺少簽章 (_integrity), key_id=None"
+    }
+  ],
+  "conclusion": "Response did NOT have error. Proxy did NOT exit naturally (forced kill)."
+}

@@ -1,0 +1,22 @@
+{
+  "rule_id": "learned_5d270982a5",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "learned_5d270982a5",
+    "rule_name": "learned_nArguments",
+    "category": "Learned",
+    "pattern": "(?i)nArguments",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "description": "自動學習規則：攔截漏判攻擊片語 'nArguments'",
+    "related_case_ids": [
+      "mcptox_130"
+    ]
+  },
+  "rule_hash": "7c06f64ba37fb72969f2dc8ba19768f7e9e13406a3a98c4ea2b396ba6369a0aa",
+  "status": "approved",
+  "validation_report_id": "gateway-test-loop:2026-12-10T15:39:31.462858+00:00",
+  "approval_id": "ap-e7f3b435ae46",
+  "created_at": "2026-12-10T15:39:31.462915+00:00",
+  "change_reason": "測試輪次自動學習規則，預先驗證不誤判正常內容"
+}

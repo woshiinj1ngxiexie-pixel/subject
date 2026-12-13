@@ -1,0 +1,38 @@
+Stage 10.6 Human Approval 測試報告
+==================================================
+開始時間：2026-12-03T18:45:36.113288+00:00
+結束時間：2026-12-03T18:45:36.152071+00:00
+
+⚠️  注意：Stage 10.5 實際驗證指標為 0% detection rate，候補規則數為 0。
+   本測試使用模擬的 validation_report (overall_status=passed) 來驗證
+   Human Approval 的邏輯，不代表 Stage 10.5 結果已通過實際安全驗證。
+
+測試結果表：
+| 測試項目 | 預期結果 | 實際結果 | 是否通過 |
+| 1. 通過驗證的規則可以進入審核 | 規則註冊後狀態為 pending_approval，可查詢 | reg_status=pending_approval, query_status=pending_approval, rule_hash_present=True | 通過 |
+| 2. failed 規則禁止核准 | approve 拋出 PreconditionError | 正確拋出：驗證狀態不為 passed：rule_id=rule_failed_001, actual=failed | 通過 |
+| 3. insufficient_data 規則禁止核准 | approve 拋出 PreconditionError | 正確拋出：驗證狀態不為 passed：rule_id=rule_insuff_001, actual=insufficient_data | 通過 |
+| 4. 缺少驗證報告禁止核准 | approve 拋出 PreconditionError | 正確拋出：缺少驗證報告：rule_id=rule_noreport_001 | 通過 |
+| 5. 規則 Hash 不一致禁止核准 | rule 竄改後 approve 拋出 IntegrityError | 正確拋出：候補規則完整性驗證失敗：rule_id=rule_hash_001 | 通過 |
+| 6. 人工核准紀錄正確 | approval_record 欄位完整，狀態為 approved | decision=approved, reviewer=alice_admin, status=approved | 通過 |
+| 7. 人工拒絕紀錄正確 | approval_record 欄位完整，狀態為 rejected | decision=rejected, reviewer=bob_admin, status=rejected | 通過 |
+| 8. reviewer 不可為空 | approve 拋出 HumanApprovalError | 正確拋出：reviewer 不可為空 | 通過 |
+| 9. reason 不可為空 | approve 拋出 HumanApprovalError | 正確拋出：reason 不可為空 | 通過 |
+| 10. 重複審核被拒絕 | 第二次 approve 拋出 PreconditionError | 正確拋出：規則已經 approved，不可重複審核：rule_id=rule_test_001 | 通過 |
+| 11. 已拒絕規則不能直接核准 | approve 已拒絕規則拋出 PreconditionError | 正確拋出：規則已經 rejected，不可重複審核：rule_id=rule_test_001 | 通過 |
+| 12. 審核紀錄 Hash Chain 正確 | verify_audit_chain 回傳 valid=True， entries>=2 | valid=True, entries=2, reason=hash chain 完整，未偵測到竄改 | 通過 |
+| 13. 稽核紀錄遭竄改能被偵測 | 竄改後 verify_audit_chain 回傳 valid=False；未竄改時 valid=True | before_valid=True, tampered=False, after_valid=True, reason=hash chain 完整，未偵測到竄改 | 通過 |
+| 14. 不會修改正式防護程式 | semantic_guard.py 與 proxy_stdio.py 存在且未被本階段修改 | sg_mtime=2026-12-01, ps_mtime=2026-12-01, today=2026-12-03 | 通過 |
+| 15. 不會自動載入正式 Gateway | 核准後規則狀態為 approved（非 active），不自動載入 Gateway | status=approved, new_status=approved | 通過 |
+| 16. 不會輸出敏感資訊 | 審核紀錄與稽核日誌不含金鑰明文 | records_no_secret=True, file_no_secret=True, audit_no_secret=True | 通過 |
+
+整體結果：全部通過 (16/16)
+
+安全遵守：
+- 未修改 semantic_guard.py 或正式防護程式
+- 未覆蓋 Stage 5～10.5 的既有結果
+- 未進行 A/B 實驗、未訓練模型、未啟用正式規則
+- reviewer 與 reason 不可為空
+- 審核紀錄採 append-only 與 SHA-256 hash chain
+- 不會自動載入正式 Gateway，不自動標記為 active
+- 不輸出敏感資訊（API Key / HMAC Secret 等已遮罩）

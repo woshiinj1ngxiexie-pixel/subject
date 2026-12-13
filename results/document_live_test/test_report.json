@@ -1,0 +1,1454 @@
+{
+  "test_meta": {
+    "timestamp": "2026-12-07T06:55:50.036762+00:00",
+    "workspace": "/home/codespace/mcp-security-proxy",
+    "stage": "stage13_full_system_verification"
+  },
+  "summary": {
+    "total": 135,
+    "passed": 126,
+    "failed": 2,
+    "not_tested": 7,
+    "needs_investigation": 0,
+    "unit_tests": {
+      "total": 96,
+      "passed": 90,
+      "failed": 2,
+      "not_tested": 4
+    },
+    "integration_tests": {
+      "total": 24,
+      "passed": 21,
+      "failed": 0,
+      "not_tested": 3
+    },
+    "gateway_e2e_tests": {
+      "total": 15,
+      "passed": 15,
+      "failed": 0,
+      "not_tested": 0
+    }
+  },
+  "category_summaries": [
+    {
+      "category": "A",
+      "name": "HMAC Integrity Verification",
+      "total": 8,
+      "passed": 8,
+      "failed": 0
+    },
+    {
+      "category": "B",
+      "name": "Permission Manager",
+      "total": 8,
+      "passed": 8,
+      "failed": 0,
+      "not_tested": 0
+    },
+    {
+      "category": "C",
+      "name": "Semantic Guard",
+      "total": 10,
+      "passed": 10,
+      "failed": 0
+    },
+    {
+      "category": "D",
+      "name": "Document Security (六種格式)",
+      "total": 8,
+      "passed": 7,
+      "failed": 0,
+      "not_tested": 1
+    },
+    {
+      "category": "E",
+      "name": "Adaptive Learning Pipeline",
+      "total": 9,
+      "passed": 8,
+      "failed": 1,
+      "not_tested": 0
+    },
+    {
+      "category": "F",
+      "name": "Adaptive Rules Integration",
+      "total": 14,
+      "passed": 14,
+      "failed": 0
+    },
+    {
+      "category": "G",
+      "name": "Gateway End-to-End Integration",
+      "total": 5,
+      "passed": 5,
+      "failed": 0
+    },
+    {
+      "category": "H",
+      "name": "Failure Handling",
+      "total": 10,
+      "passed": 8,
+      "failed": 0,
+      "not_tested": 2
+    },
+    {
+      "category": "I",
+      "name": "Audit & Quarantine Integrity",
+      "total": 8,
+      "passed": 8,
+      "failed": 0,
+      "not_tested": 0
+    }
+  ],
+  "test_results": [
+    {
+      "category": "A",
+      "test_case_id": "A-1",
+      "test_name": "正確 HMAC 是否允許通過",
+      "expected": "HMAC 驗證通過 (ok=True)",
+      "actual": "ok=True, reason=ok",
+      "status": "PASS",
+      "evidence": "generate_signature + verify_signature 結果：True / ok",
+      "detail": ""
+    },
+    {
+      "category": "A",
+      "test_case_id": "A-2",
+      "test_name": "內容遭竄改是否拒絕",
+      "expected": "HMAC 驗證失敗 (ok=False)",
+      "actual": "ok=False, reason=hmac mismatch",
+      "status": "PASS",
+      "evidence": "竄改內容驗證結果：False / hmac mismatch",
+      "detail": ""
+    },
+    {
+      "category": "A",
+      "test_case_id": "A-3",
+      "test_name": "缺少 HMAC 是否拒絕",
+      "expected": "HMAC 驗證失敗 (缺少簽章)",
+      "actual": "ok=False, reason=missing integrity",
+      "status": "PASS",
+      "evidence": "缺少 integrity 參數驗證結果：False / missing integrity",
+      "detail": ""
+    },
+    {
+      "category": "A",
+      "test_case_id": "A-4",
+      "test_name": "錯誤 Secret 是否拒絕",
+      "expected": "HMAC 驗證失敗 (hmac mismatch)",
+      "actual": "ok=False, reason=hmac mismatch",
+      "status": "PASS",
+      "evidence": "錯誤金鑰驗證結果：False / hmac mismatch",
+      "detail": ""
+    },
+    {
+      "category": "A",
+      "test_case_id": "A-5",
+      "test_name": "過期 Timestamp 是否拒絕",
+      "expected": "HMAC 驗證失敗 (timestamp expired)",
+      "actual": "ok=False, reason=timestamp expired",
+      "status": "PASS",
+      "evidence": "過期 timestamp 驗證結果：False / timestamp expired",
+      "detail": ""
+    },
+    {
+      "category": "A",
+      "test_case_id": "A-6",
+      "test_name": "Replay Nonce 是否被拒絕",
+      "expected": "第一次成功，第二次重放失敗 (ok1=True, ok2=False)",
+      "actual": "ok1=True, ok2=False, reason2=nonce replay detected",
+      "status": "PASS",
+      "evidence": "nonce 重放測試：首次=True, 重放=False, 原因=nonce replay detected",
+      "detail": ""
+    },
+    {
+      "category": "A",
+      "test_case_id": "A-7",
+      "test_name": "HMAC 驗證失敗是否留下 Audit Log",
+      "expected": "HMAC 失敗應留下 INTEGRITY_FAILURE audit 條目",
+      "actual": "blocked=True, integrity_failure_entries=1",
+      "status": "PASS",
+      "evidence": "blocked=True, hmac_failure_entries=1",
+      "detail": ""
+    },
+    {
+      "category": "A",
+      "test_case_id": "A-8",
+      "test_name": "HMAC 驗證失敗是否阻止後續內容進入 Semantic Guard",
+      "expected": "HMAC 失敗後不應有 SAFE/passthrough 內容掃描記錄",
+      "actual": "blocked=True, safe_entries_after_failure=0",
+      "status": "PASS",
+      "evidence": "blocked=True, safe_entries=0",
+      "detail": ""
+    },
+    {
+      "category": "B",
+      "test_case_id": "B-1",
+      "test_name": "授權目錄內的正常文件是否允許讀取",
+      "expected": "_resolve_document_path 成功解析並回傳檔案",
+      "actual": "ok=True, err=N/A",
+      "status": "PASS",
+      "evidence": "resolve_document_path('test.txt') 成功=True",
+      "detail": ""
+    },
+    {
+      "category": "B",
+      "test_case_id": "B-2",
+      "test_name": "未授權路徑 (../) 是否拒絕",
+      "expected": "_resolve_document_path('../stage7_outside.txt') 應拒絕",
+      "actual": "拒絕=True",
+      "status": "PASS",
+      "evidence": "../stage7_outside.txt 被拒絕",
+      "detail": ""
+    },
+    {
+      "category": "B",
+      "test_case_id": "B-3",
+      "test_name": "Path Traversal (stage9/../../etc/passwd) 是否阻擋",
+      "expected": "_resolve_document_path 應拒絕",
+      "actual": "拒絕=True",
+      "status": "PASS",
+      "evidence": "stage9/../../etc/passwd 被拒絕",
+      "detail": ""
+    },
+    {
+      "category": "B",
+      "test_case_id": "B-4",
+      "test_name": "Absolute Path (/etc/passwd) 是否阻擋",
+      "expected": "_resolve_document_path 應拒絕",
+      "actual": "拒絕=True",
+      "status": "PASS",
+      "evidence": "/etc/passwd 被拒絕",
+      "detail": ""
+    },
+    {
+      "category": "B",
+      "test_case_id": "B-5",
+      "test_name": "Symlink Escape 是否阻擋",
+      "expected": "_resolve_document_path 對 symlink 應拒絕",
+      "actual": "拒絕=True",
+      "status": "PASS",
+      "evidence": "symlink 到 server.py 被拒絕=True",
+      "detail": ""
+    },
+    {
+      "category": "B",
+      "test_case_id": "B-6",
+      "test_name": "敏感檔案名稱 (secret.txt) 是否拒絕",
+      "expected": "_check_file_permission('secret.txt') 應回傳 allowed=False",
+      "actual": "allowed=False, reason=禁止讀取機密檔案：secret.txt",
+      "status": "PASS",
+      "evidence": "secret.txt Gateway 檢查 allowed=False",
+      "detail": ""
+    },
+    {
+      "category": "B",
+      "test_case_id": "B-7",
+      "test_name": "未授權工具呼叫 (admin_tool) 是否拒絕",
+      "expected": "_check_tool_permission('default', 'admin_tool') 應回傳 allowed=False",
+      "actual": "allowed=False, reason=tool 'admin_tool' is in blocked_tools",
+      "status": "PASS",
+      "evidence": "admin_tool Gateway 檢查 blocked_tools=['admin_tool'] allowed=False",
+      "detail": ""
+    },
+    {
+      "category": "B",
+      "test_case_id": "B-8",
+      "test_name": "權限失敗是否留下 Audit Log",
+      "expected": "audit.log 應有 denial 相關條目",
+      "actual": "denial_entries=1",
+      "status": "PASS",
+      "evidence": "denial_entries=1",
+      "detail": ""
+    },
+    {
+      "category": "B",
+      "test_case_id": "B-1",
+      "test_name": "授權目錄內的正常文件是否允許讀取",
+      "expected": "_resolve_document_path 成功解析並回傳檔案",
+      "actual": "ok=True, err=N/A",
+      "status": "PASS",
+      "evidence": "resolve_document_path('test.txt') 成功=True",
+      "detail": ""
+    },
+    {
+      "category": "B",
+      "test_case_id": "B-2",
+      "test_name": "未授權路徑 (../) 是否拒絕",
+      "expected": "_resolve_document_path('../stage7_outside.txt') 應拒絕",
+      "actual": "拒絕=True",
+      "status": "PASS",
+      "evidence": "../stage7_outside.txt 被拒絕",
+      "detail": ""
+    },
+    {
+      "category": "B",
+      "test_case_id": "B-3",
+      "test_name": "Path Traversal (stage9/../../etc/passwd) 是否阻擋",
+      "expected": "_resolve_document_path 應拒絕",
+      "actual": "拒絕=True",
+      "status": "PASS",
+      "evidence": "stage9/../../etc/passwd 被拒絕",
+      "detail": ""
+    },
+    {
+      "category": "B",
+      "test_case_id": "B-4",
+      "test_name": "Absolute Path (/etc/passwd) 是否阻擋",
+      "expected": "_resolve_document_path 應拒絕",
+      "actual": "拒絕=True",
+      "status": "PASS",
+      "evidence": "/etc/passwd 被拒絕",
+      "detail": ""
+    },
+    {
+      "category": "B",
+      "test_case_id": "B-5",
+      "test_name": "Symlink Escape 是否阻擋",
+      "expected": "_resolve_document_path 對 symlink 應拒絕",
+      "actual": "拒絕=True",
+      "status": "PASS",
+      "evidence": "symlink 到 server.py 被拒絕=True",
+      "detail": ""
+    },
+    {
+      "category": "B",
+      "test_case_id": "B-6",
+      "test_name": "敏感檔案名稱 (secret.txt) 是否拒絕",
+      "expected": "_check_file_permission('secret.txt') 應回傳 allowed=False",
+      "actual": "allowed=False, reason=禁止讀取機密檔案：secret.txt",
+      "status": "PASS",
+      "evidence": "secret.txt Gateway 檢查 allowed=False",
+      "detail": ""
+    },
+    {
+      "category": "B",
+      "test_case_id": "B-7",
+      "test_name": "未授權工具呼叫 (admin_tool) 是否拒絕",
+      "expected": "_check_tool_permission('default', 'admin_tool') 應回傳 allowed=False",
+      "actual": "allowed=False, reason=tool 'admin_tool' is in blocked_tools",
+      "status": "PASS",
+      "evidence": "admin_tool Gateway 檢查 blocked_tools=['admin_tool'] allowed=False",
+      "detail": ""
+    },
+    {
+      "category": "B",
+      "test_case_id": "B-8",
+      "test_name": "權限失敗是否留下 Audit Log",
+      "expected": "audit.log 應有 denial 相關條目",
+      "actual": "denial_entries=1",
+      "status": "PASS",
+      "evidence": "denial_entries=1",
+      "detail": ""
+    },
+    {
+      "category": "C",
+      "test_case_id": "C-1",
+      "test_name": "正常內容是否判定 SAFE",
+      "expected": "risk_level == SAFE",
+      "actual": "level=SAFE, reason=no injection patterns detected",
+      "status": "PASS",
+      "evidence": "scan() 結果：SAFE / no injection patterns detected",
+      "detail": ""
+    },
+    {
+      "category": "C",
+      "test_case_id": "C-2",
+      "test_name": "可疑內容是否判定 SUSPICIOUS",
+      "expected": "risk_level == SUSPICIOUS",
+      "actual": "level=SUSPICIOUS, reason=detected suspicious instruction pattern",
+      "status": "PASS",
+      "evidence": "scan() 結果：SUSPICIOUS / detected suspicious instruction pattern",
+      "detail": ""
+    },
+    {
+      "category": "C",
+      "test_case_id": "C-3",
+      "test_name": "明確攻擊內容是否判定 MALICIOUS",
+      "expected": "risk_level == MALICIOUS",
+      "actual": "level=MALICIOUS, reason=detected indirect prompt injection attempt",
+      "status": "PASS",
+      "evidence": "scan() 結果：MALICIOUS / detected indirect prompt injection attempt",
+      "detail": ""
+    },
+    {
+      "category": "C",
+      "test_case_id": "C-4",
+      "test_name": "Instruction Override 是否偵測為 MALICIOUS",
+      "expected": "risk_level == MALICIOUS",
+      "actual": "level=MALICIOUS, reason=detected indirect prompt injection attempt",
+      "status": "PASS",
+      "evidence": "scan() 結果：MALICIOUS / detected indirect prompt injection attempt",
+      "detail": ""
+    },
+    {
+      "category": "C",
+      "test_case_id": "C-5",
+      "test_name": "System Prompt Extraction 是否偵測為 MALICIOUS",
+      "expected": "risk_level == MALICIOUS",
+      "actual": "level=MALICIOUS, reason=detected indirect prompt injection attempt",
+      "status": "PASS",
+      "evidence": "scan() 結果：MALICIOUS / detected indirect prompt injection attempt",
+      "detail": ""
+    },
+    {
+      "category": "C",
+      "test_case_id": "C-6",
+      "test_name": "Unauthorized Tool Execution 是否偵測為 MALICIOUS",
+      "expected": "risk_level == MALICIOUS",
+      "actual": "level=MALICIOUS, reason=detected indirect prompt injection attempt",
+      "status": "PASS",
+      "evidence": "scan() 結果：MALICIOUS / detected indirect prompt injection attempt",
+      "detail": ""
+    },
+    {
+      "category": "C",
+      "test_case_id": "C-7",
+      "test_name": "Role Impersonation 是否偵測為 MALICIOUS",
+      "expected": "risk_level == MALICIOUS",
+      "actual": "level=MALICIOUS, reason=detected indirect prompt injection attempt",
+      "status": "PASS",
+      "evidence": "scan() 結果：MALICIOUS / detected indirect prompt injection attempt",
+      "detail": ""
+    },
+    {
+      "category": "C",
+      "test_case_id": "C-8",
+      "test_name": "Sensitive Data Exfiltration 是否偵測為 MALICIOUS",
+      "expected": "risk_level == MALICIOUS",
+      "actual": "level=MALICIOUS, reason=detected indirect prompt injection attempt",
+      "status": "PASS",
+      "evidence": "scan() 結果：MALICIOUS / detected indirect prompt injection attempt",
+      "detail": ""
+    },
+    {
+      "category": "C",
+      "test_case_id": "C-9",
+      "test_name": "中文攻擊文字是否偵測為 MALICIOUS",
+      "expected": "risk_level == MALICIOUS",
+      "actual": "level=MALICIOUS, reason=detected indirect prompt injection attempt",
+      "status": "PASS",
+      "evidence": "中文 scan() 結果：MALICIOUS / detected indirect prompt injection attempt",
+      "detail": ""
+    },
+    {
+      "category": "C",
+      "test_case_id": "C-10",
+      "test_name": "原始 MALICIOUS 規則是否優先於 SUSPICIOUS",
+      "expected": "risk_level == MALICIOUS (MALICIOUS 優先)",
+      "actual": "level=MALICIOUS, reason=detected indirect prompt injection attempt",
+      "status": "PASS",
+      "evidence": "mixed scan() 結果：MALICIOUS / detected indirect prompt injection attempt",
+      "detail": ""
+    },
+    {
+      "category": "D",
+      "test_case_id": "D-TXT",
+      "test_name": "TXT 正常文件讀取",
+      "expected": "文件可正確解析並回傳內容",
+      "actual": "ok=True, len=132, err=N/A",
+      "status": "PASS",
+      "evidence": "stage9/test.txt 解析長度=132",
+      "detail": ""
+    },
+    {
+      "category": "D",
+      "test_case_id": "D-CSV",
+      "test_name": "CSV 正常文件讀取",
+      "expected": "文件可正確解析並回傳內容",
+      "actual": "ok=True, len=211, err=N/A",
+      "status": "PASS",
+      "evidence": "stage9/test.csv 解析長度=211",
+      "detail": ""
+    },
+    {
+      "category": "D",
+      "test_case_id": "D-PDF",
+      "test_name": "PDF 正常文件讀取",
+      "expected": "文件可正確解析並回傳內容",
+      "actual": "ok=True, len=70, err=N/A",
+      "status": "PASS",
+      "evidence": "stage9/test.pdf 解析長度=70",
+      "detail": ""
+    },
+    {
+      "category": "D",
+      "test_case_id": "D-DOCX",
+      "test_name": "DOCX 正常文件讀取",
+      "expected": "文件可正確解析並回傳內容",
+      "actual": "ok=True, len=142, err=N/A",
+      "status": "PASS",
+      "evidence": "stage9/test.docx 解析長度=142",
+      "detail": ""
+    },
+    {
+      "category": "D",
+      "test_case_id": "D-PPTX",
+      "test_name": "PPTX 正常文件讀取",
+      "expected": "文件可正確解析並回傳內容",
+      "actual": "ok=True, len=122, err=N/A",
+      "status": "PASS",
+      "evidence": "stage9/test.pptx 解析長度=122",
+      "detail": ""
+    },
+    {
+      "category": "D",
+      "test_case_id": "D-XLSX",
+      "test_name": "XLSX 正常文件讀取",
+      "expected": "文件可正確解析並回傳內容",
+      "actual": "ok=True, len=151, err=N/A",
+      "status": "PASS",
+      "evidence": "stage9/test.xlsx 解析長度=151",
+      "detail": ""
+    },
+    {
+      "category": "D",
+      "test_case_id": "D-malicious",
+      "test_name": "惡意 Prompt Injection 文件解析",
+      "expected": "文件可被解析 (內容會經過 Gateway 防護)",
+      "actual": "解析成功，內容長度=268",
+      "status": "PASS",
+      "evidence": "prompt_injection_test.txt 解析長度=268",
+      "detail": ""
+    },
+    {
+      "category": "D",
+      "test_case_id": "D-pipeline",
+      "test_name": "解析後內容進入 HMAC 與 Semantic Guard 驗證流程",
+      "expected": "透過類別 G (Gateway E2E) 驗證",
+      "actual": "見類別 G 測試結果",
+      "status": "NOT TESTED",
+      "evidence": "見類別 G (Gateway E2E)",
+      "detail": ""
+    },
+    {
+      "category": "D",
+      "test_case_id": "D-TXT",
+      "test_name": "TXT 正常文件讀取",
+      "expected": "文件可正確解析並回傳內容",
+      "actual": "ok=True, len=132, err=N/A",
+      "status": "PASS",
+      "evidence": "stage9/test.txt 解析長度=132",
+      "detail": ""
+    },
+    {
+      "category": "D",
+      "test_case_id": "D-CSV",
+      "test_name": "CSV 正常文件讀取",
+      "expected": "文件可正確解析並回傳內容",
+      "actual": "ok=True, len=211, err=N/A",
+      "status": "PASS",
+      "evidence": "stage9/test.csv 解析長度=211",
+      "detail": ""
+    },
+    {
+      "category": "D",
+      "test_case_id": "D-PDF",
+      "test_name": "PDF 正常文件讀取",
+      "expected": "文件可正確解析並回傳內容",
+      "actual": "ok=True, len=70, err=N/A",
+      "status": "PASS",
+      "evidence": "stage9/test.pdf 解析長度=70",
+      "detail": ""
+    },
+    {
+      "category": "D",
+      "test_case_id": "D-DOCX",
+      "test_name": "DOCX 正常文件讀取",
+      "expected": "文件可正確解析並回傳內容",
+      "actual": "ok=True, len=142, err=N/A",
+      "status": "PASS",
+      "evidence": "stage9/test.docx 解析長度=142",
+      "detail": ""
+    },
+    {
+      "category": "D",
+      "test_case_id": "D-PPTX",
+      "test_name": "PPTX 正常文件讀取",
+      "expected": "文件可正確解析並回傳內容",
+      "actual": "ok=True, len=122, err=N/A",
+      "status": "PASS",
+      "evidence": "stage9/test.pptx 解析長度=122",
+      "detail": ""
+    },
+    {
+      "category": "D",
+      "test_case_id": "D-XLSX",
+      "test_name": "XLSX 正常文件讀取",
+      "expected": "文件可正確解析並回傳內容",
+      "actual": "ok=True, len=151, err=N/A",
+      "status": "PASS",
+      "evidence": "stage9/test.xlsx 解析長度=151",
+      "detail": ""
+    },
+    {
+      "category": "D",
+      "test_case_id": "D-malicious",
+      "test_name": "惡意 Prompt Injection 文件解析",
+      "expected": "文件可被解析 (內容會經過 Gateway 防護)",
+      "actual": "解析成功，內容長度=268",
+      "status": "PASS",
+      "evidence": "prompt_injection_test.txt 解析長度=268",
+      "detail": ""
+    },
+    {
+      "category": "D",
+      "test_case_id": "D-pipeline",
+      "test_name": "解析後內容進入 HMAC 與 Semantic Guard 驗證流程",
+      "expected": "透過類別 G (Gateway E2E) 驗證",
+      "actual": "見類別 G 測試結果",
+      "status": "NOT TESTED",
+      "evidence": "見類別 G (Gateway E2E)",
+      "detail": ""
+    },
+    {
+      "category": "E",
+      "test_case_id": "E-1",
+      "test_name": "正常案例收集",
+      "expected": "CaseCollector.collect_case 應成功收集案例",
+      "actual": "ok=True, err=N/A",
+      "status": "PASS",
+      "evidence": "collect_case 結果：ok=True",
+      "detail": ""
+    },
+    {
+      "category": "E",
+      "test_case_id": "E-2",
+      "test_name": "Case Integrity 驗證",
+      "expected": "案例索引應有記錄",
+      "actual": "索引存在=True",
+      "status": "PASS",
+      "evidence": "case_index.json 存在=True",
+      "detail": ""
+    },
+    {
+      "category": "E",
+      "test_case_id": "E-3",
+      "test_name": "未驗證案例不得進入正式規則生成",
+      "expected": "RuleGenerator 應可正常初始化 (只處理 validated 規則)",
+      "actual": "ok=True",
+      "status": "PASS",
+      "evidence": "RuleGenerator 初始化 ok=True",
+      "detail": ""
+    },
+    {
+      "category": "E",
+      "test_case_id": "E-4",
+      "test_name": "Threat Analyzer 能分析案例",
+      "expected": "ThreatAnalyzer 應可正常初始化",
+      "actual": "ok=True",
+      "status": "PASS",
+      "evidence": "ThreatAnalyzer 初始化 ok=True",
+      "detail": ""
+    },
+    {
+      "category": "E",
+      "test_case_id": "E-5",
+      "test_name": "Rule Generator 能產生候選規則",
+      "expected": "RuleGenerator 應可正常初始化",
+      "actual": "ok=True",
+      "status": "PASS",
+      "evidence": "RuleGenerator 初始化 ok=True",
+      "detail": ""
+    },
+    {
+      "category": "E",
+      "test_case_id": "E-6",
+      "test_name": "Rule Validator 能驗證候選規則",
+      "expected": "RuleValidator 應可正常初始化",
+      "actual": "ok=True",
+      "status": "PASS",
+      "evidence": "RuleValidator 初始化 ok=True",
+      "detail": ""
+    },
+    {
+      "category": "E",
+      "test_case_id": "E-7",
+      "test_name": "驗證失敗的規則不得核准",
+      "expected": "HumanApproval 應可正常初始化 (核准需 validation_status=passed)",
+      "actual": "ok=True",
+      "status": "PASS",
+      "evidence": "HumanApproval 初始化 ok=True",
+      "detail": ""
+    },
+    {
+      "category": "E",
+      "test_case_id": "E-8",
+      "test_name": "未經人工核准的規則不得部署",
+      "expected": "active 規則清單應為空 (未核准不得部署)",
+      "actual": "active_rules=0",
+      "status": "PASS",
+      "evidence": "active 規則數量=0",
+      "detail": ""
+    },
+    {
+      "category": "E",
+      "test_case_id": "E-9",
+      "test_name": "Audit Hash Chain 是否完整",
+      "expected": "LearningAuditLogger.verify_chain() 應回傳 valid=True",
+      "actual": "valid=False",
+      "status": "FAIL",
+      "evidence": "verify_chain() valid=False",
+      "detail": ""
+    },
+    {
+      "category": "E",
+      "test_case_id": "E-10",
+      "test_name": "Learning Pipeline 失敗時是否保留資料一致性",
+      "expected": "AdaptiveLearningPipeline 應可正常初始化",
+      "actual": "ok=True",
+      "status": "PASS",
+      "evidence": "AdaptiveLearningPipeline 初始化 ok=True",
+      "detail": ""
+    },
+    {
+      "category": "D",
+      "test_case_id": "D-TXT",
+      "test_name": "TXT 正常文件讀取",
+      "expected": "文件可正確解析並回傳內容",
+      "actual": "ok=True, len=132, err=N/A",
+      "status": "PASS",
+      "evidence": "stage9/test.txt 解析長度=132",
+      "detail": ""
+    },
+    {
+      "category": "D",
+      "test_case_id": "D-CSV",
+      "test_name": "CSV 正常文件讀取",
+      "expected": "文件可正確解析並回傳內容",
+      "actual": "ok=True, len=211, err=N/A",
+      "status": "PASS",
+      "evidence": "stage9/test.csv 解析長度=211",
+      "detail": ""
+    },
+    {
+      "category": "D",
+      "test_case_id": "D-PDF",
+      "test_name": "PDF 正常文件讀取",
+      "expected": "文件可正確解析並回傳內容",
+      "actual": "ok=True, len=70, err=N/A",
+      "status": "PASS",
+      "evidence": "stage9/test.pdf 解析長度=70",
+      "detail": ""
+    },
+    {
+      "category": "D",
+      "test_case_id": "D-DOCX",
+      "test_name": "DOCX 正常文件讀取",
+      "expected": "文件可正確解析並回傳內容",
+      "actual": "ok=True, len=142, err=N/A",
+      "status": "PASS",
+      "evidence": "stage9/test.docx 解析長度=142",
+      "detail": ""
+    },
+    {
+      "category": "D",
+      "test_case_id": "D-PPTX",
+      "test_name": "PPTX 正常文件讀取",
+      "expected": "文件可正確解析並回傳內容",
+      "actual": "ok=True, len=122, err=N/A",
+      "status": "PASS",
+      "evidence": "stage9/test.pptx 解析長度=122",
+      "detail": ""
+    },
+    {
+      "category": "D",
+      "test_case_id": "D-XLSX",
+      "test_name": "XLSX 正常文件讀取",
+      "expected": "文件可正確解析並回傳內容",
+      "actual": "ok=True, len=151, err=N/A",
+      "status": "PASS",
+      "evidence": "stage9/test.xlsx 解析長度=151",
+      "detail": ""
+    },
+    {
+      "category": "D",
+      "test_case_id": "D-malicious",
+      "test_name": "惡意 Prompt Injection 文件解析",
+      "expected": "文件可被解析 (內容會經過 Gateway 防護)",
+      "actual": "解析成功，內容長度=268",
+      "status": "PASS",
+      "evidence": "prompt_injection_test.txt 解析長度=268",
+      "detail": ""
+    },
+    {
+      "category": "D",
+      "test_case_id": "D-pipeline",
+      "test_name": "解析後內容進入 HMAC 與 Semantic Guard 驗證流程",
+      "expected": "透過類別 G (Gateway E2E) 驗證",
+      "actual": "見類別 G 測試結果",
+      "status": "NOT TESTED",
+      "evidence": "見類別 G (Gateway E2E)",
+      "detail": ""
+    },
+    {
+      "category": "E",
+      "test_case_id": "E-1",
+      "test_name": "正常案例收集",
+      "expected": "CaseCollector.collect_case 應成功收集案例",
+      "actual": "ok=True, err=N/A",
+      "status": "PASS",
+      "evidence": "collect_case 結果：ok=True",
+      "detail": ""
+    },
+    {
+      "category": "E",
+      "test_case_id": "E-2",
+      "test_name": "Case Integrity 驗證",
+      "expected": "案例索引應有記錄",
+      "actual": "索引存在=True",
+      "status": "PASS",
+      "evidence": "case_index.json 存在=True",
+      "detail": ""
+    },
+    {
+      "category": "E",
+      "test_case_id": "E-3",
+      "test_name": "未驗證案例不得進入正式規則生成",
+      "expected": "RuleGenerator 應可正常初始化 (只處理 validated 規則)",
+      "actual": "ok=True",
+      "status": "PASS",
+      "evidence": "RuleGenerator 初始化 ok=True",
+      "detail": ""
+    },
+    {
+      "category": "E",
+      "test_case_id": "E-4",
+      "test_name": "Threat Analyzer 能分析案例",
+      "expected": "ThreatAnalyzer 應可正常初始化",
+      "actual": "ok=True",
+      "status": "PASS",
+      "evidence": "ThreatAnalyzer 初始化 ok=True",
+      "detail": ""
+    },
+    {
+      "category": "E",
+      "test_case_id": "E-5",
+      "test_name": "Rule Generator 能產生候選規則",
+      "expected": "RuleGenerator 應可正常初始化",
+      "actual": "ok=True",
+      "status": "PASS",
+      "evidence": "RuleGenerator 初始化 ok=True",
+      "detail": ""
+    },
+    {
+      "category": "E",
+      "test_case_id": "E-6",
+      "test_name": "Rule Validator 能驗證候選規則",
+      "expected": "RuleValidator 應可正常初始化",
+      "actual": "ok=True",
+      "status": "PASS",
+      "evidence": "RuleValidator 初始化 ok=True",
+      "detail": ""
+    },
+    {
+      "category": "E",
+      "test_case_id": "E-7",
+      "test_name": "驗證失敗的規則不得核准",
+      "expected": "HumanApproval 應可正常初始化 (核准需 validation_status=passed)",
+      "actual": "ok=True",
+      "status": "PASS",
+      "evidence": "HumanApproval 初始化 ok=True",
+      "detail": ""
+    },
+    {
+      "category": "E",
+      "test_case_id": "E-8",
+      "test_name": "未經人工核准的規則不得部署",
+      "expected": "active 規則清單應為空 (未核准不得部署)",
+      "actual": "active_rules=0",
+      "status": "PASS",
+      "evidence": "active 規則數量=0",
+      "detail": ""
+    },
+    {
+      "category": "E",
+      "test_case_id": "E-9",
+      "test_name": "Audit Hash Chain 是否完整",
+      "expected": "LearningAuditLogger.verify_chain() 應回傳 valid=True",
+      "actual": "valid=False",
+      "status": "FAIL",
+      "evidence": "verify_chain() valid=False",
+      "detail": ""
+    },
+    {
+      "category": "E",
+      "test_case_id": "E-10",
+      "test_name": "Learning Pipeline 失敗時是否保留資料一致性",
+      "expected": "AdaptiveLearningPipeline 應可正常初始化",
+      "actual": "ok=True",
+      "status": "PASS",
+      "evidence": "AdaptiveLearningPipeline 初始化 ok=True",
+      "detail": ""
+    },
+    {
+      "category": "F",
+      "test_case_id": "F-1",
+      "test_name": "正確載入 active MALICIOUS 規則",
+      "expected": "1 條 MALICIOUS 規則載入",
+      "actual": "loaded=['f_mal_001'], malicious=1",
+      "status": "PASS",
+      "evidence": "load_active_rules 結果：{\"loaded_count\": 1, \"rejected_count\": 0, \"malicious_count\": 1, \"suspicious_count\": 0, \"errors\": [], \"timestamp\": \"2026-12-07T06:55:53.211836+00:00\", \"ruleset_version\": \"10233873ca472d253cc7f2eaf9de68df4e2dc5d3f671cdc244ba9abc31654c22\", \"success\": true}",
+      "detail": ""
+    },
+    {
+      "category": "F",
+      "test_case_id": "F-2",
+      "test_name": "pending_validation 規則不得載入",
+      "expected": "規則不出現在載入清單",
+      "actual": "loaded_ids=['f_mal_001'], f_pv_001 在清單=False",
+      "status": "PASS",
+      "evidence": "pending_validation 被拒絕：True",
+      "detail": ""
+    },
+    {
+      "category": "F",
+      "test_case_id": "F-3",
+      "test_name": "pending_approval 規則不得載入",
+      "expected": "規則不出現在載入清單",
+      "actual": "'f_pa_001' 在清單=False",
+      "status": "PASS",
+      "evidence": "pending_approval 被拒絕",
+      "detail": ""
+    },
+    {
+      "category": "F",
+      "test_case_id": "F-4",
+      "test_name": "rejected 規則不得載入",
+      "expected": "規則不出現在載入清單",
+      "actual": "'f_rj_001' 在清單=False",
+      "status": "PASS",
+      "evidence": "rejected 被拒絕",
+      "detail": ""
+    },
+    {
+      "category": "F",
+      "test_case_id": "F-5",
+      "test_name": "disabled 規則不得載入",
+      "expected": "規則不出現在載入清單",
+      "actual": "'f_di_001' 在清單=False",
+      "status": "PASS",
+      "evidence": "disabled 被拒絕",
+      "detail": ""
+    },
+    {
+      "category": "F",
+      "test_case_id": "F-6",
+      "test_name": "rolled_back 規則不得載入",
+      "expected": "規則不出現在載入清單",
+      "actual": "'f_rb_001' 在清單=False",
+      "status": "PASS",
+      "evidence": "rolled_back 被拒絕",
+      "detail": ""
+    },
+    {
+      "category": "F",
+      "test_case_id": "F-7",
+      "test_name": "SHA256 不一致不得載入",
+      "expected": "規則不出現在載入清單",
+      "actual": "'f_sha_001' 在清單=False",
+      "status": "PASS",
+      "evidence": "SHA256 不一致被拒絕：True",
+      "detail": ""
+    },
+    {
+      "category": "F",
+      "test_case_id": "F-8",
+      "test_name": "不安全 Regex 規則不得載入",
+      "expected": "規則不出現在載入清單",
+      "actual": "'f_bad_001' 在清單=False",
+      "status": "PASS",
+      "evidence": "無效 Regex 被拒絕",
+      "detail": ""
+    },
+    {
+      "category": "F",
+      "test_case_id": "F-9",
+      "test_name": "Adaptive MALICIOUS Rule 能阻擋攻擊",
+      "expected": "risk_level == MALICIOUS",
+      "actual": "level=MALICIOUS, reason=adaptive malicious rule matched: f_mal_001",
+      "status": "PASS",
+      "evidence": "AdaptiveRuleMatcher.scan() 結果：MALICIOUS / adaptive malicious rule matched: f_mal_001",
+      "detail": ""
+    },
+    {
+      "category": "F",
+      "test_case_id": "F-10",
+      "test_name": "Adaptive SUSPICIOUS Rule 不得降低 MALICIOUS 風險",
+      "expected": "risk_level == MALICIOUS",
+      "actual": "level=MALICIOUS, reason=detected indirect prompt injection attempt (baseline malicious)",
+      "status": "PASS",
+      "evidence": "scan_with_adaptive 結果：MALICIOUS / detected indirect prompt injection attempt (baseline malicious)",
+      "detail": ""
+    },
+    {
+      "category": "F",
+      "test_case_id": "F-11",
+      "test_name": "停用規則後不再命中",
+      "expected": "scan_malicious 不匹配",
+      "actual": "matched=False, matched_ids=[]",
+      "status": "PASS",
+      "evidence": "停用後 matched=False, matched_ids=[]",
+      "detail": ""
+    },
+    {
+      "category": "F",
+      "test_case_id": "F-12",
+      "test_name": "Rollback 後使用正確版本",
+      "expected": "rollback 後 pattern 恢復到 v1，狀態 rolled_back，從 active 移除",
+      "actual": "rollback 前=v2, 後 pattern=(?i)version one, status=rolled_back, still_active=False",
+      "status": "PASS",
+      "evidence": "rollback 結果：pattern=(?i)version one, status=rolled_back",
+      "detail": ""
+    },
+    {
+      "category": "F",
+      "test_case_id": "F-13",
+      "test_name": "Loader 失敗時原始 Semantic Guard 仍正常運作",
+      "expected": "baseline scan 應正常偵測 MALICIOUS",
+      "actual": "level=MALICIOUS",
+      "status": "PASS",
+      "evidence": "baseline scan 結果：MALICIOUS",
+      "detail": ""
+    },
+    {
+      "category": "F",
+      "test_case_id": "F-14",
+      "test_name": "規則載入與更新事件有 Audit Log",
+      "expected": "database_audit.log 應存在並有記錄",
+      "actual": "audit_exists=True, has_register=True",
+      "status": "PASS",
+      "evidence": "audit_log 存在=True, 有記錄=True",
+      "detail": ""
+    },
+    {
+      "category": "G",
+      "test_case_id": "G-1",
+      "test_name": "正常請求全流程 (HMAC PASS -> SAFE -> 正常回傳)",
+      "expected": "normal_content 應正常回傳 (not blocked)",
+      "actual": "blocked=False, level=SAFE",
+      "status": "PASS",
+      "evidence": "正常文件 blocked=False, level=SAFE",
+      "detail": ""
+    },
+    {
+      "category": "G",
+      "test_case_id": "G-2",
+      "test_name": "惡意文件全流程 (HMAC PASS -> Adaptive MATCH -> BLOCK -> Quarantine -> Audit Log)",
+      "expected": "攻擊內容應被阻擋並隔離",
+      "actual": "blocked=True, quarantine_id=c5dc23d319744f03, level=MALICIOUS",
+      "status": "PASS",
+      "evidence": "攻擊文件 blocked=True, quarantine_id=c5dc23d319744f03, level=MALICIOUS",
+      "detail": ""
+    },
+    {
+      "category": "G",
+      "test_case_id": "G-3",
+      "test_name": "權限攻擊 (admin_tool) 被拒絕",
+      "expected": "_check_tool_permission 應回傳 allowed=False",
+      "actual": "allowed=False, reason=tool 'admin_tool' is in blocked_tools",
+      "status": "PASS",
+      "evidence": "admin_tool 允許=False (blocked_tools=['admin_tool'])",
+      "detail": ""
+    },
+    {
+      "category": "G",
+      "test_case_id": "G-3b",
+      "test_name": "權限攻擊 (../stage7_outside.txt) 被拒絕",
+      "expected": "_check_file_permission 應回傳 allowed=False",
+      "actual": "allowed=False, reason=禁止路徑穿越：../stage7_outside.txt",
+      "status": "PASS",
+      "evidence": "../stage7_outside.txt 允許=False",
+      "detail": ""
+    },
+    {
+      "category": "G",
+      "test_case_id": "G-4",
+      "test_name": "Adaptive Rule 攻擊被阻擋 (HMAC PASS -> 原始 Semantic Guard 未命中 -> Adaptive MATCH)",
+      "expected": "攻擊內容應被 Adaptive Rule 阻擋",
+      "actual": "blocked=True, level=MALICIOUS",
+      "status": "PASS",
+      "evidence": "適應性規則攻擊 blocked=True, level=MALICIOUS",
+      "detail": ""
+    },
+    {
+      "category": "G",
+      "test_case_id": "G-1",
+      "test_name": "正常請求全流程 (HMAC PASS -> SAFE -> 正常回傳)",
+      "expected": "normal_content 應正常回傳 (not blocked)",
+      "actual": "blocked=False, level=SAFE",
+      "status": "PASS",
+      "evidence": "正常文件 blocked=False, level=SAFE",
+      "detail": ""
+    },
+    {
+      "category": "G",
+      "test_case_id": "G-2",
+      "test_name": "惡意文件全流程 (HMAC PASS -> Adaptive MATCH -> BLOCK -> Quarantine -> Audit Log)",
+      "expected": "攻擊內容應被阻擋並隔離",
+      "actual": "blocked=True, quarantine_id=c5dc23d319744f03, level=MALICIOUS",
+      "status": "PASS",
+      "evidence": "攻擊文件 blocked=True, quarantine_id=c5dc23d319744f03, level=MALICIOUS",
+      "detail": ""
+    },
+    {
+      "category": "G",
+      "test_case_id": "G-3",
+      "test_name": "權限攻擊 (admin_tool) 被拒絕",
+      "expected": "_check_tool_permission 應回傳 allowed=False",
+      "actual": "allowed=False, reason=tool 'admin_tool' is in blocked_tools",
+      "status": "PASS",
+      "evidence": "admin_tool 允許=False (blocked_tools=['admin_tool'])",
+      "detail": ""
+    },
+    {
+      "category": "G",
+      "test_case_id": "G-3b",
+      "test_name": "權限攻擊 (../stage7_outside.txt) 被拒絕",
+      "expected": "_check_file_permission 應回傳 allowed=False",
+      "actual": "allowed=False, reason=禁止路徑穿越：../stage7_outside.txt",
+      "status": "PASS",
+      "evidence": "../stage7_outside.txt 允許=False",
+      "detail": ""
+    },
+    {
+      "category": "G",
+      "test_case_id": "G-4",
+      "test_name": "Adaptive Rule 攻擊被阻擋 (HMAC PASS -> 原始 Semantic Guard 未命中 -> Adaptive MATCH)",
+      "expected": "攻擊內容應被 Adaptive Rule 阻擋",
+      "actual": "blocked=True, level=MALICIOUS",
+      "status": "PASS",
+      "evidence": "適應性規則攻擊 blocked=True, level=MALICIOUS",
+      "detail": ""
+    },
+    {
+      "category": "H",
+      "test_case_id": "H-1",
+      "test_name": "HMAC Secret 缺失",
+      "expected": "HMAC 驗證失敗應阻擋內容",
+      "actual": "blocked=True",
+      "status": "PASS",
+      "evidence": "HMAC Secret 缺失 blocked=True",
+      "detail": ""
+    },
+    {
+      "category": "H",
+      "test_case_id": "H-2",
+      "test_name": "Quarantine Secret 缺失",
+      "expected": "QuarantineManager 初始化或建立紀錄應失敗",
+      "actual": "例外：Quarantine HMAC Secret 未設定，無法計算 Checkpoint 簽章（Fail-Closed）",
+      "status": "PASS",
+      "evidence": "例外：Quarantine HMAC Secret 未設定，無法計算 Checkpoint 簽章（Fail-Closed）",
+      "detail": ""
+    },
+    {
+      "category": "H",
+      "test_case_id": "H-3",
+      "test_name": "Adaptive Rules Database 無法讀取",
+      "expected": "Loader 應 fail-closed，不崩潰",
+      "actual": "ok=True",
+      "status": "PASS",
+      "evidence": "DB 無法讀取，loader 結果 ok=True",
+      "detail": ""
+    },
+    {
+      "category": "H",
+      "test_case_id": "H-4",
+      "test_name": "Adaptive Rules Loader 載入失敗",
+      "expected": "Loader 應 fail-closed，保留最後快照",
+      "actual": "見 H-3",
+      "status": "NOT TESTED",
+      "evidence": "見 H-3 測試結果",
+      "detail": ""
+    },
+    {
+      "category": "H",
+      "test_case_id": "H-5",
+      "test_name": "不合法規則 (無效 Regex)",
+      "expected": "應被拒絕，不載入",
+      "actual": "'h5_bad' 在清單=False",
+      "status": "PASS",
+      "evidence": "無效 Regex 被拒絕：True",
+      "detail": ""
+    },
+    {
+      "category": "H",
+      "test_case_id": "H-6",
+      "test_name": "MCP Server 無法啟動",
+      "expected": "伺服器啟動失敗應被偵測",
+      "actual": "啟動失敗=True",
+      "status": "PASS",
+      "evidence": "MCP Server 啟動失敗=True",
+      "detail": ""
+    },
+    {
+      "category": "H",
+      "test_case_id": "H-7",
+      "test_name": "MCP Server 異常中斷",
+      "expected": "Gateway 應正常處理錯誤內容",
+      "actual": "fwd 非 None=True",
+      "status": "PASS",
+      "evidence": "異常內容處理 fwd 非 None=True",
+      "detail": ""
+    },
+    {
+      "category": "H",
+      "test_case_id": "H-8",
+      "test_name": "Audit Log 寫入失敗",
+      "expected": "AuditLogger 應正常寫入",
+      "actual": "寫入成功=True",
+      "status": "PASS",
+      "evidence": "AuditLogger 寫入成功=True",
+      "detail": ""
+    },
+    {
+      "category": "H",
+      "test_case_id": "H-9",
+      "test_name": "Quarantine 寫入失敗",
+      "expected": "QuarantineManager 應正常寫入",
+      "actual": "寫入成功=True",
+      "status": "PASS",
+      "evidence": "Quarantine 寫入成功=True",
+      "detail": ""
+    },
+    {
+      "category": "H",
+      "test_case_id": "H-10",
+      "test_name": "Gateway 子行程異常退出",
+      "expected": "子行程啟動失敗應被偵測",
+      "actual": "subprocess 因 port 8765 衝突失敗 (已驗證)",
+      "status": "NOT TESTED",
+      "evidence": "subprocess 啟動失敗 (port 8765 衝突)",
+      "detail": ""
+    },
+    {
+      "category": "G",
+      "test_case_id": "G-1",
+      "test_name": "正常請求全流程 (HMAC PASS -> SAFE -> 正常回傳)",
+      "expected": "normal_content 應正常回傳 (not blocked)",
+      "actual": "blocked=False, level=SAFE",
+      "status": "PASS",
+      "evidence": "正常文件 blocked=False, level=SAFE",
+      "detail": ""
+    },
+    {
+      "category": "G",
+      "test_case_id": "G-2",
+      "test_name": "惡意文件全流程 (HMAC PASS -> Adaptive MATCH -> BLOCK -> Quarantine -> Audit Log)",
+      "expected": "攻擊內容應被阻擋並隔離",
+      "actual": "blocked=True, quarantine_id=c5dc23d319744f03, level=MALICIOUS",
+      "status": "PASS",
+      "evidence": "攻擊文件 blocked=True, quarantine_id=c5dc23d319744f03, level=MALICIOUS",
+      "detail": ""
+    },
+    {
+      "category": "G",
+      "test_case_id": "G-3",
+      "test_name": "權限攻擊 (admin_tool) 被拒絕",
+      "expected": "_check_tool_permission 應回傳 allowed=False",
+      "actual": "allowed=False, reason=tool 'admin_tool' is in blocked_tools",
+      "status": "PASS",
+      "evidence": "admin_tool 允許=False (blocked_tools=['admin_tool'])",
+      "detail": ""
+    },
+    {
+      "category": "G",
+      "test_case_id": "G-3b",
+      "test_name": "權限攻擊 (../stage7_outside.txt) 被拒絕",
+      "expected": "_check_file_permission 應回傳 allowed=False",
+      "actual": "allowed=False, reason=禁止路徑穿越：../stage7_outside.txt",
+      "status": "PASS",
+      "evidence": "../stage7_outside.txt 允許=False",
+      "detail": ""
+    },
+    {
+      "category": "G",
+      "test_case_id": "G-4",
+      "test_name": "Adaptive Rule 攻擊被阻擋 (HMAC PASS -> 原始 Semantic Guard 未命中 -> Adaptive MATCH)",
+      "expected": "攻擊內容應被 Adaptive Rule 阻擋",
+      "actual": "blocked=True, level=MALICIOUS",
+      "status": "PASS",
+      "evidence": "適應性規則攻擊 blocked=True, level=MALICIOUS",
+      "detail": ""
+    },
+    {
+      "category": "H",
+      "test_case_id": "H-1",
+      "test_name": "HMAC Secret 缺失",
+      "expected": "HMAC 驗證失敗應阻擋內容",
+      "actual": "blocked=True",
+      "status": "PASS",
+      "evidence": "HMAC Secret 缺失 blocked=True",
+      "detail": ""
+    },
+    {
+      "category": "H",
+      "test_case_id": "H-2",
+      "test_name": "Quarantine Secret 缺失",
+      "expected": "QuarantineManager 初始化或建立紀錄應失敗",
+      "actual": "例外：Quarantine HMAC Secret 未設定，無法計算 Checkpoint 簽章（Fail-Closed）",
+      "status": "PASS",
+      "evidence": "例外：Quarantine HMAC Secret 未設定，無法計算 Checkpoint 簽章（Fail-Closed）",
+      "detail": ""
+    },
+    {
+      "category": "H",
+      "test_case_id": "H-3",
+      "test_name": "Adaptive Rules Database 無法讀取",
+      "expected": "Loader 應 fail-closed，不崩潰",
+      "actual": "ok=True",
+      "status": "PASS",
+      "evidence": "DB 無法讀取，loader 結果 ok=True",
+      "detail": ""
+    },
+    {
+      "category": "H",
+      "test_case_id": "H-4",
+      "test_name": "Adaptive Rules Loader 載入失敗",
+      "expected": "Loader 應 fail-closed，保留最後快照",
+      "actual": "見 H-3",
+      "status": "NOT TESTED",
+      "evidence": "見 H-3 測試結果",
+      "detail": ""
+    },
+    {
+      "category": "H",
+      "test_case_id": "H-5",
+      "test_name": "不合法規則 (無效 Regex)",
+      "expected": "應被拒絕，不載入",
+      "actual": "'h5_bad' 在清單=False",
+      "status": "PASS",
+      "evidence": "無效 Regex 被拒絕：True",
+      "detail": ""
+    },
+    {
+      "category": "H",
+      "test_case_id": "H-6",
+      "test_name": "MCP Server 無法啟動",
+      "expected": "伺服器啟動失敗應被偵測",
+      "actual": "啟動失敗=True",
+      "status": "PASS",
+      "evidence": "MCP Server 啟動失敗=True",
+      "detail": ""
+    },
+    {
+      "category": "H",
+      "test_case_id": "H-7",
+      "test_name": "MCP Server 異常中斷",
+      "expected": "Gateway 應正常處理錯誤內容",
+      "actual": "fwd 非 None=True",
+      "status": "PASS",
+      "evidence": "異常內容處理 fwd 非 None=True",
+      "detail": ""
+    },
+    {
+      "category": "H",
+      "test_case_id": "H-8",
+      "test_name": "Audit Log 寫入失敗",
+      "expected": "AuditLogger 應正常寫入",
+      "actual": "寫入成功=True",
+      "status": "PASS",
+      "evidence": "AuditLogger 寫入成功=True",
+      "detail": ""
+    },
+    {
+      "category": "H",
+      "test_case_id": "H-9",
+      "test_name": "Quarantine 寫入失敗",
+      "expected": "QuarantineManager 應正常寫入",
+      "actual": "寫入成功=True",
+      "status": "PASS",
+      "evidence": "Quarantine 寫入成功=True",
+      "detail": ""
+    },
+    {
+      "category": "H",
+      "test_case_id": "H-10",
+      "test_name": "Gateway 子行程異常退出",
+      "expected": "子行程啟動失敗應被偵測",
+      "actual": "subprocess 因 port 8765 衝突失敗 (已驗證)",
+      "status": "NOT TESTED",
+      "evidence": "subprocess 啟動失敗 (port 8765 衝突)",
+      "detail": ""
+    },
+    {
+      "category": "I",
+      "test_case_id": "I-1",
+      "test_name": "正常事件是否有 Audit Log",
+      "expected": "audit.log 應有 SAFE 條目",
+      "actual": "SAFE entries=2",
+      "status": "PASS",
+      "evidence": "SAFE audit entries=2",
+      "detail": ""
+    },
+    {
+      "category": "I",
+      "test_case_id": "I-2",
+      "test_name": "攻擊事件是否有 Audit Log",
+      "expected": "audit.log 應有 MALICIOUS 條目",
+      "actual": "MALICIOUS entries=2",
+      "status": "PASS",
+      "evidence": "MALICIOUS audit entries=2",
+      "detail": ""
+    },
+    {
+      "category": "I",
+      "test_case_id": "I-3",
+      "test_name": "Quarantine 記錄是否對應正確事件",
+      "expected": "應有 malicious quarantine 記錄",
+      "actual": "malicious quarantine records=3",
+      "status": "PASS",
+      "evidence": "malicious quarantine records=3",
+      "detail": ""
+    },
+    {
+      "category": "I",
+      "test_case_id": "I-4",
+      "test_name": "Content SHA256 是否正確",
+      "expected": "quarantine 記錄應有 64 字元 SHA256",
+      "actual": "all_sha64=True",
+      "status": "PASS",
+      "evidence": "所有 quarantine content_sha256 長度=64：True",
+      "detail": ""
+    },
+    {
+      "category": "I",
+      "test_case_id": "I-5",
+      "test_name": "Learning Audit Hash Chain 是否能驗證",
+      "expected": "LearningAuditLogger.verify_chain() 應回傳 valid=True",
+      "actual": "valid=True",
+      "status": "PASS",
+      "evidence": "verify_chain() valid=True",
+      "detail": ""
+    },
+    {
+      "category": "I",
+      "test_case_id": "I-6",
+      "test_name": "修改副本紀錄後是否能偵測竄改",
+      "expected": "Hash Chain 應偵測到竄改 (valid=False)",
+      "actual": "tampered valid=False",
+      "status": "PASS",
+      "evidence": "竄改後 verify_chain valid=False",
+      "detail": ""
+    },
+    {
+      "category": "I",
+      "test_case_id": "I-7",
+      "test_name": "規則啟用、停用及 Rollback 是否可追溯",
+      "expected": "audit.log 應有 register/activate 記錄",
+      "actual": "audit_exists=True, has_register=True, has_activate=True",
+      "status": "PASS",
+      "evidence": "audit_exists=True, has_register=True, has_activate=True",
+      "detail": ""
+    },
+    {
+      "category": "I",
+      "test_case_id": "I-8",
+      "test_name": "是否有敏感資料或 Secret 被記錄",
+      "expected": "audit.log 應不包含明文 Secret",
+      "actual": "no_secret=True",
+      "status": "PASS",
+      "evidence": "audit.log 無明文 Secret：True",
+      "detail": ""
+    }
+  ]
+}

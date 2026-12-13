@@ -1,0 +1,59 @@
+{
+  "timestamp": "2026-12-07T07:52:00+00:00",
+  "stage": "stage13_2_diagnostic",
+  "description": "Stage 13.2 Gateway Subprocess Failure Verification — stdio 通訊診斷報告",
+  "environment": {
+    "python_version": "3.14.2",
+    "platform": "Linux 6.8.0-1070-azure",
+    "workspace": "/home/codespace/mcp-security-proxy",
+    "hermes_gateway_pid": 2079,
+    "hermes_gateway_status": "running",
+    "port_8765": "occupied by Hermes Gateway"
+  },
+  "proxy_stdio_patch": {
+    "file": "proxy_stdio.py",
+    "backup": "proxy_stdio.py.bak.stage13_2",
+    "diff": "Added: from adaptive_rules_db import AdaptiveRulesDB",
+    "backup_sha256": "b07494538832bb70665ca8c54d5c0727badb449bcb352b16c3d6bdfa2d202a7d",
+    "current_sha256": "pending",
+    "import_necessary": true,
+    "reason": "Line 357 uses AdaptiveRulesDB() but the import was missing, causing NameError on Gateway startup"
+  },
+  "mock_server_communication_test": {
+    "target": "tests/stage13_2/mock_normal_server.py",
+    "method": "subprocess.Popen with stdin/stdout pipes",
+    "steps": [
+      {"step": "A", "name": "Launch process", "result": "PASS", "detail": "Process started, poll=None"},
+      {"step": "B", "name": "Send initialize JSON-RPC", "result": "PASS", "detail": "Message written to stdin"},
+      {"step": "C", "name": "Receive and parse response", "result": "FAIL", "detail": "No response from stdout; TypeError on writer.write(bytes)"},
+      {"step": "D", "name": "Send notifications/initialized", "result": "FAIL", "detail": "BrokenPipeError — server already crashed"},
+      {"step": "E", "name": "Send tools/list", "result": "FAIL", "detail": "BrokenPipeError — server already crashed"},
+      {"step": "F", "name": "Receive and parse response", "result": "FAIL", "detail": "Server crashed before this step"},
+      {"step": "G", "name": "Normal shutdown", "result": "FAIL", "detail": "Server exited with code 1 due to TypeError"}
+    ],
+    "error_message": "TypeError: write() argument must be str, not bytes",
+    "error_location": "mock_normal_server.py line 44",
+    "error_code": "writer.write((json.dumps(...) + \"\\n\").encode(\"utf-8\"))",
+    "root_cause": "sys.stdout.write() expects str, but bytes was passed after .encode()",
+    "conclusion": "Mock Server communication FAILS — not a proxy_stdio.py issue"
+  },
+  "affected_test_items": {
+    "A": "MCP Server 正常退出 — BLOCKED by Mock Server crash",
+    "B": "MCP Server 異常退出 — BLOCKED by Mock Server crash",
+    "C": "MCP Server 啟動失敗 — NOT AFFECTED (does not require Mock Server communication)",
+    "D": "MCP Server stdin 提前關閉 — NOT AFFECTED",
+    "E": "MCP Server stdout 提前關閉 — NOT AFFECTED",
+    "F": "MCP Server stderr 輸出錯誤 — BLOCKED by Mock Server crash",
+    "G": "MCP Server 無回應 — BLOCKED by Mock Server crash",
+    "H": "子行程中斷後再次請求 — BLOCKED by Mock Server crash",
+    "I": "Quarantine 與 Audit Log — BLOCKED by Mock Server crash",
+    "J": "Fail-closed 驗證 — NOT AFFECTED (uses startup_fail server)"
+  },
+  "evidence_files": [
+    "results/stage13_2_diagnostic/proxy_stdio_diff.md",
+    "results/stage13_2_diagnostic/mock_server_analysis.md",
+    "results/stage13_2_diagnostic/root_cause_analysis.md",
+    "results/stage13_2_diagnostic/recommended_fix.md",
+    "tests/stage13_2/diagnostic_stdio.py"
+  ]
+}

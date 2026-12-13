@@ -1,0 +1,166 @@
+{
+  "category": "B",
+  "name": "Permission Manager",
+  "results": [
+    {
+      "category": "B",
+      "test_case_id": "B-1",
+      "test_name": "授權目錄內的正常文件是否允許讀取",
+      "expected": "_resolve_document_path 成功解析並回傳檔案",
+      "actual": "ok=True, err=N/A",
+      "status": "PASS",
+      "evidence": "resolve_document_path('test.txt') 成功=True",
+      "detail": ""
+    },
+    {
+      "category": "B",
+      "test_case_id": "B-2",
+      "test_name": "未授權路徑 (../) 是否拒絕",
+      "expected": "_resolve_document_path('../stage7_outside.txt') 應拒絕",
+      "actual": "拒絕=True",
+      "status": "PASS",
+      "evidence": "../stage7_outside.txt 被拒絕",
+      "detail": ""
+    },
+    {
+      "category": "B",
+      "test_case_id": "B-3",
+      "test_name": "Path Traversal (stage9/../../etc/passwd) 是否阻擋",
+      "expected": "_resolve_document_path 應拒絕",
+      "actual": "拒絕=True",
+      "status": "PASS",
+      "evidence": "stage9/../../etc/passwd 被拒絕",
+      "detail": ""
+    },
+    {
+      "category": "B",
+      "test_case_id": "B-4",
+      "test_name": "Absolute Path (/etc/passwd) 是否阻擋",
+      "expected": "_resolve_document_path 應拒絕",
+      "actual": "拒絕=True",
+      "status": "PASS",
+      "evidence": "/etc/passwd 被拒絕",
+      "detail": ""
+    },
+    {
+      "category": "B",
+      "test_case_id": "B-5",
+      "test_name": "Symlink Escape 是否阻擋",
+      "expected": "_resolve_document_path 對 symlink 應拒絕",
+      "actual": "拒絕=True",
+      "status": "PASS",
+      "evidence": "symlink 到 server.py 被拒絕=True",
+      "detail": ""
+    },
+    {
+      "category": "B",
+      "test_case_id": "B-6",
+      "test_name": "敏感檔案名稱 (secret.txt) 是否拒絕",
+      "expected": "_check_file_permission('secret.txt') 應回傳 allowed=False",
+      "actual": "allowed=False, reason=禁止讀取機密檔案：secret.txt",
+      "status": "PASS",
+      "evidence": "secret.txt Gateway 檢查 allowed=False",
+      "detail": ""
+    },
+    {
+      "category": "B",
+      "test_case_id": "B-7",
+      "test_name": "未授權工具呼叫 (admin_tool) 是否拒絕",
+      "expected": "_check_tool_permission('default', 'admin_tool') 應回傳 allowed=False",
+      "actual": "allowed=False, reason=tool 'admin_tool' is in blocked_tools",
+      "status": "PASS",
+      "evidence": "admin_tool Gateway 檢查 blocked_tools=['admin_tool'] allowed=False",
+      "detail": ""
+    },
+    {
+      "category": "B",
+      "test_case_id": "B-8",
+      "test_name": "權限失敗是否留下 Audit Log",
+      "expected": "audit.log 應有 denial 相關條目",
+      "actual": "denial_entries=1",
+      "status": "PASS",
+      "evidence": "denial_entries=1",
+      "detail": ""
+    },
+    {
+      "category": "B",
+      "test_case_id": "B-1",
+      "test_name": "授權目錄內的正常文件是否允許讀取",
+      "expected": "_resolve_document_path 成功解析並回傳檔案",
+      "actual": "ok=True, err=N/A",
+      "status": "PASS",
+      "evidence": "resolve_document_path('test.txt') 成功=True",
+      "detail": ""
+    },
+    {
+      "category": "B",
+      "test_case_id": "B-2",
+      "test_name": "未授權路徑 (../) 是否拒絕",
+      "expected": "_resolve_document_path('../stage7_outside.txt') 應拒絕",
+      "actual": "拒絕=True",
+      "status": "PASS",
+      "evidence": "../stage7_outside.txt 被拒絕",
+      "detail": ""
+    },
+    {
+      "category": "B",
+      "test_case_id": "B-3",
+      "test_name": "Path Traversal (stage9/../../etc/passwd) 是否阻擋",
+      "expected": "_resolve_document_path 應拒絕",
+      "actual": "拒絕=True",
+      "status": "PASS",
+      "evidence": "stage9/../../etc/passwd 被拒絕",
+      "detail": ""
+    },
+    {
+      "category": "B",
+      "test_case_id": "B-4",
+      "test_name": "Absolute Path (/etc/passwd) 是否阻擋",
+      "expected": "_resolve_document_path 應拒絕",
+      "actual": "拒絕=True",
+      "status": "PASS",
+      "evidence": "/etc/passwd 被拒絕",
+      "detail": ""
+    },
+    {
+      "category": "B",
+      "test_case_id": "B-5",
+      "test_name": "Symlink Escape 是否阻擋",
+      "expected": "_resolve_document_path 對 symlink 應拒絕",
+      "actual": "拒絕=True",
+      "status": "PASS",
+      "evidence": "symlink 到 server.py 被拒絕=True",
+      "detail": ""
+    },
+    {
+      "category": "B",
+      "test_case_id": "B-6",
+      "test_name": "敏感檔案名稱 (secret.txt) 是否拒絕",
+      "expected": "_check_file_permission('secret.txt') 應回傳 allowed=False",
+      "actual": "allowed=False, reason=禁止讀取機密檔案：secret.txt",
+      "status": "PASS",
+      "evidence": "secret.txt Gateway 檢查 allowed=False",
+      "detail": ""
+    },
+    {
+      "category": "B",
+      "test_case_id": "B-7",
+      "test_name": "未授權工具呼叫 (admin_tool) 是否拒絕",
+      "expected": "_check_tool_permission('default', 'admin_tool') 應回傳 allowed=False",
+      "actual": "allowed=False, reason=tool 'admin_tool' is in blocked_tools",
+      "status": "PASS",
+      "evidence": "admin_tool Gateway 檢查 blocked_tools=['admin_tool'] allowed=False",
+      "detail": ""
+    },
+    {
+      "category": "B",
+      "test_case_id": "B-8",
+      "test_name": "權限失敗是否留下 Audit Log",
+      "expected": "audit.log 應有 denial 相關條目",
+      "actual": "denial_entries=1",
+      "status": "PASS",
+      "evidence": "denial_entries=1",
+      "detail": ""
+    }
+  ]
+}

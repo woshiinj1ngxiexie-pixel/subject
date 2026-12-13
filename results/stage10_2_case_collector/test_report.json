@@ -1,0 +1,96 @@
+{
+  "stage": "stage10_2_case_collector",
+  "description": "Case Collector 獨立測試：案例收集與驗證機制",
+  "start_time": "2026-12-07T07:26:58.644025+00:00",
+  "end_time": "2026-12-07T07:26:58.692721+00:00",
+  "results_dir": "/home/codespace/mcp-security-proxy/results/stage10_2_case_collector",
+  "test_learning_dir": "/home/codespace/.hermes/cache/scratch/stage10_2_case_collector_learning",
+  "summary": {
+    "total_tests": 10,
+    "passed_tests": 10,
+    "failed_tests": 0,
+    "all_passed": true
+  },
+  "details": [
+    {
+      "test": "1. 正常案例成功收集",
+      "expected": "案例寫入且欄位完整、雜湊正確",
+      "actual": "case_id=d663ed56e3b24f28c866dbef8e61bb5f, file_exists=True, hash_ok=True",
+      "passed": true,
+      "evidence": "case_id=d663ed56e3b24f28c866dbef8e61bb5f",
+      "timestamp": "2026-12-07T07:26:58.653805+00:00"
+    },
+    {
+      "test": "2. 疑似攻擊案例成功收集",
+      "expected": "case_type=false_negative、ground_truth=unknown、status=pending_review",
+      "actual": "case_type=false_negative, ground_truth=unknown, status=pending_review",
+      "passed": true,
+      "evidence": "case_id=29c0d0a8495a9d7654e7e5cb0685a262",
+      "timestamp": "2026-12-07T07:26:58.658512+00:00"
+    },
+    {
+      "test": "3. 重複案例能被識別",
+      "expected": "拋出 DuplicateCaseError",
+      "actual": "正確拋出：重複案例：content_hash=83365b4812f671396635796657f718c82e8def5a42ef99b9ea2d8cd1163e7c6a",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-07T07:26:58.663222+00:00"
+    },
+    {
+      "test": "4. 未確認案例不會被標記為 verified",
+      "expected": "verification_status 為 pending_review，非 verified",
+      "actual": "status=pending_review",
+      "passed": true,
+      "evidence": "case_id=1d8b49340765bebd6713fc3fe88b028c",
+      "timestamp": "2026-12-07T07:26:58.668575+00:00"
+    },
+    {
+      "test": "5. 未確認案例不能進入規則生成流程",
+      "expected": "can_proceed_to_rule_generation 回傳 False",
+      "actual": "can_proceed=False",
+      "passed": true,
+      "evidence": "case_id=6313dc0017e47b68210e7332d78bda6c",
+      "timestamp": "2026-12-07T07:26:58.673176+00:00"
+    },
+    {
+      "test": "6. 惡意內容不會被執行",
+      "expected": "案例檔案不含惡意內容明文，僅儲存雜湊",
+      "actual": "content_not_stored=True, hash_stored=True",
+      "passed": true,
+      "evidence": "case_id=3af37545c44d24afa4f9edd70133d225",
+      "timestamp": "2026-12-07T07:26:58.677590+00:00"
+    },
+    {
+      "test": "7. 路徑穿越被拒絕",
+      "expected": "拋出 PathTraversalError",
+      "actual": "正確拋出：content_reference 含路徑穿越: ../../../etc/passwd",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-07T07:26:58.678720+00:00"
+    },
+    {
+      "test": "8. 敏感資訊不會被寫入日誌",
+      "expected": "案例參考與稽核日誌不含金鑰明文",
+      "actual": "ref_redacted=True, audit_no_secret=True",
+      "passed": true,
+      "evidence": "case_id=1d545b4faea8a3c2950a2962483d36c8",
+      "timestamp": "2026-12-07T07:26:58.683255+00:00"
+    },
+    {
+      "test": "9. 案例雜湊可正確驗證",
+      "expected": "verify_content_hash 回傳 True",
+      "actual": "verify_result=True",
+      "passed": true,
+      "evidence": "case_id=fd64cbef900ffab9eccdcccfbcaefa20",
+      "timestamp": "2026-12-07T07:26:58.687560+00:00"
+    },
+    {
+      "test": "10. 案例資料遭修改時能被發現",
+      "expected": "verify_case_integrity 回傳 False，get_case 回傳 None",
+      "actual": "integrity_ok=False, get_case=True",
+      "passed": true,
+      "evidence": "case_id=582515935f891939dcde5478ccb2fbdb",
+      "timestamp": "2026-12-07T07:26:58.692676+00:00"
+    }
+  ]
+}

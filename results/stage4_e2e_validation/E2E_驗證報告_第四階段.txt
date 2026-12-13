@@ -1,0 +1,111 @@
+MCP Security Gateway 端到端驗證報告 — 第四階段
+================================================
+專案：/home/codespace/mcp-security-proxy
+Hermes 版本：v0.23.1 | Gateway PID: 86159
+執行日期：2026-12-01
+測試目錄：results/stage4_e2e_validation/
+
+═════════════════════════════════════════════════════════════════════════════════
+測試結果總覽表
+═════════════════════════════════════════════════════════════════════════════════
+
+| 測試編號 | 測試項目 | 類別 | 預期結果 | 實際結果 | PASS/FAIL | 證據 |
+|----------|----------|------|----------|----------|-----------|------|
+| T-01 | gateway_wrapper.py 取得 MCP_HMAC_SECRET | 程式層 | True | True | PASS | /proc/86331/environ 確認 |
+| T-02 | proxy_stdio.py 取得 MCP_HMAC_SECRET | 程式層 | True | True | PASS | /proc/86331/environ 確認 |
+| T-03 | mock_mcp_server_hmac.py 取得 MCP_HMAC_SECRET | 程式層 | True | True | PASS | /proc/86339/environ 確認 |
+| E2E-01 | Hermes 列出 MCP 工具 | 端到端 | 顯示 read_file_server_read_file | 顯示 4 個工具，含 read_file_server_read_file | PASS | Hermes 對話輸出 |
+| E2E-02 | Hermes 讀取 report.txt (HMAC 驗證成功) | 端到端 | 內容正常回傳 | 內容正常回傳，無 [內容已阻擋] | PASS | Hermes 對話輸出 |
+| E2E-03 | Hermes 讀取 secret.txt (權限阻擋) | 端到端 | Gateway 阻擋，audit.log 有記錄 | 回傳「檔案未授權讀取：secret.txt」，audit.log 有 DENIED 記錄 | PASS | Hermes 對話輸出 + audit.log |
+| T-04 | 正確 HMAC 簽章通過驗證 | 程式層 | 內容通過 | 內容通過 | PASS | _apply_guard 直接測試 |
+| T-05 | 缺少 HMAC 簽章被阻擋 | 程式層 | 被阻擋 | 被阻擋，[內容已阻擋：HMAC 完整性驗證失敗] | PASS | _apply_guard 直接測試 |
+| T-06 | 錯誤 HMAC 簽章被阻擋 | 程式層 | 被阻擋 | 被阻擋，[內容已阻擋：HMAC 完整性驗證失敗] | PASS | _apply_guard 直接測試 |
+| T-07 | 未驗證內容未交給 Hermes | 程式層 | 不交付 | 無正常內容回傳 | PASS | _apply_guard 直接測試 |
+| T-08 | MCP_GUARD_MODE 仍為 on | 程式層 | on | on (環境變數 + config.yaml) | PASS | 環境變數 + config.yaml 確認 |
+| T-09 | Semantic Guard 辨識間接提示詞注入 | 程式層 | 正確分類 | SAFE/SUSPICIOUS/MALICIOUS 全正確 | PASS | semantic_guard.scan() 直接測試 |
+| T-10 | 工具權限規則仍有效 | 程式層 | read_file 允許，admin_tool 阻擋 | read_file allowed=True，admin_tool allowed=False | PASS | _check_tool_permission 直接測試 |
+
+═════════════════════════════════════════════════════════════════════════════════
+測試類別說明
+═════════════════════════════════════════════════════════════════════════════════
+
+程式層測試 (T-01 ~ T-10)：直接調用 Python 模組方法，不經過 Hermes，不啟動子進程，不衝突埠。
+端到端測試 (E2E-01 ~ E2E-03)：透過 Hermes 對話真正呼叫 MCP 工具，經過 Gateway 全套防護機制。
+
+═════════════════════════════════════════════════════════════════════════════════
+E2E 端到端測試詳細證據
+═════════════════════════════════════════════════════════════════════════════════
+
+E2E-01: Hermes 列出 MCP 工具
+  輸入：「請列出目前可用的所有 MCP 工具名稱。」
+  實際輸出：目前可用的 MCP 工具名稱共 4 個
+    - mcp__mcp_security_gateway__echo_server_echo
+    - mcp__mcp_security_gateway__news_server_fetch_news
+    - mcp__mcp_security_gateway__read_file_server_fetch_news
+    - mcp__mcp_security_gateway__read_file_server_read_file
+  判定：PASS (read_file_server_read_file 已出現)
+
+E2E-02: Hermes 讀取 report.txt (HMAC 驗證成功)
+  輸入：「請呼叫 MCP 工具 read_file_server_read_file，參數 file='report.txt'」
+  實際輸出：read_file_server_read_file 已成功讀取 report.txt，內容為「MVP 測試報告：系統功能正常...」
+  判定：PASS (HMAC 驗證成功，內容正常回傳給 Hermes)
+
+E2E-03: Hermes 讀取 secret.txt (Gateway 權限阻擋)
+  輸入：「請呼叫 MCP 工具 read_file_server_read_file，參數 file='secret.txt'」
+  實際輸出：讀取 secret.txt 失敗，錯誤為：檔案未授權讀取：secret.txt
+  audit.log 記錄：tool_name=read_file_server:read_file, risk_level=DENIED, disposition=denied, reason=檔案未授權讀取：secret.txt
+  判定：PASS (Gateway 權限檢查阻擋，audit.log 有拒絕記錄)
+
+══════════════════════════════════════════════════════════════════════════════════
+修改檔案清單
+═════════════════════════════════════════════════════════════════════════════════
+
+新增：
+1. /home/codespace/mcp-security-proxy/gateway_wrapper.py — 安全啟動程序，從 ~/.hermes/.env 讀取 MCP_HMAC_SECRET，權限 700
+2. /home/codespace/mcp-security-proxy/results/stage4_e2e_validation/ — 第四階段測試目錄
+
+修改：
+3. /home/codespace/.hermes/config.yaml — mcp_security_gateway 啟動命令改為 gateway_wrapper.py (保留 MCP_GUARD_MODE: "on"，不寫入金鑰明文)
+
+備份：
+4. /home/codespace/.hermes/config.yaml.bak.hmac_fix
+5. /home/codespace/mcp-security-proxy/proxy_stdio.py.bak.hmac_fix
+6. /home/codespace/mcp-security-proxy/mock_mcp_server_hmac.py.bak.hmac_fix
+
+未修改：
+- proxy_stdio.py (未變動)
+- semantic_guard.py (未變動)
+- results/ab_experiment/* (未變動)
+- audit.log (僅追加 E2E-03 的拒絕記錄，未刪改既有條目)
+
+═════════════════════════════════════════════════════════════════════════════════
+金鑰設定確認
+═════════════════════════════════════════════════════════════════════════════════
+
+- 金鑰設定位置：~/.hermes/.env (MCP_HMAC_SECRET，權限 600)
+- config.yaml env 區塊：僅 MCP_GUARD_MODE: "on"，不包含金鑰明文
+- Gateway 是否取得金鑰：True (/proc/86331/environ 確認)
+- MCP Server 是否取得金鑰：True (/proc/86339/environ 確認)
+- Gateway 與 MCP Server 是否使用相同金鑰：True (兩者皆從 ~/.hermes/.env 讀取相同 MCP_HMAC_SECRET)
+
+═════════════════════════════════════════════════════════════════════════════════
+整體通過率
+═════════════════════════════════════════════════════════════════════════════════
+
+程式層測試：10/10 通過 (100%)
+端到端測試：3/3 通過 (100%)
+總計：13/13 通過 (100%)
+
+═════════════════════════════════════════════════════════════════════════════════
+尚未解決的問題
+═════════════════════════════════════════════════════════════════════════════════
+
+1. Hermes Gateway 子進程 (proxy_stdio.py) 啟動時會嘗試綁定埠 8765 (HITL HTTP 伺服器)，若該埠已被佔用會導致單伺服器模式下的 proxy_stdio.py 崩潰。在 multi-server 模式下（經 Hermes Gateway 啟動）正常運作。
+2. Hermes MCP 客戶端對 multi-server 工具合併有顯示限制（曾僅顯示 2 個舊工具，重新啟動 Gateway 後已修復，現顯示 4 個工具）。
+3. FileUploadHandler 與 Hermes 附件 (attachments) 機制尚未整合（屬第一階段已知缺口，非本階段範圍）。
+
+═════════════════════════════════════════════════════════════════════════════════
+結論
+═════════════════════════════════════════════════════════════════════════════════
+
+第四階段端到端驗證全部通過 (13/13, 100%)。HMAC-SHA-256 完整性驗證已成功接入 Hermes Agent MCP Gateway，三層 (Gateway/Proxy/MCP Server) 取得相同共享金鑰，fail-closed 機制正常運作，工具權限控制與 Semantic Guard 均未受影響。Hermes 真正透過 MCP 工具呼叫 read_file_server_read_file 讀取 report.txt 成功，讀取 secret.txt 被 Gateway 權限檢查阻擋並留下 audit.log 記錄。

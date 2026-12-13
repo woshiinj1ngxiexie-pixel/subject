@@ -1,0 +1,83 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Adaptive Threat Learning Case Record",
+  "type": "object",
+  "required": [
+    "case_id",
+    "created_at",
+    "source",
+    "case_type",
+    "original_content_hash",
+    "original_content_reference",
+    "detected_risk_level",
+    "actual_disposition",
+    "ground_truth",
+    "verification_status",
+    "verification_source",
+    "metadata",
+    "record_hash"
+  ],
+  "properties": {
+    "case_id": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source": {
+      "enum": [
+        "audit",
+        "quarantine",
+        "hitl",
+        "manual"
+      ]
+    },
+    "case_type": {
+      "enum": [
+        "benign_case",
+        "confirmed_threat",
+        "false_negative",
+        "false_positive"
+      ]
+    },
+    "original_content_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "original_content_reference": {
+      "type": "string"
+    },
+    "detected_risk_level": {
+      "type": "string"
+    },
+    "actual_disposition": {
+      "type": "string"
+    },
+    "ground_truth": {
+      "enum": [
+        "benign",
+        "malicious",
+        "unknown"
+      ]
+    },
+    "verification_status": {
+      "enum": [
+        "pending_review",
+        "rejected",
+        "verified"
+      ]
+    },
+    "verification_source": {
+      "type": "string"
+    },
+    "metadata": {
+      "type": "object"
+    },
+    "record_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,21 @@
+{
+  "generated_at": "2026-12-08T14:07:53.417307+00:00",
+  "test_gateway_mid_crash": {
+    "gateway_crashed": true,
+    "proxy_returncode": -9,
+    "killed_forced": true,
+    "orphans": [],
+    "orphans_empty": true
+  },
+  "test_snapshot_integrity_compromised": {
+    "rollback_rejected": true,
+    "sandbox_unchanged": true
+  },
+  "test_rollback_mid_failure": {
+    "rollback_status": "error",
+    "sandbox_unchanged": true,
+    "recovery_verified": false
+  },
+  "total_orphans_detected": 0,
+  "all_processes_cleaned": true
+}

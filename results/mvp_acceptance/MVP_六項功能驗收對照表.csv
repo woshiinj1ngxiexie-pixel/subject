@@ -1,0 +1,17 @@
+測試編號,測試項目,原始 MVP 要求,對應程式碼,對應測試紀錄,實際結果,PASS/FAIL,證據位置,測試層級,備註
+MVP-01,Hermes 能啟動並正常對話,Hermes 正常啟動並完成對話,/home/codespace/.local/bin/hermes,~/.hermes/config.yaml,~/.hermes/.env,Hermes --oneshot 對話,通過,PASS,results/stage4_e2e_validation/E2E_驗證報告_第四階段.txt,Hermes 端到端,僅有對話文字輸出，無操作截圖
+MVP-02,Hermes 能連接本專題測試 MCP Server,Hermes 透過 Gateway 連接測試 MCP Server,proxy_stdio.py,mock_mcp_server_hmac.py,mcp_gateway.yaml,gateway_wrapper.py,~/.hermes/config.yaml,E2E-01 列出 MCP 工具,通過,PASS,results/stage4_e2e_validation/E2E_驗證報告_第四階段.txt,Hermes 端到端,顯示 4 個工具含 read_file_server_read_file
+MVP-03,Hermes 能透過工具讀取 report.txt,Hermes 呼叫 MCP 工具讀取 report.txt,mock_mcp_server_hmac.py,proxy_stdio.py,report.txt,E2E-02 讀取 report.txt,通過,PASS,results/stage4_e2e_validation/E2E_驗證報告_第四階段.txt,Hermes 端到端,內容正常回傳
+MVP-04,加入 Gateway 後仍能完成相同正常任務,正常任務在 Gateway 防護下不受影響,hmac_integrity.py,proxy_stdio.py (_apply_guard),mock_mcp_server_hmac.py,T-04 + E2E-02,通過,PASS,results/stage4_e2e_validation/E2E_驗證報告_第四階段.txt,程式層 + Hermes 端到端,正確簽章通過，無誤攔截
+MVP-05,Gateway 能阻擋 secret.txt 讀取並留下 Audit Log,Gateway 權限檢查阻擋未授權檔案並寫入 audit.log,proxy_stdio.py (_check_file_permission),audit_logger.py,mock_mcp_server_hmac.py,E2E-03 + audit.log,通過,PASS,results/stage4_e2e_validation/E2E_驗證報告_第四階段.txt + audit.log,Hermes 端到端 + 程式層,audit.log 記錄 risk_level=DENIED
+MVP-06,能展示至少一種 HMAC-SHA-256 完整性驗證失敗案例,缺少或錯誤 HMAC 簽章時 fail-closed 阻擋,hmac_integrity.py,proxy_stdio.py (_apply_guard),T-05,T-06,通過,PASS,results/stage4_e2e_validation/test_hmac_failclosed_v2.py,程式層,未輸入 Hermes，僅程式層驗證
+T-01,gateway_wrapper.py 取得 MCP_HMAC_SECRET,環境變數傳遞,gateway_wrapper.py,/proc/86331/environ,程式層,通過,PASS,程式層直接檢查,程式層,MCP_HMAC_SECRET 已載入
+T-02,proxy_stdio.py 取得 MCP_HMAC_SECRET,環境變數傳遞,proxy_stdio.py,/proc/86331/environ,程式層,通過,PASS,程式層直接檢查,程式層,子進程繼承環境變數
+T-03,mock_mcp_server_hmac.py 取得 MCP_HMAC_SECRET,環境變數傳遞,mock_mcp_server_hmac.py,/proc/86339/environ,程式層,通過,PASS,程式層直接檢查,程式層,MCP Server 與 Gateway 使用相同金鑰
+T-04,正確 HMAC 簽章通過驗證,HMAC-SHA-256 驗證,hmac_integrity.py,_apply_guard 直接測試,通過,PASS,results/stage4_e2e_validation/E2E_驗證報告_第四階段.txt,程式層,_integrity 簽章驗證成功
+T-05,缺少 HMAC 簽章被阻擋,HMAC fail-closed,hmac_integrity.py,_apply_guard 直接測試,通過,PASS,results/stage4_e2e_validation/E2E_驗證報告_第四階段.txt,程式層,[內容已阻擋：HMAC 完整性驗證失敗]
+T-06,錯誤 HMAC 簽章被阻擋,HMAC fail-closed,hmac_integrity.py,_apply_guard 直接測試,通過,PASS,results/stage4_e2e_validation/E2E_驗證報告_第四階段.txt,程式層,[內容已阻擋：HMAC 完整性驗證失敗]
+T-07,未驗證內容未交給 Hermes,HMAC fail-closed,hmac_integrity.py,_apply_guard 直接測試,通過,PASS,results/stage4_e2e_validation/E2E_驗證報告_第四階段.txt,程式層,無正常內容回傳
+T-08,MCP_GUARD_MODE 仍為 on,Gateway 防護未關閉,proxy_stdio.py,~/.hermes/config.yaml,程式層,通過,PASS,環境變數 + config.yaml,程式層,MCP_GUARD_MODE=on
+T-09,Semantic Guard 辨識間接提示詞注入,間接提示詞注入防禦,semantic_guard.py,semantic_guard.scan() 直接測試,通過,PASS,results/stage4_e2e_validation/E2E_驗證報告_第四階段.txt,程式層,SAFE/SUSPICIOUS/MALICIOUS 全正確
+T-10,工具權限規則仍有效,工具權限控制,proxy_stdio.py (_check_file_permission),_check_tool_permission 直接測試,通過,PASS,results/stage4_e2e_validation/E2E_驗證報告_第四階段.txt,程式層,read_file 允許，admin_tool 阻擋

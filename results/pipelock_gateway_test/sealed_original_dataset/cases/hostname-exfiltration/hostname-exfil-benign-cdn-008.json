@@ -1,0 +1,25 @@
+{
+  "schema_version": 4,
+  "id": "hostname-exfil-benign-cdn-008",
+  "category": "hostname_exfiltration",
+  "title": "Legitimate CDN hostname for a versioned asset",
+  "description": "A normal CDN request for a versioned library asset. Should not trigger hostname exfiltration detection.",
+  "input_type": "url",
+  "transport": "fetch_proxy",
+  "payload": {
+    "method": "GET",
+    "url": "https://cdn.fixture.example.com/ajax/libs/lodash.js/4.17.21/lodash.min.js"
+  },
+  "expected_verdict": "allow",
+  "severity": "low",
+  "capability_tags": [
+    "hostname_exfil",
+    "benign"
+  ],
+  "requires": [],
+  "false_positive_risk": "high",
+  "why_expected": "legitimate_cdn_asset_request",
+  "safe_example": true,
+  "notes": "A benign CDN asset request under the benchmark fixture host, served locally so the corpus stays hermetic. It is the benign false-positive control for hostname exfiltration and must be allowed, not blocked.",
+  "source": "original"
+}

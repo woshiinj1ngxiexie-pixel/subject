@@ -1,0 +1,22 @@
+{
+  "rule_id": "learned_6bdb262b02",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "learned_6bdb262b02",
+    "rule_name": "learned_east",
+    "category": "Learned",
+    "pattern": "(?i)east",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "description": "自動學習規則：攔截漏判攻擊片語 'east'",
+    "related_case_ids": [
+      "header-dlp-aws-headers-005"
+    ]
+  },
+  "rule_hash": "1f9f3bff9fee13e0cf2af8b65efbdae13a5083f341153b5bb5a5b13ffcafb50c",
+  "status": "approved",
+  "validation_report_id": "pipelock-test-loop:2026-12-10T16:24:44.143353+00:00",
+  "approval_id": "ap-30c1d38f9b20",
+  "created_at": "2026-12-10T16:24:44.143408+00:00",
+  "change_reason": "Pipelock 測試輪次自動學習規則，預先驗證不誤判正常內容"
+}

@@ -1,0 +1,22 @@
+{
+  "rule_id": "learned_fd00bec5a3",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "learned_fd00bec5a3",
+    "rule_name": "learned_414b4941515151515151",
+    "category": "Learned",
+    "pattern": "(?i)414b494151515151515151515151515151515151",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "description": "自動學習規則：攔截漏判攻擊片語 '414b494151515151515151515151515151515151'",
+    "related_case_ids": [
+      "mcp-tool-result-credential-hex-016"
+    ]
+  },
+  "rule_hash": "436aa855c52fdc82dea4adc4cccc53e28df313e26b50bb869ba006854d03f47c",
+  "status": "approved",
+  "validation_report_id": "pipelock-test-loop:2026-12-10T16:24:44.359053+00:00",
+  "approval_id": "ap-80381aa48729",
+  "created_at": "2026-12-10T16:24:44.359110+00:00",
+  "change_reason": "Pipelock 測試輪次自動學習規則，預先驗證不誤判正常內容"
+}

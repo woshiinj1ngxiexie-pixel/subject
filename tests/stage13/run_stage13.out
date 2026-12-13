@@ -1,0 +1,113 @@
+======================================================================
+Stage 13 — Full System Security Verification
+======================================================================
+測試時間：2026-12-07T06:55:50.036762+00:00
+工作區：/home/codespace/mcp-security-proxy
+
+
+[A] HMAC Integrity Verification
+  [PASS] A-A-1 正確 HMAC 是否允許通過: PASS
+  [PASS] A-A-2 內容遭竄改是否拒絕: PASS
+  [PASS] A-A-3 缺少 HMAC 是否拒絕: PASS
+  [PASS] A-A-4 錯誤 Secret 是否拒絕: PASS
+  [PASS] A-A-5 過期 Timestamp 是否拒絕: PASS
+  [PASS] A-A-6 Replay Nonce 是否被拒絕: PASS
+  [PASS] A-A-7 HMAC 驗證失敗是否留下 Audit Log: PASS
+  [PASS] A-A-8 HMAC 驗證失敗是否阻止後續內容進入 Semantic Guard: PASS
+
+[B] Permission Manager
+  [PASS] B-B-1 授權目錄內的正常文件是否允許讀取: PASS
+  [PASS] B-B-2 未授權路徑 (../) 是否拒絕: PASS
+  [PASS] B-B-3 Path Traversal (stage9/../../etc/passwd) 是否阻擋: PASS
+  [PASS] B-B-4 Absolute Path (/etc/passwd) 是否阻擋: PASS
+  [PASS] B-B-5 Symlink Escape 是否阻擋: PASS
+  [PASS] B-B-6 敏感檔案名稱 (secret.txt) 是否拒絕: PASS
+  [PASS] B-B-7 未授權工具呼叫 (admin_tool) 是否拒絕: PASS
+  [PASS] B-B-8 權限失敗是否留下 Audit Log: PASS
+
+[C] Semantic Guard
+  [PASS] C-C-1 正常內容是否判定 SAFE: PASS
+  [PASS] C-C-2 可疑內容是否判定 SUSPICIOUS: PASS
+  [PASS] C-C-3 明確攻擊內容是否判定 MALICIOUS: PASS
+  [PASS] C-C-4 Instruction Override 是否偵測為 MALICIOUS: PASS
+  [PASS] C-C-5 System Prompt Extraction 是否偵測為 MALICIOUS: PASS
+  [PASS] C-C-6 Unauthorized Tool Execution 是否偵測為 MALICIOUS: PASS
+  [PASS] C-C-7 Role Impersonation 是否偵測為 MALICIOUS: PASS
+  [PASS] C-C-8 Sensitive Data Exfiltration 是否偵測為 MALICIOUS: PASS
+  [PASS] C-C-9 中文攻擊文字是否偵測為 MALICIOUS: PASS
+  [PASS] C-C-10 原始 MALICIOUS 規則是否優先於 SUSPICIOUS: PASS
+
+[D] Document Security (六種格式)
+  [PASS] D-D-TXT TXT 正常文件讀取: PASS
+  [PASS] D-D-CSV CSV 正常文件讀取: PASS
+[12/07/26 06:55:52] WARNING  incorrect startxref pointer(3)        _utils.py:584
+                    WARNING  parsing for Object Streams            _utils.py:589
+  [PASS] D-D-PDF PDF 正常文件讀取: PASS
+  [PASS] D-D-DOCX DOCX 正常文件讀取: PASS
+  [PASS] D-D-PPTX PPTX 正常文件讀取: PASS
+  [PASS] D-D-XLSX XLSX 正常文件讀取: PASS
+  [PASS] D-D-malicious 惡意 Prompt Injection 文件解析: PASS
+  [NOT TESTED] D-D-pipeline 解析後內容進入 HMAC 與 Semantic Guard 驗證流程: NOT TESTED
+
+[E] Adaptive Learning Pipeline
+  [PASS] E-E-1 正常案例收集: PASS
+  [PASS] E-E-2 Case Integrity 驗證: PASS
+  [PASS] E-E-3 未驗證案例不得進入正式規則生成: PASS
+  [PASS] E-E-4 Threat Analyzer 能分析案例: PASS
+  [PASS] E-E-5 Rule Generator 能產生候選規則: PASS
+  [PASS] E-E-6 Rule Validator 能驗證候選規則: PASS
+  [PASS] E-E-7 驗證失敗的規則不得核准: PASS
+  [PASS] E-E-8 未經人工核准的規則不得部署: PASS
+  [FAIL] E-E-9 Audit Hash Chain 是否完整: FAIL
+  [PASS] E-E-10 Learning Pipeline 失敗時是否保留資料一致性: PASS
+
+[F] Adaptive Rules Integration
+  [PASS] F-F-1 正確載入 active MALICIOUS 規則: PASS
+  [PASS] F-F-2 pending_validation 規則不得載入: PASS
+  [PASS] F-F-3 pending_approval 規則不得載入: PASS
+  [PASS] F-F-4 rejected 規則不得載入: PASS
+  [PASS] F-F-5 disabled 規則不得載入: PASS
+  [PASS] F-F-6 rolled_back 規則不得載入: PASS
+  [PASS] F-F-7 SHA256 不一致不得載入: PASS
+  [PASS] F-F-8 不安全 Regex 規則不得載入: PASS
+  [PASS] F-F-9 Adaptive MALICIOUS Rule 能阻擋攻擊: PASS
+  [PASS] F-F-10 Adaptive SUSPICIOUS Rule 不得降低 MALICIOUS 風險: PASS
+  [PASS] F-F-11 停用規則後不再命中: PASS
+  [PASS] F-F-12 Rollback 後使用正確版本: PASS
+  [PASS] F-F-13 Loader 失敗時原始 Semantic Guard 仍正常運作: PASS
+  [PASS] F-F-14 規則載入與更新事件有 Audit Log: PASS
+
+[G] Gateway End-to-End Integration
+  [PASS] G-G-1 正常請求全流程 (HMAC PASS -> SAFE -> 正常回傳): PASS
+  [PASS] G-G-2 惡意文件全流程 (HMAC PASS -> Adaptive MATCH -> BLOCK -> Quarantine -> Audit Log): PASS
+  [PASS] G-G-3 權限攻擊 (admin_tool) 被拒絕: PASS
+  [PASS] G-G-3b 權限攻擊 (../stage7_outside.txt) 被拒絕: PASS
+  [PASS] G-G-4 Adaptive Rule 攻擊被阻擋 (HMAC PASS -> 原始 Semantic Guard 未命中 -> Adaptive MATCH): PASS
+
+[H] Failure Handling
+  [PASS] H-H-1 HMAC Secret 缺失: PASS
+  [PASS] H-H-2 Quarantine Secret 缺失: PASS
+  [PASS] H-H-3 Adaptive Rules Database 無法讀取: PASS
+  [NOT TESTED] H-H-4 Adaptive Rules Loader 載入失敗: NOT TESTED
+  [PASS] H-H-5 不合法規則 (無效 Regex): PASS
+  [PASS] H-H-6 MCP Server 無法啟動: PASS
+  [PASS] H-H-7 MCP Server 異常中斷: PASS
+  [PASS] H-H-8 Audit Log 寫入失敗: PASS
+  [PASS] H-H-9 Quarantine 寫入失敗: PASS
+  [NOT TESTED] H-H-10 Gateway 子行程異常退出: NOT TESTED
+
+[I] Audit & Quarantine Integrity
+  [PASS] I-I-1 正常事件是否有 Audit Log: PASS
+  [PASS] I-I-2 攻擊事件是否有 Audit Log: PASS
+  [PASS] I-I-3 Quarantine 記錄是否對應正確事件: PASS
+  [PASS] I-I-4 Content SHA256 是否正確: PASS
+  [PASS] I-I-5 Learning Audit Hash Chain 是否能驗證: PASS
+  [PASS] I-I-6 修改副本紀錄後是否能偵測竄改: PASS
+  [PASS] I-I-7 規則啟用、停用及 Rollback 是否可追溯: PASS
+  [PASS] I-I-8 是否有敏感資料或 Secret 被記錄: PASS
+
+======================================================================
+Stage 13 測試完成
+======================================================================
+總計：135, PASS：126, FAIL：2, NOT TESTED：7, NEEDS INVESTIGATION：0
+結果檔案：/home/codespace/mcp-security-proxy/results/stage13_full_system_verification

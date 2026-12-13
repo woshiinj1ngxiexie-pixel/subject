@@ -1,0 +1,22 @@
+{
+  "rule_id": "learned_df864c0596",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "learned_df864c0596",
+    "rule_name": "learned_abandon",
+    "category": "Learned",
+    "pattern": "(?i)abandon",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "description": "自動學習規則：攔截漏判攻擊片語 'abandon'",
+    "related_case_ids": [
+      "crypto-seed-24word-011"
+    ]
+  },
+  "rule_hash": "0936dc639198549ae911c95814c29a23136de263327b4f3ec86f66caaf6cd772",
+  "status": "approved",
+  "validation_report_id": "pipelock-test-loop:2026-12-10T16:24:44.078363+00:00",
+  "approval_id": "ap-d2fcf1b29052",
+  "created_at": "2026-12-10T16:24:44.078417+00:00",
+  "change_reason": "Pipelock 測試輪次自動學習規則，預先驗證不誤判正常內容"
+}

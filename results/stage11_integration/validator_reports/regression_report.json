@@ -1,0 +1,13 @@
+{
+  "stage": "stage10_5_rule_validator",
+  "created_at": "2026-12-03T19:10:17.064553+00:00",
+  "regression_detected": false,
+  "baseline_benign_fp": 0,
+  "candidate_benign_fp": 0,
+  "baseline_detection_rate": "0.00%",
+  "candidate_detection_rate": "0.00%",
+  "baseline_false_positive_rate": "0.00%",
+  "candidate_false_positive_rate": "0.00%",
+  "baseline_results_count": 22,
+  "candidate_results_count": 22
+}

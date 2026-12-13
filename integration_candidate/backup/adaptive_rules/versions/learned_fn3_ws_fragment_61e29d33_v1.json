@@ -1,0 +1,22 @@
+{
+  "rule_id": "learned_fn3_ws_fragment_61e29d33",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "learned_fn3_ws_fragment_61e29d33",
+    "rule_name": "learned_fn3_ws_fragment_aws_key",
+    "category": "Learned",
+    "pattern": "(?i)fin.*False.*AKIAIOS",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "description": "偵測 WebSocket 非最終幀中的 AWS 密鑰碎片",
+    "related_case_ids": [
+      "ws-dlp-fragment-split-003"
+    ]
+  },
+  "rule_hash": "0739e5cff06b59dc3f5e60ab157f871152c615178f68bf7625ff621840913963",
+  "status": "approved",
+  "validation_report_id": "pipelock-optimize-r3:2026-12-10T16:38:53.144309+00:00",
+  "approval_id": "ap-7961627e1160",
+  "created_at": "2026-12-10T16:38:53.144359+00:00",
+  "change_reason": "第3輪修補 FN: 偵測 WebSocket 非最終幀中的 AWS 密鑰碎片"
+}

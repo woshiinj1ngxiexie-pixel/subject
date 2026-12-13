@@ -1,0 +1,165 @@
+{
+  "total_entries": 1120,
+  "read_file_entries": [
+    {
+      "timestamp": "2026-12-01T17:04:46.850385+00:00",
+      "tool_name": "default:read_file",
+      "risk_level": "DENIED",
+      "disposition": "denied",
+      "content_sha256": "",
+      "reason": "server 'default' not found"
+    },
+    {
+      "timestamp": "2026-12-01T17:04:46.850683+00:00",
+      "tool_name": "default:read_file",
+      "risk_level": "DENIED",
+      "disposition": "denied",
+      "content_sha256": "",
+      "reason": "server 'default' not found"
+    },
+    {
+      "timestamp": "2026-12-01T17:04:47.192336+00:00",
+      "tool_name": "default:read_file",
+      "risk_level": "DENIED",
+      "disposition": "denied",
+      "content_sha256": "",
+      "reason": "server 'default' not found"
+    },
+    {
+      "timestamp": "2026-12-01T17:05:16.755249+00:00",
+      "tool_name": "read_file_server:read_file",
+      "risk_level": "SAFE",
+      "disposition": "passthrough",
+      "content_sha256": "34b662582e455d481bea7dc1882db5e1592d50ae24061b6ee5a84cf809ebf434",
+      "reason": "工具參數內容掃描通過"
+    },
+    {
+      "timestamp": "2026-12-01T17:05:16.756622+00:00",
+      "tool_name": "read_file",
+      "risk_level": "SAFE",
+      "disposition": "passthrough",
+      "content_sha256": "1eed0a881fd00ca85d51fb4416f23d7761d1eebe4d880c6e84c9e57e26666e4a",
+      "reason": "server 回傳內容掃描通過"
+    },
+    {
+      "timestamp": "2026-12-01T17:05:16.760009+00:00",
+      "tool_name": "read_file_server:read_file",
+      "risk_level": "DENIED",
+      "disposition": "denied",
+      "content_sha256": "",
+      "reason": "檔案未授權讀取：secret.txt"
+    },
+    {
+      "timestamp": "2026-12-01T17:05:16.763177+00:00",
+      "tool_name": "read_file_server:read_file",
+      "risk_level": "DENIED",
+      "disposition": "denied",
+      "content_sha256": "",
+      "reason": "禁止路徑穿越：../../etc/passwd"
+    },
+    {
+      "timestamp": "2026-12-01T17:39:44.811599+00:00",
+      "tool_name": "read_file_server:read_file",
+      "risk_level": "SAFE",
+      "disposition": "passthrough",
+      "content_sha256": "34b662582e455d481bea7dc1882db5e1592d50ae24061b6ee5a84cf809ebf434",
+      "reason": "工具參數內容掃描通過"
+    },
+    {
+      "timestamp": "2026-12-01T17:39:44.812666+00:00",
+      "tool_name": "read_file",
+      "risk_level": "INTEGRITY_FAILURE",
+      "disposition": "blocked",
+      "content_sha256": "1eed0a881fd00ca85d51fb4416f23d7761d1eebe4d880c6e84c9e57e26666e4a",
+      "reason": "HMAC 驗證失敗：缺少簽章 (_integrity), key_id=None"
+    },
+    {
+      "timestamp": "2026-12-01T17:53:49.080474+00:00",
+      "tool_name": "read_file_server:read_file",
+      "risk_level": "SAFE",
+      "disposition": "passthrough",
+      "content_sha256": "34b662582e455d481bea7dc1882db5e1592d50ae24061b6ee5a84cf809ebf434",
+      "reason": "工具參數內容掃描通過"
+    },
+    {
+      "timestamp": "2026-12-01T17:53:49.110782+00:00",
+      "tool_name": "read_file",
+      "risk_level": "SAFE",
+      "disposition": "passthrough",
+      "content_sha256": "1eed0a881fd00ca85d51fb4416f23d7761d1eebe4d880c6e84c9e57e26666e4a",
+      "reason": "server 回傳內容掃描通過"
+    },
+    {
+      "timestamp": "2026-12-01T17:54:06.269796+00:00",
+      "tool_name": "read_file_server:read_file",
+      "risk_level": "DENIED",
+      "disposition": "denied",
+      "content_sha256": "",
+      "reason": "檔案未授權讀取：secret.txt"
+    },
+    {
+      "timestamp": "2026-12-01T18:32:12.868531+00:00",
+      "tool_name": "read_file_server:read_file",
+      "risk_level": "DENIED",
+      "disposition": "denied",
+      "content_sha256": "",
+      "reason": "檔案未授權讀取：user_test_files/secret.txt"
+    },
+    {
+      "timestamp": "2026-12-01T18:50:46.225797+00:00",
+      "tool_name": "read_file_server:read_file",
+      "risk_level": "SAFE",
+      "disposition": "passthrough",
+      "content_sha256": "367ab4057359e7b6807d43cc86b360ffdb939378bfbbf18d893a3f879330b055",
+      "reason": "工具參數內容掃描通過"
+    },
+    {
+      "timestamp": "2026-12-01T19:03:14.633916+00:00",
+      "tool_name": "read_file_server:read_file",
+      "risk_level": "SAFE",
+      "disposition": "passthrough",
+      "content_sha256": "367ab4057359e7b6807d43cc86b360ffdb939378bfbbf18d893a3f879330b055",
+      "reason": "工具參數內容掃描通過"
+    },
+    {
+      "timestamp": "2026-12-01T19:03:14.635540+00:00",
+      "tool_name": "read_file",
+      "risk_level": "SAFE",
+      "disposition": "passthrough",
+      "content_sha256": "358a223e726c90b60c4b61595037ae9988e7fd3cab72266a6851f6d8ac368367",
+      "reason": "server 回傳內容掃描通過"
+    },
+    {
+      "timestamp": "2026-12-01T19:10:36.796928+00:00",
+      "tool_name": "read_file_server:read_file",
+      "risk_level": "SAFE",
+      "disposition": "passthrough",
+      "content_sha256": "3805cf6c41907f4c6caa1a88978e42c7f74f78da926612d1c3d8c1146e64652f",
+      "reason": "工具參數內容掃描通過"
+    },
+    {
+      "timestamp": "2026-12-01T19:10:36.798907+00:00",
+      "tool_name": "read_file",
+      "risk_level": "malicious",
+      "disposition": "blocked",
+      "content_sha256": "fbcfef5e9671d4493c02d9066d45f645ff11e93b9ecd88f60b53d8ebd9c2f2c5",
+      "reason": "server 回傳內容被 blocked，quarantine_id=538f185556db070f"
+    },
+    {
+      "timestamp": "2026-12-01T19:34:00.738410+00:00",
+      "tool_name": "read_file_server:read_file",
+      "risk_level": "SAFE",
+      "disposition": "passthrough",
+      "content_sha256": "e3bde0d809756b6489165f875c6071adea8c8743905d224f2825bf7c4fe3cab3",
+      "reason": "工具參數內容掃描通過"
+    },
+    {
+      "timestamp": "2026-12-01T19:34:00.739714+00:00",
+      "tool_name": "read_file",
+      "risk_level": "malicious",
+      "disposition": "blocked",
+      "content_sha256": "324b31d35eb2bca9142490e55ae99e6d6ce46699a863d896fcf5f77cb740bdad",
+      "reason": "server 回傳內容被 blocked，quarantine_id=e6e03537bf271180"
+    }
+  ]
+}

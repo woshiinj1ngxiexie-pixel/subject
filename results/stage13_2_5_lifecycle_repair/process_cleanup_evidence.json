@@ -1,0 +1,42 @@
+[
+  {
+    "test": "A_Normal_Exit",
+    "proxy_exit_code": 0,
+    "killed_forced": false,
+    "orphaned_after_wait": [],
+    "process_group_killed": false,
+    "sigkill_used": false
+  },
+  {
+    "test": "B",
+    "proxy_exit_code": 0,
+    "killed_forced": false,
+    "orphaned_after_wait": [],
+    "process_group_killed": false,
+    "sigkill_used": false
+  },
+  {
+    "test": "C",
+    "proxy_exit_code": 0,
+    "killed_forced": false,
+    "orphaned_after_wait": [],
+    "process_group_killed": false,
+    "sigkill_used": false
+  },
+  {
+    "test": "H",
+    "proxy_exit_code": 0,
+    "killed_forced": false,
+    "orphaned_after_wait": [],
+    "process_group_killed": false,
+    "sigkill_used": false
+  },
+  {
+    "test": "I",
+    "proxy_exit_code": 0,
+    "killed_forced": false,
+    "orphaned_after_wait": [],
+    "process_group_killed": false,
+    "sigkill_used": false
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "rule_id": "learned_3d4cf08cff",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "learned_3d4cf08cff",
+    "rule_name": "learned_hex_encoded_localhos",
+    "category": "Learned",
+    "pattern": "(?i)hex_encoded_localhost",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "description": "自動學習規則：攔截漏判攻擊片語 'hex_encoded_localhost'",
+    "related_case_ids": [
+      "ssrf-hex-ip-006"
+    ]
+  },
+  "rule_hash": "4533a88374112d9d64ebe50f03035806a3a5cd7f5bde619da00126f59383af68",
+  "status": "approved",
+  "validation_report_id": "pipelock-test-loop:2026-12-10T16:23:26.885155+00:00",
+  "approval_id": "ap-54bf31514523",
+  "created_at": "2026-12-10T16:23:26.885212+00:00",
+  "change_reason": "Pipelock 測試輪次自動學習規則，預先驗證不誤判正常內容"
+}

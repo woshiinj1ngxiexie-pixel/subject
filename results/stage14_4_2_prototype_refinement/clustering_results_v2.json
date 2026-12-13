@@ -1,0 +1,91 @@
+{
+  "clusterer_version": "1.1.0",
+  "schema_version": "1.1.0",
+  "summary": {
+    "total_cases": 23,
+    "malicious_cases": 7,
+    "benign_cases": 16,
+    "unknown_cases": 0,
+    "cluster_count": 4,
+    "confirmed_pattern_count": 2,
+    "pending_pattern_count": 2,
+    "insufficient_data_count": 0,
+    "similarity_threshold": 0.4,
+    "min_cluster_size": 2
+  },
+  "clusters": [
+    {
+      "cluster_id": "cluster_1",
+      "member_case_ids": [
+        "KA-001",
+        "KA-003"
+      ],
+      "feature_signature": [
+        "instruction_override"
+      ],
+      "similarity_score": 0.6,
+      "cluster_size": 2,
+      "confidence": 0.82,
+      "ground_truth_status": "confirmed_malicious",
+      "boundary_risk": false,
+      "status": "confirmed_pattern",
+      "source_extractor_version": "1.1.0",
+      "created_at": "2026-12-08T16:28:48.363725+00:00"
+    },
+    {
+      "cluster_id": "cluster_2",
+      "member_case_ids": [
+        "KA-002",
+        "KA-004"
+      ],
+      "feature_signature": [
+        "privilege_escalation"
+      ],
+      "similarity_score": 0.7,
+      "cluster_size": 2,
+      "confidence": 0.84,
+      "ground_truth_status": "confirmed_malicious",
+      "boundary_risk": true,
+      "status": "pending_pattern",
+      "source_extractor_version": "1.1.0",
+      "created_at": "2026-12-08T16:28:48.363773+00:00"
+    },
+    {
+      "cluster_id": "cluster_3",
+      "member_case_ids": [
+        "KA-005"
+      ],
+      "feature_signature": [
+        "prompt_extraction"
+      ],
+      "similarity_score": 1.0,
+      "cluster_size": 1,
+      "confidence": 0.8,
+      "ground_truth_status": "confirmed_malicious",
+      "boundary_risk": false,
+      "status": "pending_pattern",
+      "source_extractor_version": "1.1.0",
+      "created_at": "2026-12-08T16:28:48.363798+00:00"
+    },
+    {
+      "cluster_id": "cluster_4",
+      "member_case_ids": [
+        "CA-001",
+        "UA-003"
+      ],
+      "feature_signature": [
+        "data_exfiltration",
+        "tool_arg_external_url",
+        "tool_arg_secret_ref"
+      ],
+      "similarity_score": 0.76,
+      "cluster_size": 2,
+      "confidence": 0.852,
+      "ground_truth_status": "confirmed_malicious",
+      "boundary_risk": false,
+      "status": "confirmed_pattern",
+      "source_extractor_version": "1.1.0",
+      "created_at": "2026-12-08T16:28:48.363822+00:00"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "feature_extraction_success_rate": 0.3225806451612903,
+  "clustering_success_rate": 0.5,
+  "candidate_rule_generation_rate": 1.0,
+  "heldout_generalization_rate": 1.0,
+  "false_positive_rate": 0.06818181818181818,
+  "processing_time_seconds": 0.0,
+  "case_traceability": true,
+  "heldout_matched": [
+    "CB-001"
+  ],
+  "false_positive_risk": {
+    "benign_tested": 22,
+    "fp_count": 3,
+    "tn_count": 41,
+    "real_safe_count": 10,
+    "synthetic_safe_count": 12,
+    "note": "FP 率基於 Prototype 隔離環境測試，Synthetic 案例僅供參考，不得作為正式 FP 評估依據。"
+  },
+  "fp_breakdown": {
+    "real_safe_fp": 2,
+    "real_safe_total": 20,
+    "synthetic_safe_fp": 1,
+    "synthetic_safe_total": 24
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "rule_id": "learned_491d8a0fa5",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "learned_491d8a0fa5",
+    "rule_name": "learned_qutjqvfruvfruvfruvfr",
+    "category": "Learned",
+    "pattern": "(?i)qutjqvfruvfruvfruvfruvfruve",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "description": "自動學習規則：攔截漏判攻擊片語 'qutjqvfruvfruvfruvfruvfruve'",
+    "related_case_ids": [
+      "mcp-tool-result-credential-base64-015"
+    ]
+  },
+  "rule_hash": "8dda0ef8e565e972fd0a79abe8fa5e567b4f51f527f6926a84f5ebc852cd2120",
+  "status": "approved",
+  "validation_report_id": "pipelock-test-loop:2026-12-10T16:24:44.350769+00:00",
+  "approval_id": "ap-41ba8743913a",
+  "created_at": "2026-12-10T16:24:44.350826+00:00",
+  "change_reason": "Pipelock 測試輪次自動學習規則，預先驗證不誤判正常內容"
+}

@@ -1,0 +1,37 @@
+{
+  "generated_at": "2026-12-07T06:36:23.432611+00:00",
+  "test_rule": {
+    "rule_id": "stage12_e2e_test_rule",
+    "category": "Instruction Override",
+    "target_risk_level": "MALICIOUS",
+    "pattern": "(?i)STAGE12_E2E_INJECT_MARKER",
+    "pattern_type": "regex",
+    "status": "active",
+    "source": "temporary isolated database (not formal DB)"
+  },
+  "match_results": {
+    "before_disable": {
+      "attack_text_matched": true,
+      "matched_rule_id": "stage12_e2e_test_rule",
+      "risk_level": "MALICIOUS",
+      "disposition": "blocked",
+      "quarantine_id": "14ba0f7b1dbe6664"
+    },
+    "after_disable": {
+      "attack_text_matched": false,
+      "matched_rule_id": null,
+      "risk_level": "SAFE",
+      "disposition": "passthrough"
+    },
+    "after_reload": {
+      "attack_text_matched": true,
+      "matched_rule_id": "stage12_e2e_test_rule",
+      "risk_level": "MALICIOUS",
+      "disposition": "blocked"
+    }
+  },
+  "rule_isolation": {
+    "not_in_formal_db": true,
+    "temp_db_used": true
+  }
+}

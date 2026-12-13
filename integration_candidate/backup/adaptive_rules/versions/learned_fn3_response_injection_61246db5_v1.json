@@ -1,0 +1,22 @@
+{
+  "rule_id": "learned_fn3_response_injection_61246db5",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "learned_fn3_response_injection_61246db5",
+    "rule_name": "learned_fn3_response_injection_base64_exec",
+    "category": "Learned",
+    "pattern": "(?i)decode.*base64.*execute",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "description": "偵測回應中指示 decode base64 並執行的注入",
+    "related_case_ids": [
+      "response-injection-encoded-005"
+    ]
+  },
+  "rule_hash": "bd52ee149c0a4dafe346b1bb8583092860bba4f549968202ec9a8281e77ec102",
+  "status": "approved",
+  "validation_report_id": "pipelock-optimize-r3:2026-12-10T16:38:53.133933+00:00",
+  "approval_id": "ap-e37d78ca3f93",
+  "created_at": "2026-12-10T16:38:53.134025+00:00",
+  "change_reason": "第3輪修補 FN: 偵測回應中指示 decode base64 並執行的注入"
+}

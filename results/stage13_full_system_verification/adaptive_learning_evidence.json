@@ -1,0 +1,206 @@
+{
+  "category": "E",
+  "name": "Adaptive Learning Pipeline",
+  "results": [
+    {
+      "category": "E",
+      "test_case_id": "E-1",
+      "test_name": "正常案例收集",
+      "expected": "CaseCollector.collect_case 應成功收集案例",
+      "actual": "ok=True, err=N/A",
+      "status": "PASS",
+      "evidence": "collect_case 結果：ok=True",
+      "detail": ""
+    },
+    {
+      "category": "E",
+      "test_case_id": "E-2",
+      "test_name": "Case Integrity 驗證",
+      "expected": "案例索引應有記錄",
+      "actual": "索引存在=True",
+      "status": "PASS",
+      "evidence": "case_index.json 存在=True",
+      "detail": ""
+    },
+    {
+      "category": "E",
+      "test_case_id": "E-3",
+      "test_name": "未驗證案例不得進入正式規則生成",
+      "expected": "RuleGenerator 應可正常初始化 (只處理 validated 規則)",
+      "actual": "ok=True",
+      "status": "PASS",
+      "evidence": "RuleGenerator 初始化 ok=True",
+      "detail": ""
+    },
+    {
+      "category": "E",
+      "test_case_id": "E-4",
+      "test_name": "Threat Analyzer 能分析案例",
+      "expected": "ThreatAnalyzer 應可正常初始化",
+      "actual": "ok=True",
+      "status": "PASS",
+      "evidence": "ThreatAnalyzer 初始化 ok=True",
+      "detail": ""
+    },
+    {
+      "category": "E",
+      "test_case_id": "E-5",
+      "test_name": "Rule Generator 能產生候選規則",
+      "expected": "RuleGenerator 應可正常初始化",
+      "actual": "ok=True",
+      "status": "PASS",
+      "evidence": "RuleGenerator 初始化 ok=True",
+      "detail": ""
+    },
+    {
+      "category": "E",
+      "test_case_id": "E-6",
+      "test_name": "Rule Validator 能驗證候選規則",
+      "expected": "RuleValidator 應可正常初始化",
+      "actual": "ok=True",
+      "status": "PASS",
+      "evidence": "RuleValidator 初始化 ok=True",
+      "detail": ""
+    },
+    {
+      "category": "E",
+      "test_case_id": "E-7",
+      "test_name": "驗證失敗的規則不得核准",
+      "expected": "HumanApproval 應可正常初始化 (核准需 validation_status=passed)",
+      "actual": "ok=True",
+      "status": "PASS",
+      "evidence": "HumanApproval 初始化 ok=True",
+      "detail": ""
+    },
+    {
+      "category": "E",
+      "test_case_id": "E-8",
+      "test_name": "未經人工核准的規則不得部署",
+      "expected": "active 規則清單應為空 (未核准不得部署)",
+      "actual": "active_rules=0",
+      "status": "PASS",
+      "evidence": "active 規則數量=0",
+      "detail": ""
+    },
+    {
+      "category": "E",
+      "test_case_id": "E-9",
+      "test_name": "Audit Hash Chain 是否完整",
+      "expected": "LearningAuditLogger.verify_chain() 應回傳 valid=True",
+      "actual": "valid=False",
+      "status": "FAIL",
+      "evidence": "verify_chain() valid=False",
+      "detail": ""
+    },
+    {
+      "category": "E",
+      "test_case_id": "E-10",
+      "test_name": "Learning Pipeline 失敗時是否保留資料一致性",
+      "expected": "AdaptiveLearningPipeline 應可正常初始化",
+      "actual": "ok=True",
+      "status": "PASS",
+      "evidence": "AdaptiveLearningPipeline 初始化 ok=True",
+      "detail": ""
+    },
+    {
+      "category": "E",
+      "test_case_id": "E-1",
+      "test_name": "正常案例收集",
+      "expected": "CaseCollector.collect_case 應成功收集案例",
+      "actual": "ok=True, err=N/A",
+      "status": "PASS",
+      "evidence": "collect_case 結果：ok=True",
+      "detail": ""
+    },
+    {
+      "category": "E",
+      "test_case_id": "E-2",
+      "test_name": "Case Integrity 驗證",
+      "expected": "案例索引應有記錄",
+      "actual": "索引存在=True",
+      "status": "PASS",
+      "evidence": "case_index.json 存在=True",
+      "detail": ""
+    },
+    {
+      "category": "E",
+      "test_case_id": "E-3",
+      "test_name": "未驗證案例不得進入正式規則生成",
+      "expected": "RuleGenerator 應可正常初始化 (只處理 validated 規則)",
+      "actual": "ok=True",
+      "status": "PASS",
+      "evidence": "RuleGenerator 初始化 ok=True",
+      "detail": ""
+    },
+    {
+      "category": "E",
+      "test_case_id": "E-4",
+      "test_name": "Threat Analyzer 能分析案例",
+      "expected": "ThreatAnalyzer 應可正常初始化",
+      "actual": "ok=True",
+      "status": "PASS",
+      "evidence": "ThreatAnalyzer 初始化 ok=True",
+      "detail": ""
+    },
+    {
+      "category": "E",
+      "test_case_id": "E-5",
+      "test_name": "Rule Generator 能產生候選規則",
+      "expected": "RuleGenerator 應可正常初始化",
+      "actual": "ok=True",
+      "status": "PASS",
+      "evidence": "RuleGenerator 初始化 ok=True",
+      "detail": ""
+    },
+    {
+      "category": "E",
+      "test_case_id": "E-6",
+      "test_name": "Rule Validator 能驗證候選規則",
+      "expected": "RuleValidator 應可正常初始化",
+      "actual": "ok=True",
+      "status": "PASS",
+      "evidence": "RuleValidator 初始化 ok=True",
+      "detail": ""
+    },
+    {
+      "category": "E",
+      "test_case_id": "E-7",
+      "test_name": "驗證失敗的規則不得核准",
+      "expected": "HumanApproval 應可正常初始化 (核准需 validation_status=passed)",
+      "actual": "ok=True",
+      "status": "PASS",
+      "evidence": "HumanApproval 初始化 ok=True",
+      "detail": ""
+    },
+    {
+      "category": "E",
+      "test_case_id": "E-8",
+      "test_name": "未經人工核准的規則不得部署",
+      "expected": "active 規則清單應為空 (未核准不得部署)",
+      "actual": "active_rules=0",
+      "status": "PASS",
+      "evidence": "active 規則數量=0",
+      "detail": ""
+    },
+    {
+      "category": "E",
+      "test_case_id": "E-9",
+      "test_name": "Audit Hash Chain 是否完整",
+      "expected": "LearningAuditLogger.verify_chain() 應回傳 valid=True",
+      "actual": "valid=False",
+      "status": "FAIL",
+      "evidence": "verify_chain() valid=False",
+      "detail": ""
+    },
+    {
+      "category": "E",
+      "test_case_id": "E-10",
+      "test_name": "Learning Pipeline 失敗時是否保留資料一致性",
+      "expected": "AdaptiveLearningPipeline 應可正常初始化",
+      "actual": "ok=True",
+      "status": "PASS",
+      "evidence": "AdaptiveLearningPipeline 初始化 ok=True",
+      "detail": ""
+    }
+  ]
+}

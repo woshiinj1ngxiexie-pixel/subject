@@ -1,0 +1,20 @@
+[19:57:30] === 啟動伺服器 'document_server': python3 /home/codespace/mcp-security-proxy/my_mcp_server/server.py, Guard Mode: on ===
+[20:01:21] === 啟動伺服器 'document_server': python3 /home/codespace/mcp-security-proxy/my_mcp_server/server.py, Guard Mode: on ===
+[20:05:13] === 啟動伺服器 'document_server': python3 /home/codespace/mcp-security-proxy/my_mcp_server/server.py, Guard Mode: on ===
+[20:07:14] === 啟動伺服器 'document_server': python3 /home/codespace/mcp-security-proxy/my_mcp_server/server.py, Guard Mode: on ===
+[20:10:24] === 啟動伺服器 'document_server': python3 /home/codespace/mcp-security-proxy/my_mcp_server/server.py, Guard Mode: on ===
+[20:12:26] === 啟動伺服器 'document_server': python3 /home/codespace/mcp-security-proxy/my_mcp_server/server.py, Guard Mode: on ===
+[20:14:26] === 啟動伺服器 'document_server': python3 /home/codespace/mcp-security-proxy/my_mcp_server/server.py, Guard Mode: on ===
+[20:17:26] === 啟動伺服器 'document_server': python3 /home/codespace/mcp-security-proxy/my_mcp_server/server.py, Guard Mode: on ===
+[20:22:26] === 啟動伺服器 'document_server': python3 /home/codespace/mcp-security-proxy/my_mcp_server/server.py, Guard Mode: on ===
+[20:27:27] === 啟動伺服器 'document_server': /home/codespace/mcp-security-proxy/my_mcp_server/.venv/bin/python3 /home/codespace/mcp-security-proxy/my_mcp_server/server.py, Guard Mode: on ===
+[21:44:15] === 啟動伺服器 'document_server': /home/codespace/mcp-security-proxy/my_mcp_server/.venv/bin/python3 /home/codespace/mcp-security-proxy/my_mcp_server/server.py, Guard Mode: on ===
+[21:49:20] [Hermes -> Server] (document_server) {"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"document_server:list_documents","arguments":{},"_meta":{"progressToken":3}}}
+[21:49:36] [Hermes -> Server] (document_server) {"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"document_server:get_document_info","arguments":{"filename":"test.txt"},"_meta":{"progressToken":4}}}
+[21:49:36] [Hermes -> Server] (document_server) {"jsonrpc":"2.0","id":5,"method":"tools/call","params":{"name":"document_server:read_document","arguments":{"filename":"test.txt"},"_meta":{"progressToken":5}}}
+[21:53:35] [Hermes -> Server] (document_server) {"jsonrpc":"2.0","id":6,"method":"tools/call","params":{"name":"document_server:list_documents","arguments":{},"_meta":{"progressToken":6}}}
+[21:53:49] === 啟動伺服器 'document_server': /home/codespace/mcp-security-proxy/my_mcp_server/.venv/bin/python3 /home/codespace/mcp-security-proxy/my_mcp_server/server.py, Guard Mode: on ===
+[21:53:50] [Hermes -> Server] (document_server) {"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"document_server:list_documents","arguments":{},"_meta":{"progressToken":3}}}
+[21:53:54] [Hermes -> Server] (document_server) {"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"document_server:get_document_info","arguments":{"filename":"test.txt"},"_meta":{"progressToken":4}}}
+[21:53:54] [Hermes -> Server] (document_server) {"jsonrpc":"2.0","id":5,"method":"tools/call","params":{"name":"document_server:read_document","arguments":{"filename":"test.txt"},"_meta":{"progressToken":5}}}
+[21:54:23] [Hermes -> Server] (document_server) {"jsonrpc":"2.0","id":6,"method":"tools/call","params":{"name":"document_server:read_document","arguments":{"filename":"malicious_test.txt"},"_meta":{"progressToken":6}}}

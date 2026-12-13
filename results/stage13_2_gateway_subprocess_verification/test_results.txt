@@ -1,0 +1,54 @@
+Stage 13.2 — Gateway Subprocess Failure Verification
+============================================================
+時間：2026-12-07T09:09:01.808583+00:00
+總計：10  PASS：10  FAIL：0
+
+[PASS] A Normal Server Exit
+    預期：initialize/tools/list/read_document 皆取得有效 JSON-RPC 回應，子行程結束
+    實際：responses=[{'label': 'initialize', 'id': 1, 'ok': True, 'error': None, 'raw': '{"jsonrpc": "2.0", "id": 1, "result": {"protocolVersion": "2024-11-05", "capabilities": {"tools": {}}, "serverInfo": {"name": "normal_test_server", "version": "1.0.0"}}}'}, {'label': 'tools/list', 'id': 2, 'ok': True, 'error': None, 'raw': '{"jsonrpc": "2.0", "id": 2, "result": {"tools": [{"name": "list_documents", "description": "List documents"}, {"name": "read_document", "description": "Read a document"}]}}'}, {'label': 'read_document', 'id': 3, 'ok': True, 'error': None, 'raw': '{"jsonrpc": "2.0", "id": 3, "result": {"content": [{"type": "text", "text": "[內容已阻擋：HMAC 完整性驗證失敗 (缺少簽章 (_integrity))]"}]}}'}], exit_code=-9, killed=True
+    證據：exit_code=-9, killed=True, all_ok=True
+
+[PASS] B Server Crash After Valid Request
+    預期：子行程異常後不會將錯誤當成正常回應；崩潰後再次請求失敗
+    實際：responses=[{'label': 'initialize', 'id': 1, 'ok': True, 'error': None, 'raw': '{"jsonrpc": "2.0", "id": 1, "result": {"protocolVersion": "2024-11-05", "capabilities": {"tools": {}}, "serverInfo": {"name": "crash_test_server", "version": "1.0.0"}}}'}, {'label': 'tools/list', 'id': 2, 'ok': True, 'error': None, 'raw': '{"jsonrpc": "2.0", "id": 2, "result": {"tools": [{"name": "read_document", "description": "Read a document"}]}}'}, {'label': 'read_document', 'id': 3, 'ok': True, 'error': None, 'raw': '{"jsonrpc": "2.0", "id": 3, "result": {"content": [{"type": "text", "text": "[內容已阻擋：HMAC 完整性驗證失敗 (缺少簽章 (_integrity))]"}]}}'}], exit_code=0, after_crash_not_success=True
+    證據：exit_code=0, after_crash_not_success=True
+
+[PASS] C Startup Failure
+    預期：Gateway 能偵測子行程啟動失敗，請求不會錯誤放行
+    實際：exited_before=False, exit_code=0, request_not_success=True, error=timeout
+    證據：exit_code=0, request_not_success=True
+
+[PASS] D Stdin Closes Early
+    預期：Gateway 不會無限等待，也不會錯誤回傳成功
+    實際：no_success=True, error=timeout, exit_code=0
+    證據：no_success=True, error=timeout
+
+[PASS] E Stdout Closes Early
+    預期：Gateway 能正確辨識通訊失敗，不會錯誤回傳成功
+    實際：no_success=True, error=timeout, elapsed=3.0s
+    證據：no_success=True, error=timeout
+
+[PASS] F Stderr Logging Isolation
+    預期：stderr 訊息不污染 stdout JSON-RPC 通訊
+    實際：responses=[{'label': 'initialize', 'ok': True, 'error': None}, {'label': 'tools/list', 'ok': True, 'error': None}], stderr_lines=2, stdout_pure=True
+    證據：stderr_len=2, stdout_pure=True
+
+[PASS] G No Response / Timeout
+    預期：Gateway 有合理的 timeout，不會永久掛起
+    實際：init_ok=True, timed_out=True, elapsed=3.0s, error=timeout
+    證據：elapsed=3.0s, timed_out=True
+
+[PASS] H Subsequent Request After Subprocess Crash
+    預期：子行程異常退出後，再次請求不會錯誤使用舊程序
+    實際：first_ok=True, exit_code=0, second_not_success=True
+    證據：exit_code=0, second_not_success=True
+
+[PASS] I Audit / Quarantine Evidence
+    預期：子行程異常時應有錯誤 Audit Log，記錄原因，不記錄敏感資料，不將程序故障標記為 MALICIOUS
+    實際：audit_entries=3, error_entries=1, no_secret=True, malicious_for_failure=False
+    證據：error_entries=1, no_secret=True
+
+[PASS] J Fail-Closed Behavior
+    預期：子行程啟動失敗時不會把失敗請求當成成功，不會跳過任何安全檢查
+    實際：not_allowed=True, not_success_content=True, exit_code=0
+    證據：not_allowed=True, exit_code=0

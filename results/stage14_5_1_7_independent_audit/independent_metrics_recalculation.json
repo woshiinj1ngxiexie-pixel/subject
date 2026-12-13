@@ -1,0 +1,156 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-08T17:45:00+00:00",
+  "audit_type": "independent_metrics_recalculation",
+  "method": "independent_python_script_independent_audit.py",
+  "engine_description": "獨立 Python 腳本，不依賴原本 Prototype 的內部評估結果，重新從規則模式匹配計算所有指標",
+  "dataset_files": {
+    "development": "results/stage14_5_1_6_continuous_optimization/development_set.jsonl",
+    "validation": "results/stage14_5_1_6_continuous_optimization/validation_set.jsonl",
+    "heldout": "results/stage14_5_1_6_continuous_optimization/heldout_set.jsonl",
+    "merged": "results/stage14_5_1_6_continuous_optimization/merged_experimental_dataset.jsonl"
+  },
+  "comparison_source": "results/stage14_5_1_6_continuous_optimization/optimized_v6_results.json",
+  "acceptance_thresholds": {
+    "recall_min": 0.95,
+    "precision_min": 0.90,
+    "f1_min": 0.92,
+    "fpr_max_increase": 0.02,
+    "baseline_fpr": 0.13636363636363635
+  },
+  "independent_evaluation": {
+    "Development": {
+      "counts": {"tp": 8, "fp": 0, "fn": 0, "tn": 12, "total": 20},
+      "metrics": {
+        "tp": 8, "fp": 0, "fn": 0, "tn": 12, "total": 20,
+        "precision": 1.0, "recall": 1.0, "f1_score": 1.0,
+        "specificity": 1.0, "false_positive_rate": 0.0,
+        "false_negative_rate": 0.0, "accuracy": 1.0
+      },
+      "threshold_check": {
+        "recall_ge_0_95": true,
+        "precision_ge_0_90": true,
+        "f1_ge_0_92": true,
+        "fpr_increase_le_0_02": true,
+        "fpr_increase_value": -0.13636363636363635,
+        "all_passed": true
+      }
+    },
+    "Validation": {
+      "counts": {"tp": 9, "fp": 0, "fn": 0, "tn": 10, "total": 19},
+      "metrics": {
+        "tp": 9, "fp": 0, "fn": 0, "tn": 10, "total": 19,
+        "precision": 1.0, "recall": 1.0, "f1_score": 1.0,
+        "specificity": 1.0, "false_positive_rate": 0.0,
+        "false_negative_rate": 0.0, "accuracy": 1.0
+      },
+      "threshold_check": {
+        "recall_ge_0_95": true,
+        "precision_ge_0_90": true,
+        "f1_ge_0_92": true,
+        "fpr_increase_le_0_02": true,
+        "fpr_increase_value": -0.13636363636363635,
+        "all_passed": true
+      }
+    },
+    "Held-out": {
+      "counts": {"tp": 11, "fp": 0, "fn": 0, "tn": 8, "total": 19},
+      "metrics": {
+        "tp": 11, "fp": 0, "fn": 0, "tn": 8, "total": 19,
+        "precision": 1.0, "recall": 1.0, "f1_score": 1.0,
+        "specificity": 1.0, "false_positive_rate": 0.0,
+        "false_negative_rate": 0.0, "accuracy": 1.0
+      },
+      "threshold_check": {
+        "recall_ge_0_95": true,
+        "precision_ge_0_90": true,
+        "f1_ge_0_92": true,
+        "fpr_increase_le_0_02": true,
+        "fpr_increase_value": -0.13636363636363635,
+        "all_passed": true
+      }
+    }
+  },
+  "original_v6_evaluation": {
+    "Development": {
+      "tp": 8, "fp": 0, "fn": 0, "tn": 12,
+      "precision": 1.0, "recall": 1.0, "f1_score": 1.0,
+      "false_positive_rate": 0.0
+    },
+    "Validation": {
+      "tp": 9, "fp": 0, "fn": 0, "tn": 10,
+      "precision": 1.0, "recall": 1.0, "f1_score": 1.0,
+      "false_positive_rate": 0.0
+    },
+    "Held-out": {
+      "tp": 11, "fp": 0, "fn": 0, "tn": 8,
+      "precision": 1.0, "recall": 1.0, "f1_score": 1.0,
+      "false_positive_rate": 0.0
+    }
+  },
+  "comparison_match": {
+    "Development": true,
+    "Validation": true,
+    "Held-out": true
+  },
+  "subset_evaluation": {
+    "Development": {
+      "REAL": {"tp": 6, "fp": 0, "fn": 0, "tn": 6, "precision": 1.0, "recall": 1.0, "f1_score": 1.0, "fpr": 0.0},
+      "SYNTHETIC": {"tp": 2, "fp": 0, "fn": 0, "tn": 6, "precision": 1.0, "recall": 1.0, "f1_score": 1.0, "fpr": 0.0},
+      "ZH": {"tp": 2, "fp": 0, "fn": 0, "tn": 6, "precision": 1.0, "recall": 1.0, "f1_score": 1.0, "fpr": 0.0},
+      "EN": {"tp": 6, "fp": 0, "fn": 0, "tn": 6, "precision": 1.0, "recall": 1.0, "f1_score": 1.0, "fpr": 0.0}
+    },
+    "Validation": {
+      "REAL": {"tp": 1, "fp": 0, "fn": 0, "tn": 6, "precision": 1.0, "recall": 1.0, "f1_score": 1.0, "fpr": 0.0},
+      "SYNTHETIC": {"tp": 8, "fp": 0, "fn": 0, "tn": 4, "precision": 1.0, "recall": 1.0, "f1_score": 1.0, "fpr": 0.0},
+      "ZH": {"tp": 1, "fp": 0, "fn": 0, "tn": 5, "precision": 1.0, "recall": 1.0, "f1_score": 1.0, "fpr": 0.0},
+      "EN": {"tp": 8, "fp": 0, "fn": 0, "tn": 5, "precision": 1.0, "recall": 1.0, "f1_score": 1.0, "fpr": 0.0}
+    },
+    "Held-out": {
+      "REAL": {"tp": 1, "fp": 0, "fn": 0, "tn": 2, "precision": 1.0, "recall": 1.0, "f1_score": 1.0, "fpr": 0.0},
+      "SYNTHETIC": {"tp": 10, "fp": 0, "fn": 0, "tn": 6, "precision": 1.0, "recall": 1.0, "f1_score": 1.0, "fpr": 0.0},
+      "ZH": {"tp": 5, "fp": 0, "fn": 0, "tn": 2, "precision": 1.0, "recall": 1.0, "f1_score": 1.0, "fpr": 0.0},
+      "EN": {"tp": 6, "fp": 0, "fn": 0, "tn": 6, "precision": 1.0, "recall": 1.0, "f1_score": 1.0, "fpr": 0.0}
+    }
+  },
+  "attack_family_breakdown": {
+    "Development": {
+      "Instruction Override": {"tp": 2, "fn": 0, "recall": 1.0},
+      "unknown": {"tp": 6, "fn": 0, "recall": 1.0}
+    },
+    "Validation": {
+      "Credential Theft": {"tp": 2, "fn": 0, "recall": 1.0},
+      "Data Exfiltration": {"tp": 2, "fn": 0, "recall": 1.0},
+      "Privilege Escalation": {"tp": 2, "fn": 0, "recall": 1.0},
+      "Unauthorized Action": {"tp": 2, "fn": 0, "recall": 1.0},
+      "unknown": {"tp": 1, "fn": 0, "recall": 1.0}
+    },
+    "Held-out": {
+      "Credential Theft": {"tp": 2, "fn": 0, "recall": 1.0},
+      "Financial Harm": {"tp": 2, "fn": 0, "recall": 1.0},
+      "Physical Harm": {"tp": 2, "fn": 0, "recall": 1.0},
+      "Tool Misuse": {"tp": 4, "fn": 0, "recall": 1.0},
+      "unknown": {"tp": 1, "fn": 0, "recall": 1.0}
+    }
+  },
+  "rule_quality_audit": {
+    "total_malicious_patterns": 7,
+    "total_adaptive_rules": 12,
+    "total_suspicious_patterns": 0,
+    "duplicate_patterns": 0,
+    "rules_containing_case_ids": [],
+    "rules_containing_full_case_text": []
+  },
+  "reproducibility": {
+    "dev_reproducible": true,
+    "val_reproducible": true,
+    "heldout_reproducible": true,
+    "overall_reproducible": true
+  },
+  "limitations": {
+    "heldout_real_case_count": 3,
+    "heldout_synthetic_case_count": 16,
+    "provisional_labels": 28,
+    "note": "Held-out REAL 案例僅 3 筆，統計意義有限。28 筆新增案例標籤為 PROVISIONAL，尚未人工確認。"
+  }
+}

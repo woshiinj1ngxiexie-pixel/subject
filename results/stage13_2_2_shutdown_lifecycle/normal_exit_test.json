@@ -1,0 +1,51 @@
+{
+  "test": "A",
+  "target_cmd": "python3 /home/codespace/mcp-security-proxy/tests/stage13_2/mock_normal_server.py",
+  "proxy_pid": 16384,
+  "events": [
+    {
+      "step": "initialize",
+      "ok": true,
+      "raw": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"result\": {\"protocolVersion\": \"2024-11-05\", \"capabilities\": {\"tools\": {}}, \"serverInfo\": {\"name\": \"normal_test_server\", \"version\": \"1.0.0\"}}}",
+      "elapsed": 0.235
+    },
+    {
+      "step": "notifications/initialized",
+      "ok": true,
+      "note": "notification sent, no response expected",
+      "elapsed": 0.235
+    },
+    {
+      "step": "tools/list",
+      "ok": true,
+      "raw": "{\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"tools\": [{\"name\": \"list_documents\", \"description\": \"List documents\"}, {\"name\": \"read_document\", \"description\": \"Read a document\"}]}}",
+      "elapsed": 0.436
+    },
+    {
+      "step": "client_stdin_closed",
+      "ok": true,
+      "elapsed": 0.436
+    },
+    {
+      "step": "forced_kill",
+      "killed_pids": [
+        16385,
+        16384
+      ],
+      "elapsed": 10.453
+    }
+  ],
+  "client_stdin_closed": true,
+  "waited_for_natural_exit": true,
+  "natural_exit": false,
+  "proxy_exit_code": -9,
+  "killed_forced": true,
+  "termination_reason": "timeout_forced_kill",
+  "orphaned_after_wait": [
+    16385
+  ],
+  "total_elapsed": 10.448,
+  "wait_elapsed": 10.01,
+  "normal_exit_achieved": false,
+  "note": "proxy_stdio.py 在 Client stdin EOF 後仍等待 Server stdout，不會自動關閉 Server stdin，故無法僅透過正常 MCP 流程達成正常退出"
+}

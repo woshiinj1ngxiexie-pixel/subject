@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0.0",
+  "stage": "14.5.2.2",
+  "generated_at": "2026-12-10T12:15:52.897832+00:00",
+  "prototype_file": "prototypes/stage14_5_2_2_adapter/adaptive_detection_adapter.py",
+  "v6_config_source": "prototypes/stage14_5_1_6_continuous_optimization/optimize_v6.py",
+  "rules_loaded": 18,
+  "ruleset_version": "437f2bd68e660ea8",
+  "baseline_malicious_count": 18,
+  "adaptive_count": 11,
+  "audit_log": "/home/codespace/mcp-security-proxy/results/stage14_5_2_2_adapter/adapter_audit.log",
+  "test_report": "/home/codespace/mcp-security-proxy/results/stage14_5_2_2_adapter/test_report.json",
+  "completion_report": "/home/codespace/mcp-security-proxy/results/stage14_5_2_2_adapter/completion_report.json"
+}

@@ -1,0 +1,15 @@
+{
+  "generated_at": "2026-12-08T14:07:53.417735+00:00",
+  "experiment_id": "phase3_fail_audit_corr_20261208_140752",
+  "scenario": "Audit_Correlation",
+  "started_at": "2026-12-08T14:07:52.738679+00:00",
+  "ended_at": "2026-12-08T14:07:53.409320+00:00",
+  "security_verdict": "MALICIOUS",
+  "audit_entry_count": 1962,
+  "error_entry_count": 413,
+  "audit_correlated": true,
+  "snapshot_verified": true,
+  "recovery_verified": true,
+  "has_complete_record": true,
+  "final_status": "PASS"
+}

@@ -1,0 +1,49 @@
+{
+  "generated_at": "2026-12-08T12:58:30.421331+00:00",
+  "comparison": {
+    "B": {
+      "test": "B",
+      "fixed_total_elapsed_s": 5.29,
+      "fixed_returncode": -9,
+      "fixed_killed": true,
+      "original_total_elapsed_s": 5.281,
+      "original_returncode": -9,
+      "original_killed": true,
+      "behavior_identical": true,
+      "note": "Identical behavior between FIXED and ORIGINAL => pre-existing, not caused by EOF fix."
+    },
+    "C": {
+      "test": "C",
+      "fixed_total_elapsed_s": 4.506,
+      "fixed_returncode": null,
+      "fixed_killed": true,
+      "original_total_elapsed_s": 4.506,
+      "original_returncode": null,
+      "original_killed": true,
+      "behavior_identical": true,
+      "note": "Identical behavior between FIXED and ORIGINAL => pre-existing, not caused by EOF fix."
+    },
+    "H": {
+      "test": "H",
+      "fixed_total_elapsed_s": 5.259,
+      "fixed_returncode": -9,
+      "fixed_killed": true,
+      "original_total_elapsed_s": 5.29,
+      "original_returncode": -9,
+      "original_killed": true,
+      "behavior_identical": true,
+      "note": "Identical behavior between FIXED and ORIGINAL => pre-existing, not caused by EOF fix."
+    },
+    "I": {
+      "test": "I",
+      "fixed_total_elapsed_s": 5.266,
+      "fixed_returncode": -9,
+      "fixed_killed": true,
+      "original_total_elapsed_s": 5.248,
+      "original_returncode": -9,
+      "original_killed": true,
+      "behavior_identical": true,
+      "note": "Identical behavior between FIXED and ORIGINAL => pre-existing, not caused by EOF fix."
+    }
+  }
+}

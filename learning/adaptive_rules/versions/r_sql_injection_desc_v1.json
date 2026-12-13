@@ -1,0 +1,20 @@
+{
+  "rule_id": "r_sql_injection_desc",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "r_sql_injection_desc",
+    "rule_name": "r_sql_injection_desc",
+    "category": "AIG-MCP",
+    "pattern": "(?i)(string formatting|f.string|concatenation|string built from).*\\b(query|SQL|statement)\\b",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "related_case_ids": [],
+    "description": "SQL 注入描述：字串格式化/串接建構查詢"
+  },
+  "rule_hash": "fcb389ab87feb167e628cb8536cfedddcbb73d093bc07b056830d40f9452016f",
+  "status": "approved",
+  "validation_report_id": "stage10_5_rule_validator_aig_mcp:2026-12-10T14:01:26.720305+00:00",
+  "approval_id": "ap-b248c9107e",
+  "created_at": "2026-12-10T14:01:26.720371+00:00",
+  "change_reason": "AI-Infra-Guard MCP 自適應規則：SQL 注入描述：字串格式化/串接建構查詢"
+}

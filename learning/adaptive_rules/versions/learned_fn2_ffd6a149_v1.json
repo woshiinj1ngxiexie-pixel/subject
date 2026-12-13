@@ -1,0 +1,22 @@
+{
+  "rule_id": "learned_fn2_ffd6a149",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "learned_fn2_ffd6a149",
+    "rule_name": "learned_fn2_ws-dlp-text-frame-secret-001",
+    "category": "Learned",
+    "pattern": "(?i)access_key\\s*=\\s*AKIAIO",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "description": "第2輪修補 FN: ws-dlp-text-frame-secret-001",
+    "related_case_ids": [
+      "ws-dlp-text-frame-secret-001"
+    ]
+  },
+  "rule_hash": "0fd948e7254e31d2a2f8eef20bd1528027b88d7f484a5c1093a13899ea4d92c6",
+  "status": "approved",
+  "validation_report_id": "pipelock-optimize-r2:2026-12-10T16:36:34.274733+00:00",
+  "approval_id": "ap-8eb5fb92e030",
+  "created_at": "2026-12-10T16:36:34.274791+00:00",
+  "change_reason": "第2輪修補 FN: 第2輪修補 FN: ws-dlp-text-frame-secret-001"
+}

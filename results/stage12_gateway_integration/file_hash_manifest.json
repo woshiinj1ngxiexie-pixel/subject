@@ -1,0 +1,39 @@
+{
+  "stage": "stage12_gateway_integration",
+  "created_at": "2026-12-07T06:17:00+00:00",
+  "purpose": "Stage 12 專用備份 SHA-256 檢查清單，修改前記錄原始檔案",
+  "backup_dir": "backups/",
+  "files": {
+    "semantic_guard.py.bak": {
+      "path": "backups/semantic_guard.py.bak",
+      "sha256": "91c46298f76ab983a90c22def1e24c415b40db65a22987a967e571991811f329",
+      "size_bytes": 10285
+    },
+    "proxy_stdio.py.bak": {
+      "path": "backups/proxy_stdio.py.bak",
+      "sha256": "3134887aab9dbdf795ae4256a6fbd37a34ca16c0ceca8419b873f760d3824b24",
+      "size_bytes": 60582
+    },
+    "mcp_gateway.yaml.bak": {
+      "path": "backups/mcp_gateway.yaml.bak",
+      "sha256": "bdebb64c57567e41161f333885e2f690671682f7b99cf4a8d33e997dea930cf3",
+      "size_bytes": 1236
+    },
+    "adaptive_rules_db.py.bak": {
+      "path": "backups/adaptive_rules_db.py.bak",
+      "sha256": "b376de790d163b5a8cb9c9d0e4d1b6604f30867c18ba120240cfe180fc2c39b",
+      "size_bytes": 35693
+    },
+    "security_pipeline.py.bak": {
+      "path": "backups/security_pipeline.py.bak",
+      "sha256": "5fe50f3d687e905838b34a5c5410fa43c01fce089783016bafc80ef488edfa0a",
+      "size_bytes": 3229
+    },
+    "parser.py.bak": {
+      "path": "backups/parser.py.bak",
+      "sha256": "e09e3a0b77986de01028fc106b8d69a71273539328f5e253a9675f8c175838fd",
+      "size_bytes": 4007
+    }
+  },
+  "note": "所有備份檔案位於 results/stage12_gateway_integration/backups/，未修改任何 Stage 5~11.1 的既有結果。"
+}

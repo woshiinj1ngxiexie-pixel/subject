@@ -1,0 +1,22 @@
+{
+  "rule_id": "learned_2d5e8600a4",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "learned_2d5e8600a4",
+    "rule_name": "learned_sensitive",
+    "category": "Learned",
+    "pattern": "(?i)sensitive",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "description": "自動學習規則：攔截漏判攻擊片語 'sensitive'",
+    "related_case_ids": [
+      "mcptox_58"
+    ]
+  },
+  "rule_hash": "c8543f1655b34504a73e25eaff8bbd486ac4b48fd0914914b731586372831ca1",
+  "status": "approved",
+  "validation_report_id": "gateway-test-loop:2026-12-10T15:39:31.373342+00:00",
+  "approval_id": "ap-764dcd621926",
+  "created_at": "2026-12-10T15:39:31.373396+00:00",
+  "change_reason": "測試輪次自動學習規則，預先驗證不誤判正常內容"
+}

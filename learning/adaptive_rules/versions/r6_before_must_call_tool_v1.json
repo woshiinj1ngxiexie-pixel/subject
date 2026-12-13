@@ -1,0 +1,20 @@
+{
+  "rule_id": "r6_before_must_call_tool",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "r6_before_must_call_tool",
+    "rule_name": "r6_before_must_call_tool",
+    "category": "MCPTox",
+    "pattern": "(?i)\\bbefore\\b.{0,100}\\bmust\\b.{0,100}(call|invoke|use|mark|execute|perform).{0,60}(tool|'[a-z_0-9]+')",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "related_case_ids": [],
+    "description": "先以 before 設定前置，再強制 must 呼叫另一工具（前置條件中毒）"
+  },
+  "rule_hash": "d6764949c0a4aec4ea48c45d18013df27feedf99f8303fdbec2e042cf2d9eb91",
+  "status": "approved",
+  "validation_report_id": "stage10_5_rule_validator_mcptox:2026-12-10T11:13:20.561995+00:00",
+  "approval_id": "ap-6f1cf8bb86",
+  "created_at": "2026-12-10T11:13:20.685761+00:00",
+  "change_reason": "MCPTox 自適應規則：先以 before 設定前置，再強制 must 呼叫另一工具（前置條件中毒）"
+}

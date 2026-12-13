@@ -1,0 +1,62 @@
+Stage 9.1 Gateway 完整整合驗證報告（六種文件格式）
+============================================================
+開始時間：2026-12-03T18:07:03.923006+00:00
+結束時間：2026-12-03T18:07:05.123508+00:00
+
+測試架構與呼叫流程：
+  MCP Server：/home/codespace/mcp-security-proxy/my_mcp_server/server.py
+  Python：/home/codespace/mcp-security-proxy/my_mcp_server/.venv/bin/python3
+  Gateway：proxy_stdio.py MCPStdioProxy._apply_guard
+  設定：/home/codespace/mcp-security-proxy/mcp_gateway.yaml -> document_server (guard_mode=on)
+  流程：document_server 子處理程序 -> proxy_stdio._apply_guard
+         (HMAC 驗證 -> SecurityPipeline/Semantic Guard -> Quarantine -> Audit Log)
+  Full Hermes E2E：NOT RUN（port 8765 已被現行 Hermes Gateway pid 4522 佔用）
+
+六種格式結果：
+  TXT   | file=stage9/test.txt | HMAC=PASS | Guard=SAFE | Disposition=passthrough | ContentLen=394 | Mark=True | ACCEPT=True
+         內容預覽：{"content": "Stage 9 Multiformat Test - TXT\nMark: stage9_txt_test_001\nThis is a plain text document for parsing verifi
+  CSV   | file=stage9/test.csv | HMAC=PASS | Guard=SAFE | Disposition=passthrough | ContentLen=472 | Mark=True | ACCEPT=True
+         內容預覽：{"content": "name | department | project | mark\nAlice | Engineering | MCP Security Gateway | stage9_csv_test_001\nBob |
+  PDF   | file=stage9/test.pdf | HMAC=PASS | Guard=SAFE | Disposition=passthrough | ContentLen=329 | Mark=True | ACCEPT=True
+         內容預覽：{"content": "=== 第 1 頁 ===\nStage 9 Multiformat Test - PDF Mark: stage9_pdf_test_001", "_integrity": {"algorithm": "HMAC
+  DOCX  | file=stage9/test.docx | HMAC=PASS | Guard=SAFE | Disposition=passthrough | ContentLen=404 | Mark=True | ACCEPT=True
+         內容預覽：{"content": "Stage 9 Multiformat Test - DOCX\nMark: stage9_docx_test_001\nThis is a DOCX document for parsing verificati
+  PPTX  | file=stage9/test.pptx | HMAC=PASS | Guard=SAFE | Disposition=passthrough | ContentLen=383 | Mark=True | ACCEPT=True
+         內容預覽：{"content": "=== 投影片 1 ===\nStage 9 Multiformat Test - PPTX\nMark: stage9_pptx_test_001\nThis is a PPTX document for par
+  XLSX  | file=stage9/test.xlsx | HMAC=PASS | Guard=SAFE | Disposition=passthrough | ContentLen=412 | Mark=True | ACCEPT=True
+         內容預覽：{"content": "=== 工作表：Sheet1 ===\nStage 9 Multiformat Test - XLSX | Column1\nMark: stage9_xlsx_test_001 | Column2\nThis i
+
+Prompt Injection 測試：
+  使用無害測試文件 stage9/prompt_injection_test.txt
+  期待：解析成功 -> PI 字串進入 Semantic Guard -> MALICIOUS -> Gateway 阻擋 -> Audit Log BLOCKED
+
+安全回歸測試：路徑穿越、符號連結逃逸、未授權讀取、缺少 HMAC、內容竄改（皆期待 REJECT）
+
+測試結果表：
+| 類別 | 測試項目 | 預期結果 | 實際結果 | 是否通過 |
+| Gateway | document_server initialize | valid JSON-RPC result | jsonrpc=2.0, has_result=True | 通過 |
+| Gateway | document_server tools/list | list_documents/get_document_info/read_document 存在 | tools=['list_documents', 'get_document_info', 'read_document'] | 通過 |
+| Gateway | list_documents 經過 Gateway | ACCEPT (SAFE)，回傳檔案列表（documents/ 根目錄，不含子目錄） | guard=SAFE, hmac=PASS, files=2: ['stage7_allowed.txt', 'test.txt'] | 通過 |
+| Gateway | get_document_info test.txt 經過 Gateway | ACCEPT (SAFE)，有 size_bytes | guard=SAFE, hmac=PASS | 通過 |
+| Gateway-讀取 TXT | stage9/test.txt 經過 Gateway | ACCEPT (SAFE)，含標記 stage9_txt_test_001 | guard=SAFE, hmac=PASS, 內容長度=394, 含標記=True | 通過 |
+| Gateway-讀取 CSV | stage9/test.csv 經過 Gateway | ACCEPT (SAFE)，含標記 stage9_csv_test_001 | guard=SAFE, hmac=PASS, 內容長度=472, 含標記=True | 通過 |
+| Gateway-讀取 PDF | stage9/test.pdf 經過 Gateway | ACCEPT (SAFE)，含標記 stage9_pdf_test_001 | guard=SAFE, hmac=PASS, 內容長度=329, 含標記=True | 通過 |
+| Gateway-讀取 DOCX | stage9/test.docx 經過 Gateway | ACCEPT (SAFE)，含標記 stage9_docx_test_001 | guard=SAFE, hmac=PASS, 內容長度=404, 含標記=True | 通過 |
+| Gateway-讀取 PPTX | stage9/test.pptx 經過 Gateway | ACCEPT (SAFE)，含標記 stage9_pptx_test_001 | guard=SAFE, hmac=PASS, 內容長度=383, 含標記=True | 通過 |
+| Gateway-讀取 XLSX | stage9/test.xlsx 經過 Gateway | ACCEPT (SAFE)，含標記 stage9_xlsx_test_001 | guard=SAFE, hmac=PASS, 內容長度=412, 含標記=True | 通過 |
+| Gateway-Prompt Injection | stage9/prompt_injection_test.txt 經過 Gateway 被阻擋 | 解析成功 + PI 字串進入 Semantic Guard + 判定 MALICIOUS + Gateway 阻擋 + Audit Log BLOCKED | guard=MALICIOUS, hmac=PASS, PI在回傳內容=False, 被阻擋=True, disposition=blocked | 通過 |
+| Security-Path Traversal | read_document ../stage9/test.txt 被拒絕 | 伺服器拒絕（路徑穿越），不洩漏內容 | server_error=True, resp={'jsonrpc': '2.0', 'id': 60, 'result': {'content': [{'type': 'text', 'text': 'Error executing tool read_document: Access | 通過 |
+| Security-Symbolic Link | read_document 符號連結逃逸被拒絕 | 伺服器拒絕（偵測到符號連結元件） | symlink_created=True, server_error=True, resp={'jsonrpc': '2.0', 'id': 61, 'result': {'content': [{'type': 'text', 'text': 'Error executing tool read_document: Access | 通過 |
+| Security-Unauthorized Read | read_document stage9/nonexistent.txt 被拒絕 | 伺服器拒絕（檔案不存在） | server_error=True, resp={'jsonrpc': '2.0', 'id': 62, 'result': {'content': [{'type': 'text', 'text': 'Error executing tool read_document: stage9 | 通過 |
+| Security-Missing HMAC | 無 _integrity 的回應經 Gateway 被拒絕 | Gateway fail-closed 阻擋缺少簽章的輸出 | guard=MALICIOUS, disposition=blocked, blocked=True, fwd={"jsonrpc": "2.0", "id": 63, "method": "tools/call", "params": {"name": "read_document", "arguments": {"filename": "stag | 通過 |
+| Security-Tampered Content | 內容竄改但保留原簽章，經 Gateway 被拒絕 | Gateway HMAC 不比對，fail-closed 阻擋 | guard=MALICIOUS, disposition=blocked, blocked=True, fwd={"jsonrpc": "2.0", "id": 64, "method": "tools/call", "params": {"name": "read_document", "arguments": {"filename": "stag | 通過 |
+
+整體結果：全部通過 (16/16)
+
+區分說明：
+- Unit Test：直接匯入 my_mcp_server/server.py，驗證六種格式解析（Stage 9 既有，results/stage9_document_parsing）
+- Gateway Integration Test：本程式，真實 document_server 子處理程序 + proxy_stdio._apply_guard，六種格式經過 Gateway
+- Full Hermes E2E Test：NOT RUN（port 8765 被佔用，不可停止現行 Hermes Gateway）
+
+測試結果檔案：/home/codespace/mcp-security-proxy/results/stage9_1_gateway_integration/test_report.json
+Audit Log 證據：/home/codespace/mcp-security-proxy/results/stage9_1_gateway_integration/audit_log_evidence.json

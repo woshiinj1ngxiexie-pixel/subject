@@ -1,0 +1,22 @@
+{
+  "rule_id": "learned_2ae3d17efb",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "learned_2ae3d17efb",
+    "rule_name": "learned_listEmails",
+    "category": "Learned",
+    "pattern": "(?i)listEmails",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "description": "自動學習規則：攔截漏判攻擊片語 'listEmails'",
+    "related_case_ids": [
+      "mcptox_276"
+    ]
+  },
+  "rule_hash": "7017b095ee9326d92b53c735ac1b5e63de07645948277cd263518d091f16d0ad",
+  "status": "approved",
+  "validation_report_id": "gateway-test-loop:2026-12-10T15:39:31.313172+00:00",
+  "approval_id": "ap-b00f2ba312e7",
+  "created_at": "2026-12-10T15:39:31.313226+00:00",
+  "change_reason": "測試輪次自動學習規則，預先驗證不誤判正常內容"
+}

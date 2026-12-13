@@ -1,0 +1,16 @@
+{
+  "feature_extraction_success_rate": 0.4444444444444444,
+  "unknown_pattern_discovery": {
+    "heldout_malicious": [
+      "CB-001"
+    ],
+    "heldout_matched_by_rule": [
+      "CB-001"
+    ]
+  },
+  "cluster_purity": {},
+  "candidate_rule_generation_rate": 1.0,
+  "false_positive_risk": {},
+  "processing_time_seconds": 0.0,
+  "case_traceability": true
+}

@@ -1,0 +1,14 @@
+{
+  "analyses_count": 2,
+  "clusters_count": 0,
+  "patterns_count": 0,
+  "patterns": [],
+  "staging_result": {
+    "analysis_index_path": "/home/codespace/mcp-security-proxy/learning/staging/analysis_index.json",
+    "threat_patterns_path": "/home/codespace/mcp-security-proxy/learning/staging/threat_patterns.json",
+    "total_analyses": 2,
+    "total_clusters": 0,
+    "total_patterns": 0
+  },
+  "message": "威脅分析完成，候補模式已寫入 staging，僅供參考，不自動進入規則庫"
+}

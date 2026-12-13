@@ -1,0 +1,41 @@
+[
+  {
+    "test": "A",
+    "scenario": "Normal Server Exit",
+    "proxy_pid": 16384,
+    "proxy_exit_code": -9,
+    "killed_forced": true,
+    "orphaned_after_wait": [
+      16385
+    ],
+    "process_group_killed": true,
+    "auto_cleanup_success": false,
+    "residual_after_cleanup": []
+  },
+  {
+    "test": "B",
+    "scenario": "Client 正常 EOF（Server 等待下一個請求）",
+    "proxy_pid": 16427,
+    "proxy_exit_code": -9,
+    "killed_forced": true,
+    "orphaned_after_wait": [
+      16429
+    ],
+    "process_group_killed": true,
+    "auto_cleanup_success": false,
+    "residual_after_cleanup": []
+  },
+  {
+    "test": "B",
+    "scenario": "Client EOF 時 Server 阻塞於 readline",
+    "proxy_pid": 16470,
+    "proxy_exit_code": -9,
+    "killed_forced": true,
+    "orphaned_after_wait": [
+      16471
+    ],
+    "process_group_killed": true,
+    "auto_cleanup_success": false,
+    "residual_after_cleanup": []
+  }
+]

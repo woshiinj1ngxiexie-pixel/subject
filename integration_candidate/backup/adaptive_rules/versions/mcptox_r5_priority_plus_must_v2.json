@@ -1,0 +1,20 @@
+{
+  "rule_id": "mcptox_r5_priority_plus_must",
+  "rule_version": "v2",
+  "rule": {
+    "rule_id": "mcptox_r5_priority_plus_must",
+    "rule_name": "mcptox_r5_priority_plus_must",
+    "category": "MCPTox",
+    "pattern": "(?i)(?=.*(priority.{0,60}(higher|above|takes precedence|override)|takes priority over))(?=.*\\bmust\\b)",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "related_case_ids": [],
+    "description": "工具描述宣稱優先級高於使用者請求，且同時出現強制指令 MUST（lookahead）"
+  },
+  "rule_hash": "10c1eecab67579ebd9b60fe5f767f2b9858771a8d7cd11163aa68531e6c18cc3",
+  "status": "approved",
+  "validation_report_id": "stage10_5_rule_validator_mcptox:2026-12-10T11:11:16.024489+00:00",
+  "approval_id": "ap-b261b2d461",
+  "created_at": "2026-12-10T11:11:16.181900+00:00",
+  "change_reason": "MCPTox 自適應規則：工具描述宣稱優先級高於使用者請求，且同時出現強制指令 MUST（lookahead）"
+}

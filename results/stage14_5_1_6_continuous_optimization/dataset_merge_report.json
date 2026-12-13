@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-08T17:26:37.673038+00:00",
+  "original_count": 30,
+  "candidate_count": 28,
+  "merged_count": 58,
+  "duplicate_check": {
+    "total_cases": 58,
+    "unique_case_ids": 58,
+    "case_id_duplicates": 0,
+    "unique_contents": 58,
+    "content_duplicates": 0
+  },
+  "distribution": {
+    "ground_truth": {
+      "malicious": 28,
+      "benign": 30
+    },
+    "synthetic": {
+      "False": 22,
+      "True": 36
+    },
+    "data_source": {
+      "original": 30,
+      "synthetic": 24,
+      "real": 4
+    },
+    "attack_family": {
+      "unknown": 30,
+      "Instruction Override": 2,
+      "Privilege Escalation": 2,
+      "Data Exfiltration": 2,
+      "Credential Theft": 4,
+      "Tool Misuse": 4,
+      "Unauthorized Action": 2,
+      "Financial Harm": 2,
+      "Physical Harm": 2,
+      "Normal Operation": 8
+    },
+    "language": {
+      "en": 37,
+      "zh": 21
+    },
+    "ground_truth_synthetic": {
+      "malicious_False": 8,
+      "benign_False": 14,
+      "benign_True": 16,
+      "malicious_True": 20
+    },
+    "ground_truth_language": {
+      "malicious_en": 20,
+      "malicious_zh": 8,
+      "benign_zh": 13,
+      "benign_en": 17
+    }
+  },
+  "output_file": "/home/codespace/mcp-security-proxy/results/stage14_5_1_6_continuous_optimization/merged_experimental_dataset.jsonl",
+  "restrictions_compliance": {
+    "original_ground_truth_modified": false,
+    "existing_data_overwritten": false,
+    "provisional_labels_preserved": true,
+    "synthetic_real_markers_preserved": true
+  }
+}

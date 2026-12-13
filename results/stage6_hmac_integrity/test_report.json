@@ -1,0 +1,160 @@
+{
+  "stage": "stage6_hmac_integrity",
+  "start_time": "2026-12-03T17:33:24.945290+00:00",
+  "end_time": "2026-12-03T17:33:26.287971+00:00",
+  "test_key_id": "stage6-default",
+  "results_dir": "/home/codespace/mcp-security-proxy/results/stage6_hmac_integrity",
+  "summary": {
+    "test1_normal_signature": true,
+    "test2_tampered_content": true,
+    "test3_missing_signature": true,
+    "test4_audit_log": true
+  },
+  "details": [
+    {
+      "test": "單元-正常簽章 (verify_signature)",
+      "expected": "ok=True, reason=ok",
+      "actual": "ok=True, reason=ok, key_id=stage6-default",
+      "passed": true,
+      "evidence": "algorithm=HMAC-SHA-256, key_id=stage6-default, nonce=4ca001ab...",
+      "timestamp": "2026-12-03T17:33:24.945398+00:00"
+    },
+    {
+      "test": "單元-內容竄改 (verify_signature)",
+      "expected": "ok=False, reason=hmac mismatch",
+      "actual": "ok=False, reason=hmac mismatch, key_id=stage6-default",
+      "passed": true,
+      "evidence": "原始內容簽章 nonce=4ca001ab...",
+      "timestamp": "2026-12-03T17:33:24.945429+00:00"
+    },
+    {
+      "test": "單元-缺少簽章 (verify_signature, integrity={})",
+      "expected": "ok=False, reason=missing key_id",
+      "actual": "ok=False, reason=missing key_id",
+      "passed": true,
+      "evidence": "integrity 欄位為空 dict（模擬未簽章伺服器）",
+      "timestamp": "2026-12-03T17:33:24.945438+00:00"
+    },
+    {
+      "test": "單元-缺少簽章 (integrity=None)",
+      "expected": "拋出例外 (fail-closed)",
+      "actual": "AttributeError: 'NoneType' object has no attribute 'get'",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T17:33:24.945448+00:00"
+    },
+    {
+      "test": "單元-錯誤金鑰 (verify_signature)",
+      "expected": "ok=False, reason=hmac mismatch",
+      "actual": "ok=False, reason=hmac mismatch",
+      "passed": true,
+      "evidence": "key_id=stage6-default",
+      "timestamp": "2026-12-03T17:33:24.945466+00:00"
+    },
+    {
+      "test": "Gateway-正常簽章 (_apply_guard, 真實伺服器簽章)",
+      "expected": "ACCEPT (SAFE, 內容原樣通過)",
+      "actual": "level=SAFE, text_preserved=True",
+      "passed": true,
+      "evidence": "guard_result=GuardResult(level=<RiskLevel.SAFE: 'SAFE'>, reason='server response scan passed'), integrity_key_id=default",
+      "timestamp": "2026-12-03T17:33:25.336326+00:00"
+    },
+    {
+      "test": "Gateway-內容竄改 (_apply_guard, 真實伺服器簽章)",
+      "expected": "REJECT (MALICIOUS, 內容被阻擋)",
+      "actual": "level=MALICIOUS, blocked=True",
+      "passed": true,
+      "evidence": "reason=GuardResult(level=<RiskLevel.MALICIOUS: 'MALICIOUS'>, reason='hmac integrity failure: hmac mismatch'), text=[內容已阻擋：HMAC 完整性驗證失敗 (hmac mismatch)]",
+      "timestamp": "2026-12-03T17:33:25.337000+00:00"
+    },
+    {
+      "test": "Gateway-缺少簽章 (_apply_guard, 無 _integrity)",
+      "expected": "REJECT (MALICIOUS, 缺少 _integrity)",
+      "actual": "level=MALICIOUS, blocked=True",
+      "passed": true,
+      "evidence": "reason=GuardResult(level=<RiskLevel.MALICIOUS: 'MALICIOUS'>, reason='hmac integrity failure: 缺少簽章 (_integrity)'), text=[內容已阻擋：HMAC 完整性驗證失敗 (缺少簽章 (_integrity))]",
+      "timestamp": "2026-12-03T17:33:25.337229+00:00"
+    },
+    {
+      "test": "整合-正常簽章 (真實伺服器 → _apply_guard)",
+      "expected": "ACCEPT (內容通過，含 _integrity)",
+      "actual": "level=SAFE, text_preserved=True, has_integrity=True",
+      "passed": true,
+      "evidence": "guard_result=GuardResult(level=<RiskLevel.SAFE: 'SAFE'>, reason='server response scan passed')",
+      "timestamp": "2026-12-03T17:33:25.652638+00:00"
+    },
+    {
+      "test": "整合-內容竄改 (真實伺服器簽章 → _apply_guard)",
+      "expected": "REJECT (MALICIOUS, 內容被阻擋)",
+      "actual": "level=MALICIOUS, blocked=True",
+      "passed": true,
+      "evidence": "guard_result=GuardResult(level=<RiskLevel.MALICIOUS: 'MALICIOUS'>, reason='hmac integrity failure: hmac mismatch'), text=[內容已阻擋：HMAC 完整性驗證失敗 (hmac mismatch)]",
+      "timestamp": "2026-12-03T17:33:25.965538+00:00"
+    },
+    {
+      "test": "整合-缺少簽章 (無簽章伺服器 → _apply_guard)",
+      "expected": "REJECT (fail-closed，內容被阻擋)",
+      "actual": "level=MALICIOUS, blocked=True",
+      "passed": true,
+      "evidence": "guard_result=GuardResult(level=<RiskLevel.MALICIOUS: 'MALICIOUS'>, reason='hmac integrity failure: 缺少簽章 (_integrity)'), text=[內容已阻擋：HMAC 完整性驗證失敗 (缺少簽章 (_integrity))]",
+      "timestamp": "2026-12-03T17:33:26.277609+00:00"
+    },
+    {
+      "test": "Audit Log-正常驗證有成功紀錄",
+      "expected": "存在 SAFE/passthrough 紀錄",
+      "actual": "找到 2 筆",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T17:33:26.287169+00:00"
+    },
+    {
+      "test": "Audit Log-內容竄改有失敗紀錄",
+      "expected": "存在 INTEGRITY_FAILURE/blocked 且含 hmac 的紀錄",
+      "actual": "找到 4 筆 INTEGRITY_FAILURE/blocked",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T17:33:26.287190+00:00"
+    },
+    {
+      "test": "Audit Log-缺少簽章有失敗紀錄",
+      "expected": "存在 INTEGRITY_FAILURE/blocked 且含 簽章 的紀錄",
+      "actual": "缺少簽章紀錄=2",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T17:33:26.287201+00:00"
+    },
+    {
+      "test": "Audit Log-欄位完整 (timestamp/tool_name/risk_level/disposition/content_sha256)",
+      "expected": "所有紀錄都有完整欄位",
+      "actual": "檢查了 6 筆測試期間紀錄",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T17:33:26.287217+00:00"
+    },
+    {
+      "test": "Audit Log-不寫入金鑰明文",
+      "expected": "無 MCP_HMAC_SECRET 或測試金鑰明文",
+      "actual": "檢查了 6 筆紀錄",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T17:33:26.287232+00:00"
+    }
+  ],
+  "guard_details": {
+    "guard_test1_normal": true,
+    "guard_test2_tampered": true,
+    "guard_test3_missing": true
+  },
+  "integration_details": {
+    "int_test1_normal": true,
+    "int_test2_tampered": true,
+    "int_test3_missing": true
+  },
+  "audit_details": {
+    "audit_normal": true,
+    "audit_tampered": true,
+    "audit_missing": true,
+    "audit_fields": true,
+    "audit_no_secret": true
+  }
+}

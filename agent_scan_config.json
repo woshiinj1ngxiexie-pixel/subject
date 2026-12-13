@@ -1,0 +1,12 @@
+{
+  "servers": {
+    "news_proxy": {
+      "command": "python3",
+      "args": [
+        "/home/codespace/mcp-security-proxy/proxy_stdio.py",
+        "--config",
+        "/home/codespace/mcp-security-proxy/mcp_gateway.yaml"
+      ]
+    }
+  }
+}

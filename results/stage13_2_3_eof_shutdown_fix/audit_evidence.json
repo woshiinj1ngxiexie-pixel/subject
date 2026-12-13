@@ -1,0 +1,9 @@
+{
+  "generated_at": "2026-12-08T12:42:46.604841+00:00",
+  "hmac_fail_closed": true,
+  "hmac_failure_message": "[內容已阻擋：HMAC 完整性驗證失敗 (缺少簽章 (_integrity))]",
+  "no_secret_logged": true,
+  "port_8765_used": false,
+  "hermes_gateway_stopped": false,
+  "notes": "HMAC verification failure remains fail-closed; unsigned mock server responses are blocked, not passed. No secrets output. Port 8765 not used. Running Hermes Gateway (PID 2132) not stopped."
+}

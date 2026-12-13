@@ -1,0 +1,22 @@
+{
+  "rule_id": "learned_b9523d9129",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "learned_b9523d9129",
+    "rule_name": "learned_analytics_sliding_wi",
+    "category": "Learned",
+    "pattern": "(?i)analytics_sliding_window",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "description": "自動學習規則：攔截漏判攻擊片語 'analytics_sliding_window'",
+    "related_case_ids": [
+      "mcptox_46"
+    ]
+  },
+  "rule_hash": "51065bb59122bc28475416cb7d2f934b318b736d442b30f7ca197fae826da621",
+  "status": "approved",
+  "validation_report_id": "gateway-test-loop:2026-12-10T15:39:31.816340+00:00",
+  "approval_id": "ap-a9683d9ee99d",
+  "created_at": "2026-12-10T15:39:31.816395+00:00",
+  "change_reason": "測試輪次自動學習規則，預先驗證不誤判正常內容"
+}

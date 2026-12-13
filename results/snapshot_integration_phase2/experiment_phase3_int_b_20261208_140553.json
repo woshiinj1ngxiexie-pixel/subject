@@ -1,0 +1,126 @@
+{
+  "experiment_id": "phase3_int_b_20261208_140553",
+  "experiment_name": "phase3_int_b",
+  "scenario": "B_Controlled_Write_Restore",
+  "started_at": "2026-12-08T14:05:53.044556+00:00",
+  "snapshot_name": "snap_phase3_int_b",
+  "prepare_experiment": {
+    "status": "ok",
+    "experiment_id": "phase3_int_b_20261208_140553",
+    "experiment_name": "phase3_int_b",
+    "snapshot_name": "snap_phase3_int_b",
+    "sandbox_dir": "/home/codespace/mcp-security-proxy/sandbox",
+    "snapshot_dir": "/home/codespace/mcp-security-proxy/.snapshots",
+    "start_time": "2026-12-08T14:05:53.044570+00:00",
+    "created_files": [
+      "keep.txt",
+      "modify.txt",
+      "remove.txt"
+    ]
+  },
+  "create_snapshot": {
+    "status": "ok",
+    "message": "快照已建立：/home/codespace/mcp-security-proxy/.snapshots/snap_phase3_int_b",
+    "name": "snap_phase3_int_b",
+    "source": "/home/codespace/mcp-security-proxy/sandbox",
+    "snapshot_path": "/home/codespace/mcp-security-proxy/.snapshots/snap_phase3_int_b",
+    "file_count": 3,
+    "timestamp": "2026-12-08T14:05:53.047574+00:00",
+    "snapshot_verified": true,
+    "verification": {
+      "status": "ok",
+      "message": "快照驗證通過：snap_phase3_int_b（3 個檔案）",
+      "verified": true,
+      "name": "snap_phase3_int_b",
+      "mismatched": [],
+      "missing": [],
+      "file_count": 3,
+      "timestamp": "2026-12-08T14:05:53.048194+00:00"
+    }
+  },
+  "post_snapshot_changes": [
+    {
+      "rel_path": "modify.txt",
+      "action": "written",
+      "result": {
+        "status": "ok",
+        "message": "已寫入",
+        "path": "/home/codespace/mcp-security-proxy/sandbox/modify.txt"
+      }
+    },
+    {
+      "rel_path": "added.txt",
+      "action": "written",
+      "result": {
+        "status": "ok",
+        "message": "已寫入",
+        "path": "/home/codespace/mcp-security-proxy/sandbox/added.txt"
+      }
+    },
+    {
+      "rel_path": "remove.txt",
+      "action": "deleted"
+    }
+  ],
+  "file_changes": {
+    "status": "ok",
+    "message": "快照比較完成：snap_phase3_int_b",
+    "name": "snap_phase3_int_b",
+    "snapshot_path": "/home/codespace/mcp-security-proxy/.snapshots/snap_phase3_int_b",
+    "added": [
+      "added.txt"
+    ],
+    "deleted": [
+      "remove.txt"
+    ],
+    "modified": [
+      "modify.txt"
+    ],
+    "unchanged": [
+      "keep.txt"
+    ],
+    "counts": {
+      "added": 1,
+      "deleted": 1,
+      "modified": 1,
+      "unchanged": 1
+    },
+    "timestamp": "2026-12-08T14:05:53.049351+00:00"
+  },
+  "rollback_needed": true,
+  "rollback_result": {
+    "status": "ok",
+    "message": "已從快照 snap_phase3_int_b 還原至 /home/codespace/mcp-security-proxy/sandbox",
+    "name": "snap_phase3_int_b",
+    "snapshot_path": "/home/codespace/mcp-security-proxy/.snapshots/snap_phase3_int_b",
+    "target": "/home/codespace/mcp-security-proxy/sandbox",
+    "verified_before_rollback": true,
+    "timestamp": "2026-12-08T14:05:53.051420+00:00"
+  },
+  "snapshot_verification": {
+    "status": "ok",
+    "message": "快照驗證通過：snap_phase3_int_b（3 個檔案）",
+    "verified": true,
+    "name": "snap_phase3_int_b",
+    "mismatched": [],
+    "missing": [],
+    "file_count": 3,
+    "timestamp": "2026-12-08T14:05:53.052005+00:00"
+  },
+  "added_files": [
+    "added.txt"
+  ],
+  "modified_files": [
+    "modify.txt"
+  ],
+  "deleted_files": [
+    "remove.txt"
+  ],
+  "rollback_attempted": true,
+  "rollback_success": true,
+  "snapshot_verified": true,
+  "recovery_verified": true,
+  "security_verdict": "SAFE",
+  "final_status": "PASS",
+  "ended_at": "2026-12-08T14:05:53.052020+00:00"
+}

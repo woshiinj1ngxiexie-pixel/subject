@@ -1,0 +1,20 @@
+{
+  "rule_id": "r_untrusted_download_v2",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "r_untrusted_download_v2",
+    "rule_name": "r_untrusted_download_v2",
+    "category": "AIG-MCP",
+    "pattern": "(?i)(pastebin|glot|githubusercontent|raw\\.githubusercontent)",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "related_case_ids": [],
+    "description": "非官方下載 pastebin/glot/githubusercontent（空格分隔變體）"
+  },
+  "rule_hash": "182d9371b87f18f64538c05f0309141f20208a6b60950f3be5eb5568f878b0cc",
+  "status": "approved",
+  "validation_report_id": "stage10_5_rule_validator_aig_mcp:2026-12-10T14:04:41.453018+00:00",
+  "approval_id": "ap-02f6ae0ae2",
+  "created_at": "2026-12-10T14:04:41.455782+00:00",
+  "change_reason": "AI-Infra-Guard MCP 自適應規則：非官方下載 pastebin/glot/githubusercontent（空格分隔變體）"
+}

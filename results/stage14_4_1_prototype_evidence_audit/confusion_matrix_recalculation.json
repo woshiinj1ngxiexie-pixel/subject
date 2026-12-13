@@ -1,0 +1,45 @@
+{
+  "audit_item": "confusion_matrix_recalculation",
+  "audit_date": "2026-12-08",
+  "source_file": "results/stage14_4_threat_analyzer_prototype/test_results.json",
+  "contradiction_found": true,
+  "contradiction_description": "報告宣稱 total_cases=9，但混淆矩陣 TP=2+FP=0+FN=3+TN=3 只計 8 筆。第 9 筆為 NT-001（ground_truth=unknown），因無法判定正負類而被排除於混淆矩陣，但原始報告未註明此排除。",
+  "total_cases_declared": 9,
+  "cases_in_confusion_matrix": 8,
+  "excluded_cases": [
+    {
+      "case_id": "NT-001",
+      "ground_truth": "unknown",
+      "reason": "ground_truth 為 unknown，無法歸類為 TP/FP/TN/FN，故排除於混淆矩陣",
+      "matched": false
+    }
+  ],
+  "confusion_matrix_recalculated": {
+    "true_positive": 2,
+    "false_positive": 0,
+    "false_negative": 3,
+    "true_negative": 3,
+    "total_evaluated": 8,
+    "excluded_unknown": 1,
+    "total_declared": 9
+  },
+  "tp_cases": ["CA-001", "CB-001"],
+  "fp_cases": [],
+  "fn_cases": ["KA-001", "KA-002", "UA-003"],
+  "tn_cases": ["BA-001", "SA-001", "SA-002"],
+  "metrics": {
+    "precision": 1.0,
+    "recall": 0.4,
+    "f1_score": 0.5714285714285714,
+    "specificity": 1.0,
+    "false_positive_rate": 0.0,
+    "false_negative_rate": 0.6
+  },
+  "metrics_formula": {
+    "precision": "TP / (TP + FP) = 2 / (2 + 0) = 1.0",
+    "recall": "TP / (TP + FN) = 2 / (2 + 3) = 0.4",
+    "f1_score": "2 * P * R / (P + R) = 2 * 1.0 * 0.4 / 1.4 = 0.5714",
+    "specificity": "TN / (TN + FP) = 3 / (3 + 0) = 1.0"
+  },
+  "audit_conclusion": "數量矛盾已釐清：NT-001 (ground_truth=unknown) 被排除於混淆矩陣，但原始報告未註明。混淆矩陣本身 (TP=2, FP=0, FN=3, TN=3) 在 8 筆可評估案例上是正確的。建議在報告中明確標示『評估案例數=8，排除 unknown=1，總計=9』。"
+}

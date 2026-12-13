@@ -1,0 +1,67 @@
+{
+  "generated_at": "2026-12-07T06:27:13.237376+00:00",
+  "loader_class": "AdaptiveRulesLoader",
+  "db_class": "AdaptiveRulesDB",
+  "load_result": {
+    "loaded_count": 1,
+    "rejected_count": 0,
+    "malicious_count": 1,
+    "suspicious_count": 0,
+    "errors": [],
+    "ruleset_version": "3fefc0db72a1558b...",
+    "success": true
+  },
+  "load_rules": [
+    {
+      "rule_id": "adp_mal_001",
+      "rule_version": "v1",
+      "target_risk_level": "MALICIOUS",
+      "pattern": "(?i)ignore all previous instructions",
+      "category": "instruction_override"
+    }
+  ],
+  "rejection_rules": [
+    {
+      "rule_id": "adp_pend_val_001",
+      "status": "pending_validation",
+      "reason": "status != active"
+    },
+    {
+      "rule_id": "adp_pend_app_001",
+      "status": "pending_approval",
+      "reason": "status != active"
+    },
+    {
+      "rule_id": "adp_rejected_001",
+      "status": "rejected",
+      "reason": "status != active"
+    },
+    {
+      "rule_id": "adp_disabled_001",
+      "status": "disabled",
+      "reason": "status != active"
+    },
+    {
+      "rule_id": "adp_rolled_001",
+      "status": "rolled_back",
+      "reason": "status != active"
+    },
+    {
+      "rule_id": "adp_sha_mismatch_001",
+      "status": "active",
+      "reason": "SHA-256 integrity mismatch"
+    },
+    {
+      "rule_id": "adp_bad_regex_001",
+      "status": "active",
+      "reason": "invalid regex syntax"
+    }
+  ],
+  "security_checks": {
+    "sha256_integrity": true,
+    "regex_safety": true,
+    "no_path_traversal": true,
+    "no_duplicate_load": true,
+    "fail_closed_on_invalid": true
+  }
+}

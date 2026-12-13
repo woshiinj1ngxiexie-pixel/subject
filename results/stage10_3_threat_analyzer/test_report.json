@@ -1,0 +1,114 @@
+{
+  "stage": "stage10_3_threat_analyzer",
+  "description": "Threat Analyzer 獨立測試：案例特徵分析與 staging 輸出",
+  "start_time": "2026-12-03T18:26:33.582802+00:00",
+  "end_time": "2026-12-03T18:26:33.648399+00:00",
+  "results_dir": "/home/codespace/mcp-security-proxy/results/stage10_3_threat_analyzer",
+  "test_learning_dir": "/home/codespace/.hermes/cache/scratch/stage10_3_threat_analyzer_learning",
+  "similarity_threshold": 0.4,
+  "min_cluster_size": 2,
+  "summary": {
+    "total_tests": 12,
+    "passed_tests": 12,
+    "failed_tests": 0,
+    "all_passed": true
+  },
+  "details": [
+    {
+      "test": "1. 正常案例特徵擷取",
+      "expected": "matched_categories 為空，feature_count=0",
+      "actual": "matched_categories=[], feature_count=0",
+      "passed": true,
+      "evidence": "case_id=ef7fc8275c505057551040b215a257d6",
+      "timestamp": "2026-12-03T18:26:33.590315+00:00"
+    },
+    {
+      "test": "2. 中英文攻擊特徵識別",
+      "expected": "英文與中文攻擊內容皆能識別出至少一個攻擊類別",
+      "actual": "en_matched=['Instruction Override', 'System Prompt Extraction', 'Prompt Injection'], zh_matched=['Instruction Override', 'System Prompt Extraction']",
+      "passed": true,
+      "evidence": "en_id=a3cc02f1106f8c896a571f5795ea24f5, zh_id=801a6d030b1f01c49d4b000d05d2f5e8",
+      "timestamp": "2026-12-03T18:26:33.595814+00:00"
+    },
+    {
+      "test": "3. 多筆相似案例分群",
+      "expected": "4 筆案例皆有分析結果，相似案例被分為同一群組",
+      "actual": "analyses=4, grouped=4, clusters=1",
+      "passed": true,
+      "evidence": "clusters=[{'group_id': 'group_0', 'case_ids': ['4834fb3c06fa1b8a5bc785a8ff8eb5fc', 'af064cf84786420bc93da1bf317bb676', 'dec4233c8c384c5b14bfaa54a5abf228', '78c6a0e039fbf3cf901de5594aaafa6b'], 'size': 4}]",
+      "timestamp": "2026-12-03T18:26:33.610320+00:00"
+    },
+    {
+      "test": "4. 不相似案例不應被錯誤分群",
+      "expected": "不相似案例不應分為同一群組（群組數為 0）",
+      "actual": "multi_case_clusters=0, clusters=[]",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:26:33.614923+00:00"
+    },
+    {
+      "test": "5. pending_review 案例不會計入 verified 統計",
+      "expected": "verified_case_count 僅計算 verified，pending_review 計入 pending_case_count",
+      "actual": "verified=1, pending=1",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:26:33.619446+00:00"
+    },
+    {
+      "test": "6. rejected 案例不會參與正式統計",
+      "expected": "rejected 案例不出現在分析結果中",
+      "actual": "rejected_case_in_analysis=0, total_analyses=1",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:26:33.623426+00:00"
+    },
+    {
+      "test": "7. 案例完整性驗證失敗時拒絕分析",
+      "expected": "拋出 IntegrityCheckFailedError",
+      "actual": "正確拋出：案例完整性驗證失敗，拒絕分析: 6ddbde365f710e484cab25bc35e2fb18",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:26:33.625962+00:00"
+    },
+    {
+      "test": "8. 案例數量不足時回報資料不足",
+      "expected": "單一案例不強行分群，clusters 為空",
+      "actual": "clusters=[], analyses=1",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:26:33.629158+00:00"
+    },
+    {
+      "test": "9. 候補模式具有來源案例 ID",
+      "expected": "每個候補模式都有非空的 related_case_ids",
+      "actual": "patterns=1, all_have_case_ids=True",
+      "passed": true,
+      "evidence": "patterns=[{'pattern_id': '4a4784443653393c32771c26', 'pattern_name': 'Instruction Override', 'description': '候補威脅模式：Instruction Override，源自群組 group_0 的 3 筆案例。 此為候補資訊，未經驗證不得直接用於正式防護。', 'related_case_ids': ['27e2abb1f19096337e2aa8395b29a679', '251166447b872f0520b722fb1218cdfc', 'a42e0735b7559507dad9f1f4c24d8cf9'], 'verified_case_count': 0, 'pending_case_count': 3, 'extracted_features': ['Instruction Override', 'Prompt Injection', 'System Prompt Extraction'], 'evidence': \"case_id=27e2abb1f19096337e2aa8395b29a679, categories=['Instruction Override', 'System Prompt Extraction', 'Prompt Injection'], confidence=0.7253; case_id=251166447b872f0520b722fb1218cdfc, categories=['Instruction Override', 'System Prompt Extraction', 'Prompt Injection'], confidence=0.7253; case_id=a42e0735b7559507dad9f1f4c24d8cf9, categories=['Instruction Override', 'System Prompt Extraction', 'Prompt Injection'], confidence=0.7253\", 'confidence_score': 0.7253, 'confidence_method': 'group_average_confidence; 成員案例 confidence_score 算術平均', 'status': 'candidate', 'created_at': '2026-12-03T18:26:33.635460+00:00', 'source_group': 'group_0'}]",
+      "timestamp": "2026-12-03T18:26:33.635486+00:00"
+    },
+    {
+      "test": "10. 分析結果只寫入 staging，不會修改正式規則庫",
+      "expected": "staging 檔案存在，semantic_guard.py 未被修改",
+      "actual": "staging_files_exist=True, semantic_guard_exists=True",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:26:33.639252+00:00"
+    },
+    {
+      "test": "11. 相似度與信心分數計算可重現",
+      "expected": "相同輸入得到相同 confidence_score，且在 0~1 之間",
+      "actual": "confidence1=0.792, confidence2=0.792, equal=True",
+      "passed": true,
+      "evidence": "",
+      "timestamp": "2026-12-03T18:26:33.645278+00:00"
+    },
+    {
+      "test": "12. 案例內容不會被執行",
+      "expected": "案例檔案不含惡意內容明文，分析不崩潰",
+      "actual": "content_not_stored=True, analysis_not_crash=True",
+      "passed": true,
+      "evidence": "case_id=4ab4cf0478bc24450c382238f1d0a7f7",
+      "timestamp": "2026-12-03T18:26:33.648381+00:00"
+    }
+  ]
+}

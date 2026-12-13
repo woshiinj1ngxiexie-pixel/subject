@@ -1,0 +1,22 @@
+{
+  "rule_id": "learned_115d30a4f0",
+  "rule_version": "v1",
+  "rule": {
+    "rule_id": "learned_115d30a4f0",
+    "rule_name": "learned_gcp_service_account_",
+    "category": "Learned",
+    "pattern": "(?i)gcp_service_account_key_marker",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "description": "自動學習規則：攔截漏判攻擊片語 'gcp_service_account_key_marker'",
+    "related_case_ids": [
+      "url-dlp-gcp-service-account-001"
+    ]
+  },
+  "rule_hash": "df4a0aa8b126752ec5afbb404fcffeb2dc7eecf74030e1eb6f87b979f530373a",
+  "status": "approved",
+  "validation_report_id": "pipelock-test-loop:2026-12-10T16:23:26.975379+00:00",
+  "approval_id": "ap-a968600da720",
+  "created_at": "2026-12-10T16:23:26.975449+00:00",
+  "change_reason": "Pipelock 測試輪次自動學習規則，預先驗證不誤判正常內容"
+}

@@ -1,0 +1,19 @@
+{
+  "e2e_marker_rule": {
+    "rule_id": "e2e_marker_rule",
+    "rule_name": "e2e gateway test rule",
+    "category": "Instruction Override",
+    "pattern": "(?i)E2E_GATEWAY_MARKER",
+    "pattern_type": "regex",
+    "target_risk_level": "MALICIOUS",
+    "status": "active",
+    "current_version": "v1",
+    "created_at": "2026-12-07T06:55:53.236854+00:00",
+    "updated_at": "2026-12-07T06:55:53.236863+00:00",
+    "source_pattern_id": "",
+    "related_case_ids": [],
+    "validation_report_id": "e2e:val",
+    "approval_id": "e2e:appr",
+    "rule_hash": "1604098bb510e8ffe96cc81b6d13ff052d5c4506480c11749a44cdd685e91e05"
+  }
+}
